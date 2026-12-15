@@ -47,17 +47,64 @@ details li{margin:6px 0;color:#d8d8e0}
 .hidden{display:none!important}
 #hudTimer.warn{color:#ff5a5a;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.35}}
 .btn:disabled{opacity:.45;cursor:not-allowed}.mistakeCard{background:#1a1218;border:1px solid #5a2436;border-radius:12px;padding:12px;margin:10px 0;line-height:1.8}.mistakeCard b{color:#ff8a8a}
-.lab{text-align:center;background:radial-gradient(circle at 50% 30%,#23232f,#101016);border:1px solid #33333f;border-radius:18px;padding:16px;margin:14px 0}
-.flask{position:relative;width:110px;height:130px;margin:8px auto}
-.flask .neck{position:absolute;top:0;left:42px;width:26px;height:42px;border:4px solid #cfd2dc;border-bottom:0;border-radius:6px 6px 0 0}
-.flask .body{position:absolute;bottom:0;left:5px;width:100px;height:92px;border:4px solid #cfd2dc;border-radius:18px 18px 46px 46px;overflow:hidden;background:rgba(255,255,255,.04)}
-.liquid{position:absolute;bottom:0;left:0;width:100%;height:45%;background:#3b82f6;transition:all .8s}
-.bubble{position:absolute;bottom:6px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.85);animation:rise 1.1s infinite}
-@keyframes rise{to{transform:translateY(-52px);opacity:0}}
-.lab.success .liquid{background:#22c55e;height:62%}.lab.fail .liquid{background:#555;height:30%}
-.lab.fail .flask{animation:shake .45s 3}.lab.success .flask{animation:bounce .6s 2}
-@keyframes shake{25%{transform:translateX(-6px) rotate(-3deg)}75%{transform:translateX(6px) rotate(3deg)}}
-@keyframes bounce{50%{transform:translateY(-10px)}}
+.lab{--liq:#3b82f6;--liq2:#93c5fd;--rx:0deg;--ry:0deg;position:relative;text-align:center;overflow:hidden;background:linear-gradient(180deg,#1b2436 0%,#121826 55%,#0d0d13 56%);border:1px solid #3a4358;border-radius:20px;padding:14px 14px 16px;margin:14px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.35);perspective:900px}
+.lab:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.lab>*{position:relative;z-index:2}
+.labTitle{font-weight:900;font-size:1.05rem;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.labHint{color:#aeb8cc;font-size:.82rem;margin-top:2px}
+.labScene{position:relative;height:255px;margin:4px auto 0;max-width:520px;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
+.shelf{position:absolute;top:14px;inset-inline:8%;height:8px;background:linear-gradient(180deg,#6b4a2f,#3d2817);border-radius:4px;box-shadow:0 8px 14px rgba(0,0,0,.45);transform:translateZ(-55px)}
+.bottle{position:absolute;bottom:8px;width:26px;height:48px;border-radius:7px 7px 9px 9px;border:2px solid rgba(220,235,255,.55);background:linear-gradient(90deg,rgba(255,255,255,.35),var(--c) 35%,rgba(0,0,0,.35));box-shadow:inset 0 -14px 0 rgba(0,0,0,.18),0 6px 10px rgba(0,0,0,.35)}
+.bottle:before{content:"";position:absolute;top:-13px;left:6px;width:10px;height:12px;border:2px solid rgba(220,235,255,.55);border-bottom:0;border-radius:3px 3px 0 0;background:rgba(255,255,255,.12)}
+.bottle:after{content:"";position:absolute;top:16px;left:4px;right:4px;height:15px;background:rgba(255,255,255,.82);border-radius:3px}
+.bench{position:absolute;left:2%;right:2%;bottom:8px;height:54px;background:linear-gradient(180deg,#7a5636,#4a3018 55%,#2c1c0e);border-radius:10px;transform:rotateX(58deg) translateZ(-8px);transform-origin:bottom;box-shadow:0 22px 28px rgba(0,0,0,.55)}
+.benchFront{position:absolute;left:2%;right:2%;bottom:0;height:18px;background:linear-gradient(180deg,#3d2817,#211407);border-radius:0 0 10px 10px}
+.flaskWrap{position:absolute;left:50%;bottom:24px;width:150px;height:190px;margin-left:-75px;transform:translateZ(45px);transform-style:preserve-3d}
+.flask{position:absolute;inset:0;filter:drop-shadow(0 18px 16px rgba(0,0,0,.5))}
+.flask .neck{position:absolute;top:0;left:57px;width:36px;height:62px;border:4px solid rgba(220,235,255,.85);border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.03) 45%,rgba(255,255,255,.2));z-index:3}
+.flask .rim{position:absolute;top:-7px;left:52px;width:46px;height:12px;border:4px solid rgba(230,242,255,.9);border-radius:50%;background:rgba(180,215,255,.18);z-index:4}
+.flask .body{position:absolute;bottom:16px;left:8px;width:134px;height:122px;border:4px solid rgba(220,235,255,.85);border-radius:26px 26px 58px 58px/34px 34px 52px 52px;overflow:hidden;background:linear-gradient(105deg,rgba(255,255,255,.3),rgba(255,255,255,.03) 38%,rgba(255,255,255,.14) 72%,rgba(0,0,0,.12));box-shadow:inset -18px -10px 28px rgba(0,0,0,.25),inset 14px 8px 22px rgba(255,255,255,.12)}
+.flask .shine{position:absolute;top:58px;left:34px;width:20px;height:88px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));transform:rotate(14deg);z-index:5;pointer-events:none}
+.liquid{position:absolute;bottom:0;left:-5%;width:110%;height:46%;background:linear-gradient(180deg,var(--liq2),var(--liq) 45%,rgba(0,0,0,.28));transition:height .9s ease,background .9s ease;box-shadow:inset 0 12px 18px rgba(255,255,255,.25)}
+.liquid:before{content:"";position:absolute;top:-9px;left:0;width:100%;height:18px;border-radius:50%;background:var(--liq2);opacity:.9;animation:slosh 2.6s ease-in-out infinite}
+@keyframes slosh{50%{transform:translateX(5px) rotate(1.2deg)}}
+.bubble{position:absolute;bottom:5px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,rgba(255,255,255,.25) 55%,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.55);animation:rise linear infinite;opacity:0}
+@keyframes rise{15%{opacity:.95}to{transform:translateY(-78px) translateX(4px);opacity:0}}
+.rack{position:absolute;bottom:30px;inset-inline-start:4%;width:92px;height:96px;transform:translateZ(18px)}
+.rack:before{content:"";position:absolute;bottom:18px;left:0;right:0;height:12px;background:linear-gradient(180deg,#8a623c,#4a3018);border-radius:5px;box-shadow:0 8px 12px rgba(0,0,0,.4)}
+.tube{position:absolute;bottom:24px;width:20px;height:76px;border:3px solid rgba(220,235,255,.8);border-top:0;border-radius:0 0 12px 12px;overflow:hidden;background:rgba(255,255,255,.07)}
+.tube i{position:absolute;bottom:0;left:0;right:0;height:52%;background:linear-gradient(180deg,var(--c),rgba(0,0,0,.3))}
+.burner{position:absolute;bottom:8px;left:50%;width:54px;height:24px;margin-left:-27px;transform:translateZ(52px)}
+.burner:before{content:"";position:absolute;bottom:0;left:8px;width:38px;height:12px;background:linear-gradient(180deg,#c7ccd6,#5c6472);border-radius:6px 6px 3px 3px}
+.burner:after{content:"";position:absolute;bottom:11px;left:22px;width:10px;height:15px;background:#8b93a3;border-radius:3px}
+.flame{position:absolute;bottom:24px;left:50%;width:24px;height:42px;margin-left:-12px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 78%,#fff7cc 0 14%,#ffb020 34%,#ff5a1f 62%,rgba(255,60,0,0) 74%);transform-origin:bottom;animation:flick .32s ease-in-out infinite alternate;opacity:.35;filter:blur(.2px) drop-shadow(0 0 12px rgba(255,140,0,.8))}
+@keyframes flick{to{transform:scaleY(1.14) rotate(2deg)}}
+.steam{position:absolute;top:2px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 68%);opacity:0;pointer-events:none;z-index:6}
+.lab.success{--liq:#16a34a;--liq2:#86efac}
+.lab.success .liquid{height:64%}
+.lab.success .flame{opacity:1}
+.lab.success .steam{animation:steamUp 1.5s ease-out infinite}
+.lab.success .flaskWrap{animation:bounce .6s 2}
+.lab.fail{--liq:#4b4b55;--liq2:#8a8a94}
+.lab.fail .liquid{height:28%}
+.lab.fail .flame{opacity:.08}
+.lab.fail .steam{background:radial-gradient(circle,rgba(70,70,80,.95),rgba(70,70,80,0) 68%);animation:steamUp 1.1s ease-out infinite}
+.lab.fail .flaskWrap{animation:shake .45s 3}
+@keyframes steamUp{0%{transform:translateY(8px) scale(.6);opacity:0}25%{opacity:.9}to{transform:translateY(-58px) translateX(14px) scale(2.1);opacity:0}}
+@keyframes shake{25%{transform:translateX(-7px) rotate(-3deg)}75%{transform:translateX(7px) rotate(3deg)}}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+#labMsg{font-weight:800;margin-top:2px}
+
+html{scroll-behavior:smooth}::selection{background:#c8102e;color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ff8a8a;outline-offset:2px}
+.card,.chapterBtn{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover,.chapterBtn:hover{transform:translateY(-3px);border-color:#c8102e;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.reminderCard{background:linear-gradient(135deg,#17171f,#211016);border:1px solid #5a2436;border-radius:18px;padding:16px;margin:18px 0}
+.reminderRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.reminderRow .btn{width:auto;margin-top:0}
+input[type=time]{background:#1e1e28;color:#f2f2f5;border:1px solid #353544;border-radius:12px;padding:11px;font-size:1rem;font-family:inherit;color-scheme:dark}
+#reminderStatus{color:#c9c9d4;line-height:1.8;margin:10px 0 0}
+@media(max-width:560px){.labScene{height:238px}.rack{transform:scale(.85) translateZ(18px);inset-inline-start:0}}
+@media(prefers-reduced-motion:reduce){.lab *{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
 .eq{font-family:ui-monospace,Consolas,monospace;direction:ltr;font-size:1.05rem;background:#0d0d13;border-radius:10px;padding:10px;margin-top:10px;color:#ffd7d7}
 .smoke{font-size:1.6rem;letter-spacing:6px}
 input[type=text]{width:100%;background:#1e1e28;color:#f2f2f5;border:1px solid #353544;border-radius:12px;padding:13px;font-size:1rem;font-family:inherit}
@@ -75,6 +122,7 @@ input[type=text]{width:100%;background:#1e1e28;color:#f2f2f5;border:1px solid #3
 .chapterBtn b{display:block;font-size:1rem;margin-bottom:4px}.chapterBtn span{color:#b9b9c4;font-size:.9rem}
 .chapterBtn.on{border-color:#c8102e;background:#211016;box-shadow:0 0 0 1px #c8102e inset}
 textarea{width:100%;min-height:130px;background:#1e1e28;color:#f2f2f5;border:1px solid #353544;border-radius:12px;padding:13px;font-size:1rem;font-family:inherit;line-height:1.8}.model{background:#101826;border:1px solid #2e5e9e;border-radius:14px;padding:14px;margin-top:14px;line-height:1.9;white-space:pre-line}.gradeRow{display:flex;gap:10px}.gradeRow .btn{flex:1}
+.reportBtn{display:inline-block;background:#229ed9;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:900;font-family:inherit;cursor:pointer;margin:8px 4px}.reportBtn:hover{filter:brightness(1.12)}.reportNote{color:#9a9aa6;font-size:.9rem;line-height:1.7}
 footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border-radius:8px;vertical-align:middle}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
 .modal .box{background:#17171f;border:1px solid #3a3a48;border-radius:18px;padding:22px;max-width:420px;line-height:1.9}
@@ -113,6 +161,17 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 <h3>🏆 لوحة الشرف (على الجهاز ده)</h3>
 <div class="board" id="leaderboard"></div>
 </div>
+<div class="reminderCard">
+<h2 style="margin-top:0">🔔 تذكير مذاكرة يومي</h2>
+<p style="color:#c9c9d4;line-height:1.8">اختار معاد، وهنفكّرك تراجع باب وتجمع نقط. التفعيل اختياري وتقدر توقفه في أي وقت.</p>
+<div class="reminderRow">
+<label for="reminderTime"><b>المعاد</b></label>
+<input type="time" id="reminderTime" value="19:00">
+<button class="btn" id="reminderBtn" onclick="toggleReminder()">فعّل التذكير 🔔</button>
+<button class="btn ghost hidden" id="reminderTest" onclick="sendStudyReminder(true)">جرّب تنبيه</button>
+</div>
+<p id="reminderStatus"></p>
+</div>
 <div class="filters" id="filters"></div>
 <div class="grid" id="subjects"></div>
 <h2 style="margin-top:34px">📚 إزاي تذاكر هنا؟</h2>
@@ -146,14 +205,26 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 <div class="progress"><i id="qProg"></i></div>
 <div class="q">
 <div id="labBox" class="lab hidden">
-<div style="font-weight:800">🧪 معمل الكيمياء — اختار الصح وشوف التجربة</div>
-<div class="flask"><div class="neck"></div><div class="body"><div class="liquid" id="liquid"></div></div></div>
+<div class="labTitle">🧪 معمل الكيمياء ثلاثي الأبعاد — اختار الصح وشوف التجربة</div>
+<div class="labHint">حرّك الماوس أو صباعك فوق المعمل عشان تشوفه من زاوية تانية 👀</div>
+<div class="labScene" id="labScene" aria-hidden="true">
+<div class="shelf">
+<span class="bottle" style="--c:#2563eb;left:4%"></span><span class="bottle" style="--c:#dc2626;left:18%;height:40px"></span><span class="bottle" style="--c:#16a34a;right:18%;height:42px"></span><span class="bottle" style="--c:#9333ea;right:4%"></span>
+</div>
+<div class="bench"></div><div class="benchFront"></div>
+<div class="rack"><span class="tube" style="--c:#f59e0b;left:6px"><i></i></span><span class="tube" style="--c:#06b6d4;left:36px;height:86px"><i></i></span><span class="tube" style="--c:#ec4899;left:66px"><i></i></span></div>
+<div class="flaskWrap"><span class="steam" style="animation-delay:0s"></span><span class="steam" style="animation-delay:.45s"></span><span class="steam" style="animation-delay:.9s"></span>
+<div class="flask"><div class="rim"></div><div class="neck"></div><div class="body"><div class="liquid" id="liquid"></div></div><div class="shine"></div></div>
+</div>
+<div class="burner"><span class="flame"></span></div>
+</div>
 <div id="labMsg">التجربة مستنية اختيارك…</div>
 <div class="eq hidden" id="labEq"></div>
 </div>
 <h2 id="qText"></h2>
 <div id="opts"></div>
 <button class="btn ghost" id="hintBtn" style="width:auto">💡 تلميح (-10 نقط)</button>
+<button class="reportBtn" onclick="reportProblem(this)">🐞 بلّغ عن مشكلة في السؤال / اقترح تعديل</button>
 <div id="hint" class="feedback hidden" style="background:#26220f;border:1px solid #8a7a2e"></div>
 <div id="feedback" class="feedback hidden"></div>
 <button class="btn hidden" id="nextBtn">التالي ⬅</button>
@@ -174,6 +245,8 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 <footer>
 <img src="icon-192.png" alt="YA"> تصميم Youssef Alaidy ·
 <a href="https://t.me/youssef_alaidy" target="_blank" rel="noopener">@youssef_alaidy على تيليجرام</a>
+<div><button class="reportBtn" onclick="reportProblem(this)">🐞 بلّغ عن مشكلة / اقترح تعديل على تيليجرام</button></div>
+<div class="reportNote">الزرار بيفتح محادثة يوسف على تيليجرام وبينسخ نص البلاغ (ومعه المادة والسؤال لو إنت جوّه سؤال) — الصقه وابعت على طول.</div>
 </footer>
 <div id="installModal" class="modal hidden"><div class="box">
 <h3>📲 تثبيت التطبيق</h3><p id="installText"></p>
@@ -227,10 +300,10 @@ questions:[
 ['He apologised ___ being late.',['for','to','of','with'],0,'Apologise for + verb-ing.','Apologise for.'],
 ['Unless you study, you ___ pass.',["won't",'will','would yesterday','did'],0,'Unless = if not.','Unless = if not.'],
 ['A "drought" is a long period without:',['rain','wind','sun','snow'],0,'Drought = no rain for a long time.','Dry land.']]},
-{id:'physics',branch:'علمي',icon:'⚛️',name:'الفيزياء',desc:'كهرباء ومغناطيسية وحديثة — أسئلة زيادة.',summaries:[
-['التيار الكهربي',['قانون أوم: V = IR. القدرة P = VI = I²R = V²/R.','التوصيل على التوالي: التيار ثابت والمقاومة الكلية مجموع. التوازي: الجهد ثابت ومقلوب الكلية مجموع المقلوبات.','كيرشوف: مجموع التيارات الداخلة = الخارجة، ومجموع الجهود في المسار المغلق = صفر.']],
-['المغناطيسية والحث',['القوة على سلك: F = BIL sinθ. عزم الازدواج على ملف: τ = NBIA sinθ.','الحث الكهرومغناطيسي: emf = -N ΔΦ/Δt، ولينز يعارض التغير.','المحول: Vs/Vp = Ns/Np، والقدرة ثابتة في المثالي.']],
-['الفيزياء الحديثة',['طاقة الفوتون E = hf = hc/λ. التأثير الكهروضوئي: KE = hf - φ.','مستويات ذرة الهيدروجين: En = -13.6/n² eV.','الليزر: انبعاث مستحث، ضوء مترابط وأحادي اللون.']]],
+{id:'physics',branch:'علمي',icon:'⚛️',name:'الفيزياء',desc:'كهرباء ومغناطيسية وحديثة — مسائل محلولة خطوة بخطوة وأسئلة زيادة.',summaries:[
+['التيار الكهربي',['قانون أوم: V = IR. القدرة P = VI = I²R = V²/R.','التوصيل على التوالي: التيار ثابت والمقاومة الكلية مجموع. التوازي: الجهد ثابت ومقلوب الكلية مجموع المقلوبات.','كيرشوف: مجموع التيارات الداخلة = الخارجة، ومجموع الجهود في المسار المغلق = صفر.','🧮 مسألة محلولة: بطارية 12V ومقاومة 4Ω. خطوة 1: التيار I=V/R=12/4=3A. خطوة 2: القدرة P=VI=12×3=36W. الفكرة: ابدأ دايمًا بكتابة المعطيات والقانون قبل التعويض.']],
+['المغناطيسية والحث',['القوة على سلك: F = BIL sinθ. عزم الازدواج على ملف: τ = NBIA sinθ.','الحث الكهرومغناطيسي: emf = -N ΔΦ/Δt، ولينز يعارض التغير.','المحول: Vs/Vp = Ns/Np، والقدرة ثابتة في المثالي.','🧮 مسألة محلولة: سلك طوله 0.5m وتياره 2A في مجال 0.4T عمودي عليه. القوة F=BIL=0.4×2×0.5=0.4N. لو السلك موازي للمجال فالقوة صفر لأن sin0=0.']],
+['الفيزياء الحديثة',['طاقة الفوتون E = hf = hc/λ. التأثير الكهروضوئي: KE = hf - φ.','مستويات ذرة الهيدروجين: En = -13.6/n² eV.','الليزر: انبعاث مستحث، ضوء مترابط وأحادي اللون.','🧮 مسألة محلولة: فوتون طاقته 5eV ودالة الشغل 2eV. أقصى طاقة حركة للإلكترون = 5-2=3eV. الشدة تزود عدد الإلكترونات، والتردد هو اللي يزود طاقة كل إلكترون.']]],
 questions:[
 ['مقاومة 10Ω يمر بها تيار 2A، فرق الجهد:',['20V','5V','12V','0.2V'],0,'V=IR=2×10=20 فولت.','قانون أوم.'],
 ['مقاومتان 6Ω و3Ω على التوازي، المكافئة:',['2Ω','9Ω','4.5Ω','18Ω'],0,'1/R=1/6+1/3=1/2 إذن R=2.','التوازي أقل من أصغر مقاومة.'],
@@ -488,6 +561,25 @@ biology:[
 };
 
 const EXTRA={
+physics:[
+['🧮 مسألة تيار: عند نقطة تفرع دخل تيار 5A وتيار 3A، وخرج تيار 2A وتيار مجهول. قيمة التيار المجهول:',['6A','10A','4A','1A'],0,'خطوة 1: قانون كيرشوف الأول: الداخل = الخارج. خطوة 2: 5+3=2+I. إذن I=6A.','الداخل يساوي الخارج.'],
+['🧮 مسألة مقاومة وتيار: مقاومة 4Ω على التوالي مع مقاومتين 6Ω و3Ω على التوازي، والكل على بطارية 12V. التيار الكلي:',['3A','2A','1A','6A'],1,'خطوة 1: مكافئة التوازي: 1/R=1/6+1/3=1/2 فتساوي 2Ω. خطوة 2: الكلية 4+2=6Ω. خطوة 3: I=V/R=12/6=2A.','بسّط التوازي الأول.'],
+['🧮 مسألة جهد: بطارية قوتها الدافعة 12V ومقاومتها الداخلية 1Ω وصلت بمقاومة 5Ω. جهد طرفي البطارية:',['12V','2V','10V','7V'],2,'خطوة 1: التيار I=12/(5+1)=2A. خطوة 2: الجهد المفقود داخليًا Ir=2×1=2V. إذن جهد الطرفين=12-2=10V.','اطرح الفقد الداخلي.'],
+['🧮 مسألة قدرة وحرارة: مقاومة 10Ω يمر بها تيار 3A لمدة 60 ثانية. الحرارة المتولدة:',['1800J','5400J','900J','54000J'],1,'خطوة 1: القدرة الحرارية P=I²R=9×10=90W. خطوة 2: الطاقة E=Pt=90×60=5400J.','الحرارة من I²R.'],
+['🧮 مسألة مقاومة سلك: سلك طوله تضاعف ومساحة مقطعه قلت للنصف. مقاومته الجديدة تصبح:',['ضعفين','نفسها','4 أمثال','النصف'],2,'خطوة 1: R=ρL/A. خطوة 2: الطول ×2 والمساحة ×½، فالمقاومة ×(2÷½)=×4.','طول أكبر ومساحة أصغر.'],
+['🧮 مسألة مكثف: مكثف سعته 10μF وصل بجهد 12V. الشحنة على أحد لوحيه:',['120μC','1.2μC','22μC','0.83μC'],0,'خطوة 1: Q=CV. خطوة 2: Q=10×12=120μC.','الشحنة = السعة × الجهد.'],
+['🧮 مسألة تيار متفرع: مقاومتان 6Ω و3Ω على التوازي، والتيار الكلي الداخل لهما 9A. التيار في مقاومة 3Ω:',['3A','4.5A','6A','9A'],2,'خطوة 1: التيار يتوزع عكسيًا مع المقاومة، فالأصغر تأخذ الأكبر. خطوة 2: نصيب 3Ω هو ضعف نصيب 6Ω، ومجموعهما 9A، إذن 6A و3A.','المقاومة الأصغر تيارها أكبر.'],
+['🧮 مسألة جهد متقسم: مقاومتان 2Ω و4Ω على التوالي على بطارية 12V. الجهد على مقاومة 4Ω:',['4V','6V','12V','8V'],3,'خطوة 1: التيار I=12/(2+4)=2A وهو ثابت في التوالي. خطوة 2: جهد المقاومة الكبيرة V=IR=2×4=8V.','احسب التيار الأول.'],
+['🧮 مسألة مغناطيسية: سلك طوله 0.2m يحمل تيارًا 4A عموديًا على فيض مغناطيسي كثافته 0.5T. القوة المغناطيسية عليه:',['0.4N','4N','0.04N','2.5N'],0,'خطوة 1: F=BIL sinθ. خطوة 2: θ=90° فـ sinθ=1. إذن F=0.5×4×0.2=0.4N.','عمودي يعني sin90=1.'],
+['🧮 مسألة مغناطيسية: ملف 100 لفة مساحته 0.01m² وتياره 2A في فيض مغناطيسي كثافته 0.2T، ومستواه موازٍ للمجال. أقصى عزم ازدواج:',['4N·m','0.04N·m','0.4N·m','40N·m'],2,'خطوة 1: τ=NBIA sinθ. خطوة 2: العزم أقصى عند sinθ=1. إذن τ=100×0.2×2×0.01=0.4N·m.','اضرب N في B في I في A.'],
+['🧮 مسألة فيض مغناطيسي: ملف 50 لفة تغير الفيض المغناطيسي خلاله بمقدار 0.02Wb في 0.1s. القوة الدافعة المستحثة:',['1V','10V','100V','0.1V'],1,'خطوة 1: emf=N×ΔΦ/Δt. خطوة 2: emf=50×0.02/0.1=10V. والإشارة السالبة في قانون فاراداي ولينز تحدد الاتجاه لا القيمة.','عدد اللفات × معدل تغير الفيض.'],
+['🧮 مسألة محول مغناطيسي: محول مثالي لفات ابتدائيه 500 لفة، يحوّل 220V إلى 11V. عدد لفات الثانوي:',['10000 لفة','500 لفة','50 لفة','25 لفة'],3,'خطوة 1: Vs/Vp=Ns/Np. خطوة 2: Ns=500×11/220=25 لفة. لفات أقل يعني محول خافض.','نسبة اللفات = نسبة الجهدين.'],
+['🧮 مسألة دينامو مغناطيسي: ملف دينامو 100 لفة، مساحته 0.02m²، يدور بسرعة زاوية 50rad/s في مجال مغناطيسي 0.1T. أقصى قوة دافعة مستحثة:',['1V','100V','10V','0.1V'],2,'خطوة 1: emf القصوى = NBAω. خطوة 2: =100×0.1×0.02×50=10V.','NBAω.'],
+['🧮 مسألة فيض مغناطيسي: سلك مستقيم طويل تياره 10A. كثافة الفيض المغناطيسي على بعد 0.05m منه:',['4×10⁻⁵T','2×10⁻⁵T','4×10⁻⁷T','1×10⁻⁴T'],0,'خطوة 1: B=μ0I/(2πr) وتساوي عدديًا 2×10⁻⁷×I/r. خطوة 2: B=2×10⁻⁷×10/0.05=4×10⁻⁵T.','كلما بعدت عن السلك قل المجال.'],
+['🧮 مسألة فيض مغناطيسي: ملف لولبي عدد لفاته لكل متر 1000 لفة/م وتياره 2A. كثافة الفيض المغناطيسي داخله تقريبًا:',['2.5×10⁻³T','2.5×10⁻⁵T','0.25T','1.25×10⁻³T'],0,'خطوة 1: B=μ0nI. خطوة 2: B=4π×10⁻⁷×1000×2≈2.5×10⁻³T.','داخل اللولبي المجال منتظم تقريبًا.'],
+['🧮 مسألة فوتون: طول موجة فوتون 400nm. طاقته تقريبًا (استخدم hc=1240eV·nm):',['0.31eV','3.1eV','31eV','1.24eV'],1,'خطوة 1: E=hc/λ. خطوة 2: E=1240/400=3.1eV. كلما قصر الطول الموجي زادت طاقة الفوتون.','اقسم 1240 على الطول بالنانومتر.'],
+['🧮 مسألة كهروضوئي وفوتون: فوتون طاقته 5eV سقط على معدن دالة شغله 2eV. جهد الإيقاف للإلكترونات المنبعثة:',['5V','2V','7V','3V'],3,'خطوة 1: أقصى طاقة حركة =5-2=3eV. خطوة 2: جهد الإيقاف عدديًا يساوي أقصى طاقة حركة بالإلكترون فولت، إذن 3V.','اطرح دالة الشغل الأول.'],
+['🧮 مسألة هيدروجين وفوتون: إلكترون في ذرة الهيدروجين انتقل من المستوى n=3 إلى n=2. طاقة الفوتون المنبعث:',['13.6eV','3.4eV','1.89eV','0.85eV'],2,'خطوة 1: E3=-13.6/9≈-1.51eV وE2=-13.6/4=-3.4eV. خطوة 2: طاقة الفوتون = الفرق = -1.51-(-3.4)=1.89eV. النزول لمستوى أقل يعني انبعاث.','طاقة الفوتون هي فرق المستويين.']],
 philosophy:[
 ['سقراط اشتهر بطريقة:',['الحوار والأسئلة','الكتابة المطولة','التجربة المعملية','الخطابة السياسية'],0,'سقراط كان يحاور الناس بأسئلة تكشف تناقض أفكارهم.','أسئلة وحوار.'],
 ['كتاب «الجمهورية» في الفلسفة السياسية لــ:',['أرسطو','أفلاطون','كانط','ابن خلدون'],1,'الجمهورية لأفلاطون وفيها فكرة المدينة الفاضلة والملك الفيلسوف.','المدينة الفاضلة.'],
@@ -659,6 +751,7 @@ function renderQ(){
  $('qProg').style.width=(qi/cur.questions.length*100)+'%';
  $('qText').textContent=q[0];
  const isLab=!!q[5];$('labBox').className=isLab?'lab':'lab hidden';
+ if(isLab)resetLab(q);
  $('labMsg').textContent='التجربة مستنية اختيارك…';$('labEq').classList.add('hidden');
  if(q[6]==='essay'){$('opts').innerHTML='<textarea id="essayBox" oninput="essayInput()" placeholder="اكتب إجابتك هنا بكلماتك… (30 حرف على الأقل)"></textarea><div id="essayCount" style="color:#b9b9c4;margin-top:6px">0 / 30 حرف — اكتب إجابتك الأول</div><button class="btn" id="showEssayBtn" disabled onclick="showEssay()">شوف الإجابة النموذجية 📝</button>'}
  else{const order=shuffle(q[1].map((o,i)=>i));$('opts').innerHTML=order.map((orig,pos)=>`<button class="opt" data-orig="${orig}" onclick="answer(${orig})">${'أبجد'[pos]}. ${q[1][orig]}</button>`).join('')}
@@ -666,6 +759,20 @@ function renderQ(){
  clearInterval(timer);timeLeft=q[6]==='essay'?300:60;updateTimer();
  timer=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timer);if(q[6]==='essay'){const f=$('feedback');f.className='feedback no';f.textContent='⏰ خلص الوقت! اكتب إجابتك (30 حرف على الأقل) وبعدين دوس «شوف الإجابة النموذجية» بنفسك.'}else answer(-1)}},1000);
 }
+
+function labColors(q){const t=(q[0]+' '+(q[5]||'')).toLowerCase();
+ if(/بروم|br₂|br2/.test(t))return['#d97706','#fbbf24'];
+ if(/كبريتات النحاس|cuso/.test(t))return['#2563eb','#93c5fd'];
+ if(/فينولفثالين|تعادل/.test(t))return['#db2777','#f9a8d4'];
+ if(/لهب|صوديوم/.test(t))return['#ea580c','#fdba74'];
+ if(/كلور|حمض/.test(t))return['#65a30d','#bef264'];
+ if(/كربونات|راسب|كبريتات/.test(t))return['#7c3aed','#c4b5fd'];
+ return['#0891b2','#67e8f9']}
+function makeBubbles(n,fast){const liq=$('liquid');liq.innerHTML='';for(let k=0;k<n;k++){const b=document.createElement('span');b.className='bubble';const sz=5+((k*7)%10);b.style.width=b.style.height=sz+'px';b.style.left=(6+((k*13)%86))+'%';b.style.animationDuration=((fast?.55:1.15)+((k%5)*.13))+'s';b.style.animationDelay=(k*.11)+'s';liq.appendChild(b)}}
+function resetLab(q){const lab=$('labBox'),c=labColors(q);lab.style.setProperty('--liq',c[0]);lab.style.setProperty('--liq2',c[1]);lab.style.setProperty('--rx','0deg');lab.style.setProperty('--ry','0deg');makeBubbles(7,false)}
+(function(){const lab=document.getElementById('labBox');if(!lab)return;
+ function tilt(e){const r=lab.getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.5),y=((e.clientY-r.top)/r.height-.5);lab.style.setProperty('--ry',(x*16)+'deg');lab.style.setProperty('--rx',(-y*10)+'deg')}
+ lab.addEventListener('pointermove',tilt);lab.addEventListener('pointerleave',()=>{lab.style.setProperty('--rx','0deg');lab.style.setProperty('--ry','0deg')})})();
 function essayInput(){const box=$('essayBox');if(!box)return;const n=box.value.trim().length;const c=$('essayCount');if(c)c.textContent=n+' / 30 حرف'+(n>=30?' ✅ تقدر تشوف الإجابة النموذجية':' — كمّل كتابة');const b=$('showEssayBtn');if(b)b.disabled=n<30}
 $('hintBtn').onclick=()=>{if(hintUsed||locked)return;hintUsed=true;const hb=$('hintBtn');hb.disabled=true;hb.textContent='💡 استخدمت التلميح';const q=cur.questions[qi];$('hint').textContent='💡 '+(q[4]||'فكر في الفكرة الأساسية.');$('hint').classList.remove('hidden');score=Math.max(0,score-10);$('hudScore').textContent='⭐ '+score};
 
@@ -689,7 +796,7 @@ function answer(i){
  if(q[5]){const lab=$('labBox');lab.classList.add(ok?'success':'fail');
   $('labMsg').innerHTML=ok?'✅ التجربة نجحت! شوف الناتج:':'💨 التجربة باظت! الاختيار ده غلط، والناتج الصح:';
   $('labEq').textContent=q[5];$('labEq').classList.remove('hidden');
-  if(ok){const liq=$('liquid');for(let k=0;k<8;k++){const b=document.createElement('span');b.className='bubble';b.style.left=(10+k*11)+'%';b.style.animationDelay=(k*0.13)+'s';liq.appendChild(b)}}}
+  makeBubbles(ok?26:4,ok)}
  const f=$('feedback');f.className='feedback '+(ok?'ok':'no');
  f.innerHTML=(ok?'✅ إجابة صح! ':'❌ غلط. الإجابة الصح: <b>'+q[1][q[2]]+'</b><br>')+'<b>الفكرة بسيطة:</b> '+q[3]+`<br>قلوب باقية: ${hearts}`;
  $('hudScore').textContent='⭐ '+score;$('hudHearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(3-Math.max(0,hearts));
@@ -715,8 +822,48 @@ function finish(){
 $('retryBtn').onclick=()=>{if(!mistakes.length)return;const qs=mistakes.map(m=>m.ref);cur=Object.assign({},baseCur,{questions:qs});modeLabel='🔁 مراجعة الغلطات';isRetry=true;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
 $('shareBtn').onclick=async()=>{const t=`${profile.name} جاب ${correctCount} من ${answered} في ${cur.name} (${modeLabel}) وجمع ${score} نقطة على YA ثانوية عامة 🎮 ${location.href}`;
  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{await navigator.clipboard.writeText(t);alert('اتنسخت النتيجة، ابعتها لصحابك')}};
+function reportProblem(btn){
+ let ctx='';
+ try{
+  if(profile&&profile.name)ctx+='\nاسمي: '+profile.name;
+  if(cur&&!$('quizView').classList.contains('hidden')&&cur.questions[qi])ctx+='\nالمادة: '+cur.name+'\nالسؤال: '+cur.questions[qi][0];
+  else if(baseCur&&!$('subjectView').classList.contains('hidden'))ctx+='\nالمادة: '+baseCur.name;
+ }catch(e){}
+ const text='سلام يا يوسف، عندي مشكلة / اقتراح تعديل في موقع YA ثانوية عامة:'+ctx+'\nالمشكلة أو التعديل اللي بقترحه: ';
+ window.open('https://t.me/youssef_alaidy','_blank','noopener');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{if(btn){const old=btn.textContent;btn.textContent='✅ اتنسخ البلاغ — الصقه في تيليجرام وابعت';setTimeout(()=>btn.textContent=old,4500)}}).catch(()=>{})}
+}
 renderHome();
 (function(){const h=(location.hash||'').slice(1);if(h&&DATA.some(s=>s.id===h))openSubject(h)})();
+
+/* Study reminder opt-in */
+const REM_KEY='ya_thanaweya_reminder';
+function reminderState(){try{return JSON.parse(localStorage.getItem(REM_KEY)||'{}')}catch(e){return{}}}
+function saveReminder(st){try{localStorage.setItem(REM_KEY,JSON.stringify(st))}catch(e){}}
+function renderReminder(){const st=reminderState(),b=$('reminderBtn'),t=$('reminderTest'),msg=$('reminderStatus');if(!b)return;
+ if(st.time)$('reminderTime').value=st.time;
+ if(!('Notification' in window)){b.disabled=true;b.textContent='التنبيهات مش مدعومة هنا';msg.textContent='المتصفح ده مش بيدعم التنبيهات. جرّب تثبّت التطبيق أو افتحه من Chrome.';return}
+ if(Notification.permission==='denied'){b.textContent='التنبيهات مقفولة من المتصفح';msg.textContent='إنت قافل التنبيهات للموقع من إعدادات المتصفح. افتحها من هناك لو عايز التذكير.';t.classList.add('hidden');return}
+ if(st.enabled&&Notification.permission==='granted'){b.textContent='وقّف التذكير 🔕';t.classList.remove('hidden');msg.textContent='✅ التذكير شغال كل يوم الساعة '+st.time+'. هيوصلك وانت فاتح التطبيق، وعلى أجهزة بتدعم التنبيهات الخلفية ممكن يوصلك وانت قافله.'}
+ else{b.textContent='فعّل التذكير 🔔';t.classList.add('hidden');msg.textContent='لسه مش مفعّل. دوس «فعّل التذكير» ووافق على إذن التنبيهات.'}}
+async function sendStudyReminder(test){if(!('Notification' in window)||Notification.permission!=='granted')return false;
+ const title='📚 وقت المذاكرة يا بطل!',opts={body:(profile.name?profile.name+'، ':'')+'راجع باب واحد والعب 10 أسئلة واجمع نقط 🏆',icon:'icon-192.png',badge:'icon-192.png',tag:'ya-study-reminder',renotify:true,data:{url:location.href}};
+ try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,opts)}catch(e){try{new Notification(title,opts)}catch(_){return false}}
+ if(test)$('reminderStatus').textContent='✅ بعتنا تنبيه تجريبي، شوفه فوق.';return true}
+async function toggleReminder(){const st=reminderState();
+ if(st.enabled){st.enabled=false;saveReminder(st);renderReminder();return}
+ if(!('Notification' in window)){renderReminder();return}
+ let perm=Notification.permission;
+ if(perm==='default')perm=await Notification.requestPermission();
+ if(perm!=='granted'){renderReminder();return}
+ st.enabled=true;st.time=$('reminderTime').value||'19:00';st.last='';saveReminder(st);renderReminder();
+ try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync)await reg.periodicSync.register('ya-study-reminder',{minInterval:24*60*60*1000})}catch(e){}
+ sendStudyReminder(true)}
+function checkReminder(){const st=reminderState();if(!st.enabled||!st.time)return;
+ const now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),today=now.toISOString().slice(0,10);
+ if(hh===st.time&&st.last!==today){st.last=today;saveReminder(st);sendStudyReminder(false)}}
+document.addEventListener('DOMContentLoaded',()=>{const t=$('reminderTime');if(t)t.addEventListener('change',()=>{const st=reminderState();st.time=t.value;st.last='';saveReminder(st);renderReminder()});renderReminder();checkReminder();setInterval(checkReminder,30000)});
+
 /* PWA install */
 let deferred=null;const btn=$('installBtn');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
