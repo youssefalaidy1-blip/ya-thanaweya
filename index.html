@@ -60,6 +60,20 @@ details li{margin:6px 0;color:#d8d8e0}
 @keyframes bounce{50%{transform:translateY(-10px)}}
 .eq{font-family:ui-monospace,Consolas,monospace;direction:ltr;font-size:1.05rem;background:#0d0d13;border-radius:10px;padding:10px;margin-top:10px;color:#ffd7d7}
 .smoke{font-size:1.6rem;letter-spacing:6px}
+input[type=text]{width:100%;background:#1e1e28;color:#f2f2f5;border:1px solid #353544;border-radius:12px;padding:13px;font-size:1rem;font-family:inherit}
+.nameCard{background:#15151d;border:1px solid #2b2b36;border-radius:18px;padding:16px;margin:18px 0;text-align:right}
+.nameRow{display:flex;gap:10px}.nameRow input{flex:1}.nameRow .btn{width:auto;margin-top:0;white-space:nowrap}
+.prizeBanner{background:linear-gradient(135deg,#3a0d18,#17171f 55%,#2a2108);border:2px solid #d4af37;border-radius:16px;padding:16px;margin:14px 0;text-align:center;box-shadow:0 0 24px rgba(212,175,55,.18)}
+.prizeBanner .big{font-size:1.35rem;font-weight:900;color:#ffd75e;line-height:1.6}
+.prizeBanner p{margin:6px 0;color:#f2e8c9}
+.board{margin-top:12px}.boardRow{display:flex;align-items:center;gap:10px;background:#101016;border:1px solid #26262f;border-radius:12px;padding:10px 12px;margin:7px 0}
+.boardRow.me{border-color:#c8102e;background:#211016}.boardRow .pts{margin-inline-start:auto;font-weight:900;color:#ff5a5a;white-space:nowrap}
+.choiceRow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.choiceRow button{background:#17171f;color:#eee;border:1px solid #33333f;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:800;font-family:inherit}
+.choiceRow button.on{background:#c8102e;border-color:#c8102e;color:#fff}.choiceRow button:disabled{opacity:.4;cursor:not-allowed}
+.chapterGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.chapterBtn{text-align:right;background:#15151d;color:#f2f2f5;border:1px solid #2b2b36;border-radius:14px;padding:14px;cursor:pointer;font-family:inherit}
+.chapterBtn b{display:block;font-size:1rem;margin-bottom:4px}.chapterBtn span{color:#b9b9c4;font-size:.9rem}
+.chapterBtn.on{border-color:#c8102e;background:#211016;box-shadow:0 0 0 1px #c8102e inset}
 textarea{width:100%;min-height:130px;background:#1e1e28;color:#f2f2f5;border:1px solid #353544;border-radius:12px;padding:13px;font-size:1rem;font-family:inherit;line-height:1.8}.model{background:#101826;border:1px solid #2e5e9e;border-radius:14px;padding:14px;margin-top:14px;line-height:1.9;white-space:pre-line}.gradeRow{display:flex;gap:10px}.gradeRow .btn{flex:1}
 footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border-radius:8px;vertical-align:middle}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
@@ -86,6 +100,19 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 <div class="stat"><b id="stBest">0</b>أفضل نقط</div>
 </div>
 </div>
+<div class="nameCard">
+<h2 style="margin-top:0">👤 اكتب اسمك واجمع نقط</h2>
+<p id="playerGreeting" style="color:#c9c9d4">اكتب اسمك عشان نقطك تتحفظ وتظهر في لوحة الشرف على الجهاز ده.</p>
+<div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…"><button class="btn" onclick="saveName('homeName')">حفظ الاسم</button></div>
+<p>⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2</p>
+<div class="prizeBanner">
+<div class="big">🏆🎁 الأول على لوحة الشرف يكسب موقع مجاني!</div>
+<p>اجمع أكتر نقط وخليك رقم ١ — صاحب المركز الأول له موقع مجاني هدية من YA.</p>
+<p id="prizeLeader" style="font-weight:800"></p>
+</div>
+<h3>🏆 لوحة الشرف (على الجهاز ده)</h3>
+<div class="board" id="leaderboard"></div>
+</div>
 <div class="filters" id="filters"></div>
 <div class="grid" id="subjects"></div>
 <h2 style="margin-top:34px">📚 إزاي تذاكر هنا؟</h2>
@@ -100,13 +127,22 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 <section id="subjectView" class="hidden">
 <button class="btn ghost" onclick="goHome()" style="width:auto">⬅ كل المواد</button>
 <h1 id="subTitle"></h1><p id="subDesc" style="color:#b9b9c4"></p>
+<div class="nameCard">
+<label for="subjectName"><b>👤 اسمك</b></label>
+<div class="nameRow" style="margin-top:8px"><input type="text" id="subjectName" maxlength="30" placeholder="اكتب اسمك قبل ما تبدأ…"><button class="btn" onclick="saveName('subjectName')">حفظ</button></div>
+</div>
+<h2>📚 مراجعة كل باب</h2>
+<p style="color:#b9b9c4">اختار باب واحد تراجع عليه، أو راجع المادة كلها.</p>
+<div class="chapterGrid" id="chapterGrid"></div>
+<h2>🎚️ اختار صعوبة الأسئلة</h2>
+<div class="choiceRow" id="diffRow"></div>
 <h2>📝 الملخص السريع</h2><div id="summaries"></div>
 <button class="btn" id="startBtn">🎮 ابدأ الأسئلة</button>
 </section>
 
 <section id="quizView" class="hidden">
 <button class="btn ghost" onclick="goHome()" style="width:auto">⬅ خروج</button>
-<div class="hud"><span id="hudQ"></span><span id="hudScore"></span><span id="hudHearts"></span><span id="hudStreak"></span><span id="hudTimer" style="margin-inline-start:auto"></span></div>
+<div class="hud"><span id="hudMode"></span><span id="hudQ"></span><span id="hudScore"></span><span id="hudHearts"></span><span id="hudStreak"></span><span id="hudTimer" style="margin-inline-start:auto"></span></div>
 <div class="progress"><i id="qProg"></i></div>
 <div class="q">
 <div id="labBox" class="lab hidden">
@@ -127,7 +163,7 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 <section id="resultView" class="hidden">
 <div class="q" style="text-align:center">
 <h1 id="resTitle"></h1><div id="resStars" style="font-size:2rem"></div>
-<p id="resText"></p>
+<p id="resText"></p><p id="resPoints" style="font-weight:900;color:#ff5a5a"></p><div class="board" id="boardMini" style="text-align:right"></div>
 <div id="mistakes" style="text-align:right"></div>
 <button class="btn hidden" id="retryBtn">🔁 راجع الغلطات بس</button>
 <button class="btn" onclick="goHome()">كل المواد</button>
@@ -469,28 +505,130 @@ geology:[
 ['مركز الزلزال السطحي (البؤرة السطحية) هو النقطة:',['على سطح الأرض فوق بؤرة الزلزال مباشرة','في أعمق نقطة بالوشاح','عند أقرب بركان','في مركز الأرض'],0,'النقطة السطحية فوق البؤرة مباشرة.','فوق البؤرة.'],
 ['غازات الكلوروفلوروكربون (CFC) اشتهرت بأنها:',['تستنزف طبقة الأوزون','تزيد الأكسجين','تمنع الزلازل','تخصب التربة'],0,'CFC تكسر جزيئات الأوزون في الستراتوسفير.','أوزون.'],
 ['في دورة الصخور، الصخر الرسوبي يمكن أن يتحول إلى متحول بـ:',['التجوية فقط','الحرارة والضغط','التبريد السريع','الذوبان في الماء'],1,'الحرارة والضغط العميقان يحولان الصخور.','حرارة وضغط.'],
-['من أسباب التصحر:',['الرعي الجائر وقطع الأشجار','زيادة الغابات','ترشيد الري','حماية التربة'],0,'إزالة الغطاء النباتي تدهور التربة وتسرّع التصحر.','غطاء نباتي.']]
+['من أسباب التصحر:',['الرعي الجائر وقطع الأشجار','زيادة الغابات','ترشيد الري','حماية التربة'],0,'إزالة الغطاء النباتي تدهور التربة وتسرّع التصحر.','غطاء نباتي.']],
+geography:[
+['إذا كان عدد سكان مدينة 2 مليون نسمة ومساحتها 1000 كم²، فالكثافة السكانية تساوي:',['200 نسمة/كم²','2000 نسمة/كم²','20000 نسمة/كم²','20 نسمة/كم²'],1,'الكثافة = عدد السكان ÷ المساحة = 2,000,000 ÷ 1000 = 2000 نسمة/كم².','اقسم السكان على المساحة.'],
+['من أسباب الهجرة الداخلية من الريف إلى المدن:',['توفر فرص عمل وخدمات أكثر في المدن','زيادة الأراضي الزراعية في المدن','انخفاض تكلفة السكن في المدن دائمًا','قلة المواصلات في المدن'],0,'المدن تجذب السكان بفرص العمل والتعليم والخدمات، وده بيزود الضغط على سكنها وخدماتها.','شغل وخدمات.']],
+math:[
+['تكامل 3x² dx يساوي:',['x³ + C','6x + C','x² + C','3x³ + C'],0,'في التكامل بنزود الأس واحد ونقسم على الأس الجديد: 3x³/3 = x³.','زوّد الأس واقسم.'],
+['قيمة ∫ من 0 إلى 1 لـ 2x dx تساوي:',['0','1','2','4'],1,'تكامل 2x هو x²، والتعويض من 0 إلى 1 يعطي 1 - 0 = 1.','عوّض بالحدين واطرح.'],
+['تكامل cos x dx يساوي:',['-sin x + C','sin x + C','cos x + C','-cos x + C'],1,'مشتقة sin x هي cos x، فتكامل cos x هو sin x.','عكس الاشتقاق.']],
+'math-applied':[
+['قذيفة أُطلقت أفقيًا من ارتفاع، سرعتها الرأسية الابتدائية:',['تساوي سرعتها الأفقية','صفر','أقصى ما يمكن','تساوي عجلة الجاذبية'],1,'الإطلاق الأفقي يعني لا توجد مركبة رأسية في البداية، والجاذبية هي اللي بتزودها لتحت.','أفقي = رأسي صفر.'],
+['زاوية الإطلاق اللي تحقق أقصى مدى أفقي (على نفس المستوى) هي:',['30°','45°','60°','90°'],1,'أقصى مدى عند زاوية 45 درجة لأن مركبتي السرعة متوازنتان.','45 هي الأفضل للمدى.'],
+['عند أقصى ارتفاع للقذيفة، مركبة سرعتها الرأسية:',['أقصى ما يمكن','صفر','تساوي المركبة الأفقية','سالبة دائمًا'],1,'في أعلى نقطة تتوقف الحركة الرأسية لحظيًا ثم تبدأ النزول.','أعلى نقطة = رأسي صفر.'],
+['زمن تحليق القذيفة يعتمد أساسًا على:',['المركبة الأفقية للسرعة','المركبة الرأسية للسرعة الابتدائية','كتلة القذيفة','لون القذيفة'],1,'الطلوع والنزول حركة رأسية، فالزمن تحدده المركبة الرأسية وعجلة الجاذبية.','الزمن من الرأسي.']]
 };
 
 DATA.forEach(s=>{if(EXTRA[s.id])s.questions.push(...EXTRA[s.id]);if(APPLIED[s.id])s.questions.push(...APPLIED[s.id]);
  if(ESSAYS[s.id])ESSAYS[s.id].forEach(e=>s.questions.push([e[0],[],-1,e[1],e[2],null,'essay']))});
+/* أبواب كل مادة + صعوبة كل سؤال */
+const CHAPTER_LABELS={
+arabic:['النحو','البلاغة','الأدب والنصوص والقراءة'],
+english:['Grammar','Vocabulary & Reading','Writing'],
+physics:['التيار الكهربي','المغناطيسية والحث','الفيزياء الحديثة'],
+chemistry:['الكيمياء العضوية','الاتزان والكيمياء الكهربية','العناصر الانتقالية'],
+biology:['DNA والوراثة والخلية','المناعة','البيئة'],
+math:['التفاضل','التكامل','الجبر والهندسة'],
+'math-applied':['الاستاتيكا','الديناميكا','المقذوفات'],
+history:['مصر الحديثة','العالم العربي'],
+geography:['السكان','الموارد والبيئة والجغرافيا الطبيعية'],
+philosophy:['المنطق','الأخلاق والفلسفة العامة'],
+psychology:['علم النفس','الاجتماع'],
+geology:['الصخور والمعادن','البيئة والزلازل'],
+french:['Grammaire','Vocabulaire']};
+const CHAPTER_KEYS={
+arabic:[['خبر إن','حال منصوب','ممنوعة من الصرف','مبتدأ','خبر كان','تعجب','منادى','خطأ نحوي','قرصٌ','إعراب','كان وإن'],['صورة بيانية','استعارة','كناية','طباق','تشبيه','أسلوب إنشائي','تشتعل','ألف سلامة','بلاغة'],['إحياء','رسالة رسمية','فكرة رئيسية','قراءة متحررة','أدب']],
+english:[['present perfect','past simple','if it rains','if i were','interested','relative','asked me','hardly','succeeded','neither','made me','by this time','denied','so boring','used to','wish','whose','apologised','unless','should have','grammar'],['synonym','antonym','drought','airport','medicine label','shop sign','battery is dead','boarding','vocabulary'],['paragraph','email','discuss','look forward','writing']],
+physics:[['مقاومة','تيار','جهد','قدرة','أميتر','فولتميتر','مكثف','غلاية','فيوز','led','سخان','توازي','توالي'],['مغناطيس','فيض','لنز','محول','دينامو','محرك','شاحن'],['فوتون','كهروضوئي','تردد','هيدروجين','ليزر','موجة كهرومغناطيسية','شمسي','إلكترون من سطح']],
+chemistry:[['إيثين','ألكان','كحول','إستر','أكسدة الكحول','إيثاين','بلمرة','عضوية'],['حمض','كربونات كالسيوم','صوديوم في الماء','كبريتات','تعادل','تحليل كهربي','ph','اتزان','محفز','خلية','تأكسد','هالوجين','مول','حموضة','كلور','ماء عسر','بيكربونات','بطارية'],['كبريتات النحاس','كربونات النحاس','حديد','راسب','صدأ','لهب','انتقالية']],
+biology:[['dna','mrna','كروموسوم','ميوزي','ميتوزي','طفرة','ميتوكوندريا','إنسولين','سكر','جين','بروتين'],['أجسام مضادة','لقاح','مناعة','فصيلة','مضاد حيوي','نقل دم'],['سلسلة غذائية','نحل','ملقحات','بيئة','غذائي']],
+math:[['مشتقة','نهاية','f′','تفاضل'],['تكامل','∫'],['محدد','متجه','توافيق','احتمال','دائرة','log','مثلث','جبر']],
+'math-applied':[['محصلة','اتزان','عزم','ازدواج','احتكاك','استاتيكا'],['سرعة منتظمة','عجلة','سقط','كمية حركة','طاقة حركة','دفع','ديناميكا'],['قذيفة','مقذوف','مدى','أقصى ارتفاع','زمن تحليق']],
+history:[['لندن 1840','1919','28 فبراير','قناة السويس','أكتوبر','رئيس','يوليو','مصر'],['بلفور','سايكس','عين جالوت','العالم العربي']],
+geography:[['كثافة سكانية','زيادة طبيعية','هجرة','ريف','سكان'],['موارد','تصحر','أنهار','استواء','مناخ','قارات','احتباس']],
+philosophy:[['قياس','استقراء','مغالطة','حد في المنطق','رجل القش','تعميم متسرع','منطق'],['واجب','نفعية','ديكارت','جمال','تجريبي','حرية','سقراط','جمهورية','بوبر','فضيلة','ابن رشد','حتمية','أخلاق']],
+psychology:[['تعلم','تعزيز','ذكاء','دافعية','شخصية','ذاكرة','قيادة'],['تنشئة','ضبط اجتماعي','ثقافة','مجتمع']],
+geology:[['صخور','موس','رخام','فحم','كوارتز','حجر جيري','أحافير','دورة الصخور','معادن'],['زلزال','صفائح','أوزون','مياه جوفية','تعرية','حدود متقاربة','cfc','تصحر','بترول','بيئة']],
+french:[['je ___','nous ___','hier','demain','elle ___','où est','je voudrais','grammaire'],['merci','contraire','bonjour','vocabulaire']]};
+function qComplexity(q){const t=q[0];let c=t.length/45;if(q[6]==='essay')c+=10;if(t.indexOf('🌍')>=0)c+=2;if(q[5])c+=1.5;if(/[0-9]/.test(t))c+=1.2;if(/احسب|كم|ما قيمة|مقدار/.test(t))c+=1;if(/ليس|ما عدا/.test(t))c+=1;if((q[3]||'').length>110)c+=1;return c}
+DATA.forEach(sub=>{
+ const labels=CHAPTER_LABELS[sub.id]||sub.summaries.map(x=>x[0]);
+ sub.chapters=labels;
+ const keys=CHAPTER_KEYS[sub.id]||labels.map(()=>[]);
+ const counts=labels.map(()=>0);
+ sub.questions.forEach(q=>{
+  const qtext=q[0].toLowerCase(),etext=((q[3]||'')+' '+(q[4]||'')).toLowerCase();
+  let best=-1,bestScore=0;
+  keys.forEach((ks,i)=>{let sc=0;ks.forEach(k=>{const kk=k.toLowerCase();if(qtext.indexOf(kk)>=0)sc+=3;else if(etext.indexOf(kk)>=0)sc++});if(sc>bestScore){bestScore=sc;best=i}});
+  if(best<0){best=counts.indexOf(Math.min.apply(null,counts))}
+  q._chapter=best;counts[best]++;
+ });
+ labels.forEach((_,ci)=>{
+  const qs=sub.questions.filter(q=>q._chapter===ci).sort((a,b)=>qComplexity(a)-qComplexity(b));
+  qs.forEach((q,pos)=>{q._diff=['easy','medium','hard'][Math.min(2,Math.floor(pos*3/Math.max(1,qs.length)))]});
+ });
+});
 
 </script>
 <script>
 const $=id=>document.getElementById(id);
-let branch='الكل',cur=null,qi=0,score=0,hearts=3,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false;
+let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='mixed',modeLabel='',sessionPointsAdded=false;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function modelText(q){return q[3].replace(/^(الإجابة النموذجية:|Model answer:)\s*\n?/,'')}
 function updateTimer(){const el=$('hudTimer');const warn=timeLeft<=10;el.textContent='⏱ '+timeLeft+(warn&&timeLeft>0?' ⚠️ الوقت بيخلص!':'');el.classList.toggle('warn',warn)}
 let progress={};try{progress=JSON.parse(localStorage.getItem('yaThanaweya')||'{}')}catch(e){}
 function save(){localStorage.setItem('yaThanaweya',JSON.stringify(progress))}
+let profile={name:'',totalPoints:0};try{profile=Object.assign(profile,JSON.parse(localStorage.getItem('yaThanaweyaProfile')||'{}'))}catch(e){}
+let board=[];try{board=JSON.parse(localStorage.getItem('yaThanaweyaBoard')||'[]')}catch(e){}
+function saveProfile(){try{localStorage.setItem('yaThanaweyaProfile',JSON.stringify(profile));localStorage.setItem('yaThanaweyaBoard',JSON.stringify(board))}catch(e){}}
+function boardEntry(name){let e=board.find(x=>x.name===name);if(!e){e={name:name,points:0,plays:0,correct:0,answered:0};board.push(e)}return e}
+function boardHTML(limit){const rows=board.slice().sort((a,b)=>b.points-a.points).slice(0,limit||10);
+ if(!rows.length)return '<p style="color:#b9b9c4">لسه مفيش نقط — اكتب اسمك والعب أول مراجعة 🏁</p>';
+ return rows.map((e,i)=>`<div class="boardRow ${e.name===profile.name?'me':''}"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'}</span><b>${esc(e.name)}</b><span style="color:#b9b9c4">${e.plays} لعبة · ${e.answered?Math.round(e.correct/e.answered*100):0}% صح</span><span class="pts">⭐ ${e.points}</span></div>`).join('')}
+function renderPlayer(){
+ const hn=$('homeName'),sn=$('subjectName');
+ if(hn&&document.activeElement!==hn)hn.value=profile.name||'';
+ if(sn&&document.activeElement!==sn)sn.value=profile.name||'';
+ if($('playerGreeting'))$('playerGreeting').textContent=profile.name?('أهلًا يا '+profile.name+' 👋 كمّل جمع النقط واطلع في لوحة الشرف.'):'اكتب اسمك عشان نقطك تتحفظ وتظهر في لوحة الشرف على الجهاز ده.';
+ if($('playerTotal'))$('playerTotal').textContent=profile.totalPoints||0;
+ if($('leaderboard'))$('leaderboard').innerHTML=boardHTML(10);
+ const top=board.slice().sort((a,b)=>b.points-a.points)[0];
+ if($('prizeLeader'))$('prizeLeader').textContent=top&&top.points>0?('👑 المتصدر دلوقتي: '+top.name+' بـ '+top.points+' نقطة — تقدر تعديه؟'):'👑 لسه مفيش متصدر — كن أول واحد يجمع نقط!';
+}
+function saveName(inputId){const el=$(inputId);const name=(el?el.value:'').trim().slice(0,30);
+ if(name.length<2){alert('اكتب اسمك الأول (حرفين على الأقل)');if(el)el.focus();return false}
+ profile.name=name;const e=boardEntry(name);profile.totalPoints=e.points;saveProfile();renderPlayer();return true}
+function ensureName(){const sn=$('subjectName');if(sn&&sn.value.trim()&&sn.value.trim()!==profile.name){if(!saveName('subjectName'))return false}
+ if(!profile.name){alert('اكتب اسمك الأول عشان نقطك تتحفظ باسمك');if(sn)sn.focus();return false}return true}
+function addPoints(points){const e=boardEntry(profile.name);e.points+=points;e.plays++;e.correct+=correctCount;e.answered+=answered;profile.totalPoints=e.points;saveProfile();renderPlayer();return e}
+const DIFFS=[['mixed','🎲 مختلط'],['easy','🟢 سهل ×1'],['medium','🟡 متوسط ×1.5'],['hard','🔴 صعب ×2']];
+function diffLabel(d){return d==='easy'?'🟢 سهل':d==='medium'?'🟡 متوسط':'🔴 صعب'}
+function diffMult(q){return q._diff==='hard'?2:q._diff==='medium'?1.5:1}
+function filteredQuestions(){if(!baseCur)return[];return baseCur.questions.filter(q=>(selectedChapter<0||q._chapter===selectedChapter)&&(selectedDiff==='mixed'||q._diff===selectedDiff))}
+function renderSubjectControls(){if(!baseCur)return;renderPlayer();
+ const allCount=baseCur.questions.filter(q=>selectedDiff==='mixed'||q._diff===selectedDiff).length;
+ let html=`<button class="chapterBtn ${selectedChapter<0?'on':''}" onclick="selectChapter(-1)"><b>📖 المادة كلها</b><span>${allCount} سؤال بالصعوبة المختارة</span></button>`;
+ html+=baseCur.chapters.map((name,i)=>{const n=baseCur.questions.filter(q=>q._chapter===i&&(selectedDiff==='mixed'||q._diff===selectedDiff)).length;
+  return `<button class="chapterBtn ${selectedChapter===i?'on':''}" onclick="selectChapter(${i})"><b>باب ${i+1}: ${name}</b><span>${n} سؤال مراجعة</span></button>`}).join('');
+ $('chapterGrid').innerHTML=html;
+ $('diffRow').innerHTML=DIFFS.map(d=>{const n=baseCur.questions.filter(q=>(selectedChapter<0||q._chapter===selectedChapter)&&(d[0]==='mixed'||q._diff===d[0])).length;
+  return `<button class="${selectedDiff===d[0]?'on':''}" ${n?'':'disabled'} onclick="selectDiff('${d[0]}')">${d[1]} (${n})</button>`}).join('');
+ const total=filteredQuestions().length;
+ const chapterName=selectedChapter<0?'المادة كلها':'باب '+(selectedChapter+1)+': '+baseCur.chapters[selectedChapter];
+ const diffName=DIFFS.find(d=>d[0]===selectedDiff)[1];
+ $('startBtn').disabled=!total;
+ $('startBtn').textContent=total?('🎮 ابدأ مراجعة '+chapterName+' · '+diffName+' · '+total+' سؤال'):'مفيش أسئلة بالاختيار ده';
+}
+function selectChapter(i){selectedChapter=i;renderSubjectControls()}
+function selectDiff(d){selectedDiff=d;renderSubjectControls()}
 function totalQ(){return DATA.reduce((a,s)=>a+s.questions.length,0)}
 function renderTabs(active){const t=$('subjectTabs');if(!t)return;t.innerHTML='<button class="'+(!active?'on':'')+'" onclick="goHome()">🏠 الرئيسية</button>'+DATA.map(s=>'<button class="'+(s.id===active?'on':'')+'" onclick="openSubject(\''+s.id+'\')">'+s.icon+' '+s.name+'</button>').join('');const on=t.querySelector('button.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 function renderFilters(){const bs=['الكل','مشترك','علمي','أدبي'];$('filters').innerHTML=bs.map(b=>`<button class="${b===branch?'on':''}" onclick="setBranch('${b}')">${b}</button>`).join('')}
 function setBranch(b){branch=b;renderHome()}
 function renderHome(){
- renderTabs(null);renderFilters();
+ renderTabs(null);renderFilters();renderPlayer();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
@@ -503,14 +641,19 @@ function renderHome(){
 }
 function show(id){['home','subjectView','quizView','resultView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 function goHome(){clearInterval(timer);try{history.replaceState(null,'','#')}catch(e){}show('home');renderHome()}
-function openSubject(id){clearInterval(timer);cur=DATA.find(s=>s.id===id);if(!cur)return;try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);$('subTitle').textContent=cur.icon+' '+cur.name;$('subDesc').textContent=cur.desc+' ('+cur.questions.length+' سؤال)';
- $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${s[0]}</summary><ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
+function openSubject(id){clearInterval(timer);baseCur=DATA.find(s=>s.id===id);cur=baseCur;if(!cur)return;selectedChapter=-1;selectedDiff='mixed';try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);$('subTitle').textContent=cur.icon+' '+cur.name;$('subDesc').textContent=cur.desc+' ('+cur.questions.length+' سؤال · '+cur.chapters.length+' أبواب)';
+ $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>باب ${i+1}: ${baseCur.chapters[i]||s[0]}</summary><ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
+ renderSubjectControls();
  show('subjectView')}
-$('startBtn').onclick=()=>{isRetry=false;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
+$('startBtn').onclick=()=>{if(!ensureName())return;const qs=filteredQuestions();if(!qs.length)return;
+ cur=Object.assign({},baseCur,{questions:shuffle(qs)});
+ modeLabel=(selectedChapter<0?'المادة كلها':'باب '+(selectedChapter+1)+': '+baseCur.chapters[selectedChapter])+' · '+DIFFS.find(d=>d[0]===selectedDiff)[1];
+ isRetry=false;sessionPointsAdded=false;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
 function renderQ(){
  locked=false;hintUsed=false;window._essayShown=false;const q=cur.questions[qi];
  const hb=$('hintBtn');hb.disabled=false;hb.textContent='💡 تلميح (-10 نقط)';$('hudTimer').classList.remove('warn');
- $('hudQ').textContent=`سؤال ${qi+1} / ${cur.questions.length}`;
+ $('hudMode').textContent='👤 '+profile.name+' · '+cur.name+' · '+modeLabel;
+ $('hudQ').textContent=`سؤال ${qi+1} / ${cur.questions.length} · ${diffLabel(q._diff)}`;
  $('hudScore').textContent='⭐ '+score;$('hudHearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(3-hearts);
  $('hudStreak').textContent=streak>1?'🔥 ×'+streak:'';
  $('qProg').style.width=(qi/cur.questions.length*100)+'%';
@@ -532,7 +675,7 @@ function showEssay(){if(locked||window._essayShown)return;const box=$('essayBox'
  $('opts').innerHTML+='<div class="gradeRow"><button class="btn" onclick="gradeEssay(true)">✅ إجابتي صح</button><button class="btn ghost" onclick="gradeEssay(false)">❌ لسه ناقصاني</button></div>';
  $('hintBtn').classList.add('hidden');}
 function gradeEssay(ok){if(locked)return;locked=true;answered++;const q=cur.questions[qi];
- if(ok){correctCount++;streak++;score+=150}else{hearts--;streak=0;mistakes.push({q:q[0],correct:'راجع الإجابة النموذجية تحت',explain:modelText(q),ref:q})}
+ if(ok){correctCount++;streak++;score+=Math.round(150*diffMult(q))}else{hearts--;streak=0;mistakes.push({q:q[0],correct:'راجع الإجابة النموذجية تحت',explain:modelText(q),ref:q})}
  const f=$('feedback');f.className='feedback '+(ok?'ok':'no');
  f.innerHTML=(ok?'✅ عاش! ':'📌 راجعها تاني. ')+'<b>الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+`<br>قلوب باقية: ${hearts}`;
  $('hudScore').textContent='⭐ '+score;$('hudHearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(3-Math.max(0,hearts));
@@ -542,7 +685,7 @@ function answer(i){
  if(locked)return;locked=true;clearInterval(timer);answered++;
  const q=cur.questions[qi],ok=i===q[2];
  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const orig=+b.dataset.orig;if(orig===q[2])b.classList.add('correct');if(orig===i&&!ok)b.classList.add('wrong')});
- if(ok){correctCount++;streak++;score+=100+Math.min(10,Math.max(0,Math.ceil(timeLeft/6)))}else{hearts--;streak=0;mistakes.push({q:q[0],correct:q[1][q[2]],explain:q[3],ref:q})}
+ if(ok){correctCount++;streak++;score+=Math.round((100+Math.min(10,Math.max(0,Math.ceil(timeLeft/6))))*diffMult(q))}else{hearts--;streak=0;mistakes.push({q:q[0],correct:q[1][q[2]],explain:q[3],ref:q})}
  if(q[5]){const lab=$('labBox');lab.classList.add(ok?'success':'fail');
   $('labMsg').innerHTML=ok?'✅ التجربة نجحت! شوف الناتج:':'💨 التجربة باظت! الاختيار ده غلط، والناتج الصح:';
   $('labEq').textContent=q[5];$('labEq').classList.remove('hidden');
@@ -560,14 +703,17 @@ function finish(){
  const stars=hearts<=0?0:(pct>=0.9?3:pct>=0.7?2:pct>=0.5?1:0);
  $('resTitle').textContent=hearts<=0?'💔 خلصت القلوب':'🎉 خلصت '+cur.name;
  $('resStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
- $('resText').textContent=`إجابات صح: ${correctCount} من ${answered} سؤال جاوبته · نقطك ${score} · قلوب باقية ${Math.max(0,hearts)}`;
+ $('resText').textContent=`${profile.name} · ${cur.name} · ${modeLabel} — إجابات صح: ${correctCount} من ${answered} سؤال جاوبته · نقط الجولة ${score} · قلوب باقية ${Math.max(0,hearts)}`;
+ if(!isRetry&&!sessionPointsAdded){sessionPointsAdded=true;addPoints(score)}
+ $('resPoints').textContent=isRetry?'🔁 دي مراجعة غلطات للتدريب، نقطها مش بتتضاف لرصيدك.':('🏆 +'+score+' نقطة اتضافت باسم '+profile.name+' · مجموع نقطك دلوقتي '+(profile.totalPoints||0));
+ $('boardMini').innerHTML='<h3>🏆 لوحة الشرف</h3>'+boardHTML(5);
  $('mistakes').innerHTML=mistakes.length?'<h3>📌 مراجعة الغلطات ('+mistakes.length+')</h3>'+mistakes.map(m=>`<div class="mistakeCard"><div>${esc(m.q)}</div><div>✅ الصح: <b>${esc(m.correct)}</b></div><div style="color:#d8d8e0">الفكرة بسيطة: ${esc(m.explain).replace(/\n/g,'<br>')}</div></div>`).join(''):'<p>مفيش أخطاء، عاش! 🔥</p>';
  $('retryBtn').classList.toggle('hidden',!mistakes.length);
- if(!isRetry){const p=progress[cur.id]||{};p.best=Math.max(p.best||0,score);if(doneAll&&hearts>0)p.done=true;progress[cur.id]=p;save()}
+ if(!isRetry){const p=progress[baseCur.id]||{};p.best=Math.max(p.best||0,score);p.modes=p.modes||{};const mk=selectedChapter+'_'+selectedDiff;p.modes[mk]=Math.max(p.modes[mk]||0,score);if(selectedChapter<0&&selectedDiff==='mixed'&&doneAll&&hearts>0)p.done=true;progress[baseCur.id]=p;save()}
  show('resultView');
 }
-$('retryBtn').onclick=()=>{if(!mistakes.length)return;const qs=mistakes.map(m=>m.ref);cur=Object.assign({},cur,{questions:qs});isRetry=true;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
-$('shareBtn').onclick=async()=>{const t=`جبت ${correctCount} من ${answered} في ${cur.name} على YA ثانوية عامة 🎮 ${location.href}`;
+$('retryBtn').onclick=()=>{if(!mistakes.length)return;const qs=mistakes.map(m=>m.ref);cur=Object.assign({},baseCur,{questions:qs});modeLabel='🔁 مراجعة الغلطات';isRetry=true;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
+$('shareBtn').onclick=async()=>{const t=`${profile.name} جاب ${correctCount} من ${answered} في ${cur.name} (${modeLabel}) وجمع ${score} نقطة على YA ثانوية عامة 🎮 ${location.href}`;
  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{await navigator.clipboard.writeText(t);alert('اتنسخت النتيجة، ابعتها لصحابك')}};
 renderHome();
 (function(){const h=(location.hash||'').slice(1);if(h&&DATA.some(s=>s.id===h))openSubject(h)})();
