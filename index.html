@@ -15,7 +15,11 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#0b0b0f;color:#f2f2f5}
 a{color:#ff5a5a}header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(11,11,15,.92);backdrop-filter:blur(8px);border-bottom:2px solid #c8102e}
-header img{width:40px;height:40px;border-radius:10px}header .brand{font-weight:800}header .brand small{display:block;color:#b9b9c4;font-weight:400}
+header{flex-wrap:wrap}header img{width:40px;height:40px;border-radius:10px}
+#subjectTabs{flex-basis:100%;display:flex;gap:7px;overflow-x:auto;padding:7px 2px 3px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#subjectTabs button{flex:0 0 auto;background:#17171f;color:#eee;border:1px solid #33333f;border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:700;font-family:inherit;white-space:nowrap}
+#subjectTabs button.on{background:#c8102e;border-color:#c8102e;color:#fff}
+#subjectTabs button:hover{border-color:#c8102e}header .brand{font-weight:800}header .brand small{display:block;color:#b9b9c4;font-weight:400}
 #installBtn{margin-inline-start:auto;background:#c8102e;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer}
 #installBtn:disabled{background:#2a2a33;color:#9a9aa6}
 main{max-width:980px;margin:auto;padding:18px 14px 60px}
@@ -68,6 +72,7 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 <img src="icon-192.png" alt="YA">
 <div class="brand">YA ثانوية عامة<small>ملخصات وأسئلة تالتة ثانوي</small></div>
 <button id="installBtn">📲 ثبّت التطبيق</button>
+<nav id="subjectTabs" aria-label="صفحات المواد"></nav>
 </header>
 <main>
 <section id="home">
@@ -261,7 +266,7 @@ questions:[
 ['الطفرة الصامتة:',['لا تغير الحمض الأميني','تقتل الخلية دائمًا','تغير كل البروتين','تحذف الجين'],0,'كودون مختلف لنفس الحمض الأميني.','صامتة.'],
 ['وظيفة الميتوكوندريا:',['إنتاج الطاقة ATP','البناء الضوئي','صنع الدهون فقط','التخزين'],0,'محطة طاقة الخلية.','ATP.'],
 ['فصيلة الدم المانح العام:',['O-','AB+','A+','B-'],0,'O- لا أنتيجينات، يعطي للكل.','مانح عام.']]},
-{id:'math',branch:'علمي',icon:'📐',name:'الرياضيات',desc:'تفاضل وتكامل وجبر وهندسة فراغية.',summaries:[
+{id:'math',branch:'علمي',icon:'📐',name:'الرياضيات البحتة',desc:'تفاضل وتكامل وجبر وهندسة فراغية — لوحدها.',summaries:[
 ['التفاضل',['مشتقة xⁿ هي n xⁿ⁻¹. مشتقة sin x هي cos x، وeˣ مشتقتها نفسها.','النقطة الحرجة عند f′=0، والقيمة العظمى/الصغرى باختبار الإشارة.']],
 ['التكامل',['تكامل xⁿ هو xⁿ⁺¹/(n+1)+c. التكامل المحدود يحسب المساحة تحت المنحنى.']],
 ['الجبر والهندسة',['المحدد صفر يعني مصفوفة لا معكوس لها. المتجهات: الضرب القياسي = |a||b|cosθ.']]],
@@ -278,6 +283,23 @@ questions:[
 ['معادلة الدائرة x²+y²=25 نصف قطرها:',['5','25','10','√5'],0,'r²=25 إذن r=5.','الجذر.'],
 ['log₁₀(100) يساوي:',['2','10','100','1'],0,'10²=100.','أس العشرة.'],
 ['مجموع زوايا المثلث:',['180°','360°','90°','270°'],0,'مجموع داخلي المثلث 180.','أساسي.']]},
+{id:'math-applied',branch:'علمي',icon:'⚙️',name:'الرياضيات التطبيقية',desc:'استاتيكا وديناميكا — لوحدها.',summaries:[
+['الاستاتيكا في سطور',['محصلة قوتين متعامدتين: ح = √(ق₁²+ق₂²)، واتجاهها من ظاθ = ق₂/ق₁.','اتزان جسيم: مجموع مركبات القوى في س = صفر، وفي ص = صفر.','عزم قوة حول نقطة = القوة × البعد العمودي عن النقطة، وعزم الازدواج = القوة × البعد بين القوتين.','الاحتكاك النهائي = معامل الاحتكاك × رد الفعل العمودي.']],
+['الديناميكا في سطور',['معادلات الحركة بعجلة منتظمة: ع = ع₀ + جـ ن، ف = ع₀ن + ½جـ ن²، ع² = ع₀² + 2جـ ف.','قانون نيوتن الثاني: ق = ك جـ. كمية الحركة = ك ع، والدفع = القوة × الزمن = التغير في كمية الحركة.','الشغل = ق ف جتاθ، وطاقة الحركة = ½ ك ع²، وطاقة الوضع = ك جـ ف (الارتفاع).']],
+['قذيفة ومقذوفات',['الحركة الأفقية بسرعة ثابتة، والرأسية بعجلة الجاذبية لأسفل.','زمن الوصول لأقصى ارتفاع = ع₀جاθ / جـ، وأقصى ارتفاع = (ع₀جاθ)² / (2جـ).']]],
+questions:[
+['محصلة قوتين متعامدتين 3 و4 نيوتن:',['7 نيوتن','5 نيوتن','1 نيوتن','12 نيوتن'],1,'ح = √(3²+4²) = √25 = 5 نيوتن.','فيثاغورس.'],
+['جسيم في حالة اتزان تحت تأثير قوى، مجموع مركباتها:',['يساوي صفرًا في كل اتجاه','يساوي وزن الجسم دائمًا','أكبر من الصفر','يساوي أكبر قوة'],0,'الاتزان يعني محصلة صفر، فمجموع المركبات في س وفي ص كلٌّ صفر.','محصلة صفر.'],
+['عزم قوة 10 نيوتن حول نقطة بعدها العمودي عنها 2 متر:',['5 نيوتن·متر','20 نيوتن·متر','12 نيوتن·متر','8 نيوتن·متر'],1,'العزم = القوة × البعد العمودي = 10×2 = 20.','ق × البعد.'],
+['ازدواج قوتاه 6 نيوتن والبعد بينهما 0.5 متر، عزمه:',['12 نيوتن·متر','6 نيوتن·متر','3 نيوتن·متر','صفر'],2,'عزم الازدواج = القوة × البعد بين القوتين = 6×0.5 = 3.','ق × البعد بينهما.'],
+['معامل الاحتكاك بين جسم وسطح 0.4 ورد الفعل العمودي 50 نيوتن، الاحتكاك النهائي:',['20 نيوتن','125 نيوتن','54 نيوتن','0.008 نيوتن'],0,'الاحتكاك النهائي = μ × رد الفعل = 0.4×50 = 20.','μ × ر.'],
+['جسم يتحرك بسرعة منتظمة، عجلته:',['تساوي الجاذبية','تزداد','صفر','سالبة دائمًا'],2,'سرعة ثابتة يعني لا تغير، فالعجلة صفر.','ثابتة = صفر.'],
+['بدأ جسم بسرعة 5 م/ث وعجلة 2 م/ث²، سرعته بعد 3 ثوانٍ:',['11 م/ث','10 م/ث','16 م/ث','6 م/ث'],0,'ع = ع₀ + جـ ن = 5 + 2×3 = 11.','ع=ع₀+جـ ن.'],
+['سقط جسم من السكون بعجلة 10 م/ث²، المسافة في ثانيتين:',['40 مترًا','10 أمتار','5 أمتار','20 مترًا'],3,'ف = ع₀ن + ½جـ ن² = 0 + ½×10×4 = 20 مترًا.','½جـ ن².'],
+['قوة تؤثر على كتلة 2 كجم فتكسبها عجلة 3 م/ث²، مقدار القوة:',['1.5 نيوتن','5 نيوتن','6 نيوتن','9 نيوتن'],2,'ق = ك جـ = 2×3 = 6 نيوتن.','نيوتن الثاني.'],
+['كمية حركة جسم كتلته 4 كجم وسرعته 3 م/ث:',['12 كجم·م/ث','7 كجم·م/ث','1.33 كجم·م/ث','24 كجم·م/ث'],0,'كمية الحركة = الكتلة × السرعة = 4×3 = 12.','ك ع.'],
+['طاقة حركة جسم كتلته 2 كجم وسرعته 4 م/ث:',['8 جول','16 جول','32 جول','4 جول'],1,'طاقة الحركة = ½ ك ع² = ½×2×16 = 16 جول.','½ك ع².'],
+['دفع قوة 10 نيوتن تؤثر لمدة 0.5 ثانية:',['20 نيوتن·ثانية','5 نيوتن·ثانية','10.5 نيوتن·ثانية','صفر'],1,'الدفع = القوة × الزمن = 10×0.5 = 5، ويساوي التغير في كمية الحركة.','ق × ن.']]},
 {id:'history',branch:'أدبي',icon:'🏛️',name:'التاريخ',desc:'مصر والعالم العربي والحديث.',summaries:[
 ['مصر الحديثة',['محمد علي بنى دولة حديثة وجيشًا قويًا، ومعاهدة لندن 1840 حدت توسعه.','ثورة 1919 بقيادة سعد زغلول، واستقلال 1922 منقوص، ودستور 1923.']],
 ['العالم العربي',['سايكس بيكو قسمت المشرق، ووعد بلفور 1917 لليهود بفلسطين.','ثورة يوليو 1952 أنهت الملكية، وتأميم قناة السويس 1956.']]],
@@ -464,10 +486,11 @@ function updateTimer(){const el=$('hudTimer');const warn=timeLeft<=10;el.textCon
 let progress={};try{progress=JSON.parse(localStorage.getItem('yaThanaweya')||'{}')}catch(e){}
 function save(){localStorage.setItem('yaThanaweya',JSON.stringify(progress))}
 function totalQ(){return DATA.reduce((a,s)=>a+s.questions.length,0)}
+function renderTabs(active){const t=$('subjectTabs');if(!t)return;t.innerHTML='<button class="'+(!active?'on':'')+'" onclick="goHome()">🏠 الرئيسية</button>'+DATA.map(s=>'<button class="'+(s.id===active?'on':'')+'" onclick="openSubject(\''+s.id+'\')">'+s.icon+' '+s.name+'</button>').join('');const on=t.querySelector('button.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 function renderFilters(){const bs=['الكل','مشترك','علمي','أدبي'];$('filters').innerHTML=bs.map(b=>`<button class="${b===branch?'on':''}" onclick="setBranch('${b}')">${b}</button>`).join('')}
 function setBranch(b){branch=b;renderHome()}
 function renderHome(){
- renderFilters();
+ renderTabs(null);renderFilters();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
@@ -479,8 +502,8 @@ function renderHome(){
   <button class="btn" onclick="openSubject('${s.id}')">افتح المادة</button></div>`}).join('');
 }
 function show(id){['home','subjectView','quizView','resultView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
-function goHome(){clearInterval(timer);show('home');renderHome()}
-function openSubject(id){cur=DATA.find(s=>s.id===id);$('subTitle').textContent=cur.icon+' '+cur.name;$('subDesc').textContent=cur.desc+' ('+cur.questions.length+' سؤال)';
+function goHome(){clearInterval(timer);try{history.replaceState(null,'','#')}catch(e){}show('home');renderHome()}
+function openSubject(id){clearInterval(timer);cur=DATA.find(s=>s.id===id);if(!cur)return;try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);$('subTitle').textContent=cur.icon+' '+cur.name;$('subDesc').textContent=cur.desc+' ('+cur.questions.length+' سؤال)';
  $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${s[0]}</summary><ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
  show('subjectView')}
 $('startBtn').onclick=()=>{isRetry=false;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
@@ -547,6 +570,7 @@ $('retryBtn').onclick=()=>{if(!mistakes.length)return;const qs=mistakes.map(m=>m
 $('shareBtn').onclick=async()=>{const t=`جبت ${correctCount} من ${answered} في ${cur.name} على YA ثانوية عامة 🎮 ${location.href}`;
  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{await navigator.clipboard.writeText(t);alert('اتنسخت النتيجة، ابعتها لصحابك')}};
 renderHome();
+(function(){const h=(location.hash||'').slice(1);if(h&&DATA.some(s=>s.id===h))openSubject(h)})();
 /* PWA install */
 let deferred=null;const btn=$('installBtn');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
