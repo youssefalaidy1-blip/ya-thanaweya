@@ -54,6 +54,7 @@ details li{margin:6px 0;color:#d8d8e0}
 @keyframes bounce{50%{transform:translateY(-10px)}}
 .eq{font-family:ui-monospace,Consolas,monospace;direction:ltr;font-size:1.05rem;background:#0d0d13;border-radius:10px;padding:10px;margin-top:10px;color:#ffd7d7}
 .smoke{font-size:1.6rem;letter-spacing:6px}
+textarea{width:100%;min-height:130px;background:#1e1e28;color:#f2f2f5;border:1px solid #353544;border-radius:12px;padding:13px;font-size:1rem;font-family:inherit;line-height:1.8}.model{background:#101826;border:1px solid #2e5e9e;border-radius:14px;padding:14px;margin-top:14px;line-height:1.9;white-space:pre-line}.gradeRow{display:flex;gap:10px}.gradeRow .btn{flex:1}
 footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border-radius:8px;vertical-align:middle}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
 .modal .box{background:#17171f;border:1px solid #3a3a48;border-radius:18px;padding:22px;max-width:420px;line-height:1.9}
@@ -70,7 +71,7 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 <section id="home">
 <div class="hero">
 <h1>ذاكر تالتة ثانوي وانت بتلعب 🎮</h1>
-<p>كل المواد: ملخص سريع + أسئلة بشرح بسيط بعد كل إجابة. اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء التفاعلي.</p>
+<p>كل المواد: ملخص سريع + أسئلة بشرح بسيط، وأسئلة تطبيقية من الحياة ومقالية بإجابات نموذجية في الفيزياء والكيمياء والإنجليزي والعربي والأحياء. اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء التفاعلي.</p>
 <div class="stats">
 <div class="stat"><b id="stSubjects">0</b>مادة</div>
 <div class="stat"><b id="stQuestions">0</b>سؤال</div>
@@ -359,6 +360,74 @@ questions:[
 ['Je voudrais ___ café, s’il vous plaît.',['un','une','des livres','le école'],0,'Café مذكر مفرد = un.','Un café.'],
 ['«Bonjour» se dit:',['في الصباح للتحية','عند النوم','للاعتذار','للسؤال عن السعر'],0,'Bonjour تحية النهار.','تحية.']]}
 ];
+/* ===== أسئلة تطبيقية من الحياة + مقالية بإجابات نموذجية ===== */
+const APPLIED={
+arabic:[
+['🌍 تطبيقية: لافتة محل مكتوب عليها «خصوماتٌ كبيرةً اليوم» — الخطأ النحوي:',['كبيرةً يجب أن تكون كبيرةٌ لأنها نعت مرفوع','خصوماتٌ خطأ','اليوم خطأ','لا يوجد خطأ'],0,'خصوماتٌ مبتدأ مرفوع، ونعتها يتبعها في الرفع: كبيرةٌ.','النعت يتبع المنعوت.'],
+['🌍 تطبيقية: إعلان يقول «اشترِ الآن قبل نفاد الكمية!» الأسلوب الإنشائي غرضه:',['الأمر للحث والإغراء بالشراء','النهي','الاستفهام الحقيقي','النداء'],0,'فعل الأمر هنا لا يطلب من مساوٍ بل يحث الزبون على الشراء.','إعلان بيبيع.'],
+['🌍 تطبيقية: عنوان خبر «الأسعار تشتعل في الأسواق» الصورة البيانية:',['استعارة مكنية','تشبيه مفصل','كناية عن الكرم','سجع'],0,'شبه الأسعار بنار تشتعل وحذف النار وذكر صفتها.','الأسعار بتولع؟'],
+['🌍 تطبيقية: في رسالة رسمية «نرجو التفضل بالحضور» كلمة التفضل تدل على:',['الأدب والاحترام في الطلب','الأمر الجازم','السخرية','التعجب'],0,'صيغ التفضل والرجاء من أساليب الطلب المهذب.','لغة رسمية مهذبة.'],
+['🌍 تطبيقية: تعليمات دواء: «يُؤخذ قرصٌ واحدٌ كلَّ ثماني ساعات» كلمة قرصٌ:',['نائب فاعل مرفوع','فاعل','مفعول به منصوب','مبتدأ'],0,'يُؤخذ فعل مبني للمجهول، وقرص نائب فاعل مرفوع.','الفعل مبني للمجهول.'],
+['🌍 تطبيقية: صديقك قال «أنا تعبان جدًا» ورديت «سلامتك، ألف سلامة» — «ألف سلامة» أسلوب:',['دعاء','أمر','نهي','استفهام'],0,'الدعاء بالسلامة أسلوب إنشائي طلبي غرضه الدعاء.','بتدعيله.']],
+english:[
+['🌍 Real life: At the airport, the sign says "Boarding now". It means:',['Passengers should get on the plane now','The flight is cancelled','You must buy a ticket','The plane has landed'],0,'Boarding = getting on the plane.','Get on.'],
+['🌍 Real life: A medicine label says "Take twice a day after meals." You should take it:',['2 times daily, after eating','2 tablets at once before food','Once a week','Only at night'],0,'Twice a day = two times daily; after meals = after eating.','Twice = 2.'],
+['🌍 Real life: Your friend is late. You say: "You ___ have left earlier."',['should','must to','can to','will to'],0,'Should have + p.p. gives advice/regret about the past.','Advice about past.'],
+['🌍 Real life: An email ends "I look forward to hearing from you." The writer:',['expects a reply','is angry','refuses the offer','has already replied'],0,'Look forward to hearing from you = waiting for your reply.','Waiting for reply.'],
+['🌍 Real life: A shop sign: "Buy one, get one free." If you pay for 2 shirts, you take:',['4 shirts','2 shirts','3 shirts','1 shirt'],0,'Each paid shirt gives a free one: 2 paid + 2 free = 4.','BOGO.'],
+['🌍 Real life: "The battery is dead" on your phone means:',['It has no charge','It is broken forever','It is very old','It is full'],0,'A dead battery = empty, needs charging.','Charge it.']],
+physics:[
+['🌍 تطبيقية: غلاية 2000W تعمل 3 دقائق. الطاقة المستهلكة:',['360 كيلوجول','6 كيلوجول','6000 جول','100 كيلوجول'],0,'E=Pt=2000×180=360000 جول = 360 كيلوجول.','حوّل الدقائق لثواني.'],
+['🌍 تطبيقية: فيوز مكتوب عليه 10A في منزل جهده 220V. أقصى قدرة آمنة تقريبًا:',['2200W','22W','220W','10W'],0,'P=VI=220×10=2200 وات.','P=VI.'],
+['🌍 تطبيقية: لمبة LED قدرتها 10W بدل لمبة عادية 60W تعملان 5 ساعات يوميًا. التوفير اليومي:',['250 وات·ساعة','50 وات·ساعة','300 وات·ساعة','10 وات·ساعة'],0,'الفرق 50W × 5h = 250Wh.','الفرق × الزمن.'],
+['🌍 تطبيقية: شاحن موبايل يحوّل 220V إلى 5V. الجهاز المستخدم أساسًا:',['محول خافض للجهد','محرك','دينامو','مكثف فقط'],0,'المحول يغير الجهد المتردد، وهنا يخفضه.','220 إلى 5.'],
+['🌍 تطبيقية: سلك سخان رفيع يسخن أكثر من السلك السميك لأن مقاومته:',['أكبر فيولّد حرارة أكثر I²R','أصغر','صفر','لا علاقة'],0,'المساحة الأصغر مقاومة أكبر، والحرارة = I²Rt.','رفيع = مقاومة أكبر.'],
+['🌍 تطبيقية: لوح شمسي كفاءته تقل في يوم غائم لأن:',['شدة الضوء الساقط أقل ففوتونات أقل','سرعة الضوء تقل','تردد الضوء يختفي','الحرارة صفر'],0,'غيوم أقل ضوءًا يعني فوتونات أقل وتيارًا أقل.','فوتونات أقل.']],
+chemistry:[
+['🌍 تطبيقية: أقراص مضاد الحموضة تحتوي هيدروكسيد المغنيسيوم. تعمل لأنها:',['تعادل حمض المعدة الزائد','تزيد الحمض','توقف الهضم','تخدر المعدة'],0,'قاعدة ضعيفة تعادل HCl الزائد في المعدة.','تعادل.'],
+['🌍 تطبيقية: تحذير: لا تخلط الكلور (المبيض) مع منظف حمضي لأن الخليط:',['يطلق غاز الكلور السام','يصنع صابونًا','يبرد فقط','لا يحدث شيء'],0,'المبيض مع الحمض يحرر Cl₂ السام.','خطر حقيقي.'],
+['🌍 تطبيقية: الصابون لا يرغي جيدًا في الماء العسر بسبب أيونات:',['الكالسيوم والمغنيسيوم','الصوديوم','الكلوريد','البوتاسيوم'],0,'Ca²⁺ وMg²⁺ يرسبان الصابون ويمنعان الرغوة.','عسر الماء.'],
+['🌍 تطبيقية: دهان الحديد أو جلفنته يمنع الصدأ لأنه:',['يعزل الحديد عن الماء والأكسجين','يزيد الأكسدة','يغير لونه فقط','يجعله مغناطيسيًا'],0,'الصدأ يحتاج ماء وأكسجين، والعزل يمنعهما.','اعزل.'],
+['🌍 تطبيقية: بيكربونات الصوديوم مع الخل في المطبخ تفور بسبب غاز:',['ثاني أكسيد الكربون','الهيدروجين','الأكسجين','الكلور'],0,'حمض + بيكربونات يطلق CO₂.','فوران المطبخ.'],
+['🌍 تطبيقية: بطارية السيارة الرصاصية تحتوي حمض:',['الكبريتيك','الهيدروكلوريك','الخليك','الستريك'],0,'الإلكتروليت في بطارية الرصاص حمض كبريتيك مخفف.','بطارية عربية.']],
+biology:[
+['🌍 تطبيقية: تطعيم أغلب الطلبة يحمي حتى غير المطعمين بسبب:',['مناعة القطيع','المناعة السلبية','المضادات الحيوية','الطفرات'],0,'انتشار الفيروس يصعب عندما أغلب الناس محصنون.','قطيع محصن.'],
+['🌍 تطبيقية: إيقاف المضاد الحيوي قبل انتهاء الجرعة قد يسبب:',['بقاء بكتيريا مقاومة تتكاثر','شفاء أسرع دائمًا','مناعة ضد الفيروسات','لا أي أثر'],0,'البكتيريا الأقوى تنجو وتصبح مقاومة.','مقاومة.'],
+['🌍 تطبيقية: مريض سكر يحتاج إنسولين لأن جسمه:',['لا ينتج إنسولين كافيًا لتنظيم جلوكوز الدم','ينتج جلوكوز زائدًا من البنكرياس','لا يهضم البروتين','يفقد كرات حمراء'],0,'نقص الإنسولين يرفع جلوكوز الدم.','تنظيم السكر.'],
+['🌍 تطبيقية: نقل دم O- لمريض مجهول الفصيلة آمن غالبًا لأنه:',['لا يحمل أنتيجينات A أو B أو Rh','يحمل كل الأنتيجينات','لا يحتوي بلازما','فصيلة نادرة فقط'],0,'غياب الأنتيجينات يمنع التجلط المناعي.','مانح عام.'],
+['🌍 تطبيقية: رش مبيد يقتل الحشرات الضارة والنحل معًا يهدد المحصول لأن النحل:',['ملقح أساسي للنباتات','يأكل المحصول','يصنع المطر','يحلل التربة فقط'],0,'بدون تلقيح يقل إنتاج الثمار والبذور.','تلقيح.'],
+['🌍 تطبيقية: تحليل DNA يثبت النسب لأن:',['نصف DNA الطفل من الأب ونصفه من الأم','DNA يتغير كل يوم','كل الناس DNA متطابق','الدم لا يحتوي خلايا'],0,'مقارنة العلامات الوراثية تظهر الوراثة من الوالدين.','نصف ونصف.']]
+};
+const ESSAYS={
+arabic:[
+['✍️ مقالي: اشرح الفرق بين التشبيه البليغ والاستعارة المكنية مع مثال لكل منهما.','الإجابة النموذجية:\n• التشبيه البليغ: ذكر المشبه والمشبه به فقط وحذف الأداة ووجه الشبه. مثال: العلمُ نورٌ.\n• الاستعارة المكنية: تشبيه حُذف منه المشبه به وذُكرت صفة من صفاته. مثال: ضحك القمرُ (شبهناه بإنسان يضحك).\nالفرق الأساسي: في البليغ الطرفان موجودان، وفي المكنية المشبه به محذوف.','ابدأ بتعريف كل واحد ومثال.'],
+['✍️ مقالي: أعرب: «إنَّ الطالبَ المجتهدَ ناجحٌ» إعرابًا كاملًا.','الإجابة النموذجية:\n• إنَّ: حرف ناسخ يفيد التوكيد، ينصب الاسم ويرفع الخبر.\n• الطالبَ: اسم إن منصوب وعلامة نصبه الفتحة.\n• المجتهدَ: نعت منصوب وعلامة نصبه الفتحة.\n• ناجحٌ: خبر إن مرفوع وعلامة رفعه الضمة.','إن تنصب الأول وترفع الثاني.'],
+['✍️ مقالي: ما الفرق بين كان وإن من حيث العمل؟ اذكر مثالين.','الإجابة النموذجية:\n• كان وأخواتها أفعال ناسخة ترفع الاسم وتنصب الخبر: كان الجوُّ صافيًا.\n• إن وأخواتها حروف ناسخة تنصب الاسم وترفع الخبر: إن الجوَّ صافٍ.\nأي أنهما متعاكستان في العمل.','عكس بعض.'],
+['✍️ مقالي: كيف تستخرج الفكرة الرئيسية من فقرة في نص القراءة المتحررة؟','الإجابة النموذجية:\n• اقرأ الفقرة كاملة دون توقف عند كلمة صعبة.\n• اسأل: عن ماذا يتحدث الكاتب؟ وما الذي يريد إثباته؟\n• ابحث عن الجملة المفتاحية غالبًا في أول الفقرة أو آخرها.\n• لخّص الفكرة في جملة قصيرة من عندك، وتأكد أن باقي الجمل تخدمها.','عن ماذا؟ وماذا يريد؟']],
+english:[
+['✍️ Essay: Write a paragraph (5-6 lines) about how students can use technology wisely in studying.','Model answer:\nTechnology can help students study wisely if they use it with a plan. They can watch short lessons, practise questions online and organise their time with apps. However, they should avoid wasting hours on social media. Setting a timer and taking breaks keeps the mind fresh. In short, technology is a useful servant but a bad master.','Topic sentence, details, conclusion.'],
+['✍️ Essay: Explain the difference between present perfect and past simple with examples.','Model answer:\n• Past simple: finished action at a known past time. Example: I visited Luxor in 2024.\n• Present perfect: experience or unfinished time, no exact time. Example: I have visited Luxor twice.\nKeywords: yesterday/ago/last year with past simple; since/for/already/yet/ever with present perfect.','Finished time vs experience.'],
+['✍️ Essay: Write an email to a friend inviting him/her to study together before the exams.','Model answer:\nDear Ahmed,\nI hope you are well. The exams are getting closer, so why don\'t we study together at my house on Friday? We can revise physics and solve past papers. Please bring your notes. I am looking forward to seeing you.\nBest wishes,\nYoussef','Greeting, purpose, details, closing.'],
+['✍️ Essay: "Reading is the key to success." Discuss in a short paragraph.','Model answer:\nReading opens doors to knowledge in every subject. It improves vocabulary, strengthens memory and helps students understand questions faster. A student who reads daily also writes better and thinks more clearly. Therefore, reading is truly a key to success at school and in life.','Give reasons and examples.']],
+physics:[
+['✍️ مقالي: اشرح لماذا توصل الأجهزة المنزلية على التوازي لا على التوالي.','الإجابة النموذجية:\n• على التوازي يصل لكل جهاز نفس جهد المصدر (220V) فيعمل بكفاءته المصممة.\n• إذا تعطل جهاز أو أُطفئ، تستمر باقي الأجهزة لأن لكل منها مسارًا مستقلًا.\n• على التوالي يتقاسم الجهد بين الأجهزة فتضعف، وانقطاع واحد يوقف الكل.','جهد كامل ومسارات مستقلة.'],
+['✍️ مقالي: قارن بين المحرك الكهربي والدينامو من حيث تحويل الطاقة والقاعدة المستخدمة.','الإجابة النموذجية:\n• المحرك: يحول الطاقة الكهربية إلى ميكانيكية، ويعتمد على قوة المجال على سلك يحمل تيارًا، وقاعدته فلمنج لليد اليسرى.\n• الدينامو: يحول الطاقة الميكانيكية إلى كهربية بالحث الكهرومغناطيسي، وقاعدته فلمنج لليد اليمنى.','عكس بعض.'],
+['✍️ مقالي: لماذا لا ينبعث إلكترون من سطح معدن مهما زادت شدة ضوء تردده أقل من التردد الحرج؟','الإجابة النموذجية:\n• طاقة الفوتون E=hf تعتمد على التردد فقط لا الشدة.\n• إذا كان hf أقل من دالة الشغل، فالفوتون الواحد لا يكفي لتحرير إلكترون.\n• زيادة الشدة تعني فوتونات أكثر بنفس الطاقة الضعيفة، فلا انبعاث.','طاقة الفوتون بالتردد.'],
+['✍️ مقالي: احسب قدرة سخان مقاومته 44Ω يعمل على 220V، والطاقة المستهلكة في ساعتين.','الإجابة النموذجية:\n• التيار I=V/R=220/44=5A.\n• القدرة P=VI=220×5=1100W.\n• الطاقة في ساعتين: E=Pt=1.1kW×2h=2.2kWh (كيلوات ساعة).','أوم ثم قدرة ثم طاقة.']],
+chemistry:[
+['✍️ مقالي: اشرح كيف تميز عمليًا بين محلول كبريتات ومحلول كلوريد، مع المعادلات.','الإجابة النموذجية:\n• أضف محلول كلوريد الباريوم ثم حمضًا مخففًا.\n• الكبريتات تعطي راسبًا أبيض من كبريتات الباريوم لا يذوب في الحمض:\nBaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl\n• الكلوريد لا يعطي هذا الراسب، ويُكشف عنه بنترات الفضة: راسب أبيض من كلوريد الفضة يذوب في النشادر:\nAgNO₃ + NaCl → AgCl↓ + NaNO₃','راسب أبيض لا يذوب.'],
+['✍️ مقالي: قارن بين الخلية الجلفانية وخلية التحليل الكهربي.','الإجابة النموذجية:\n• الجلفانية: تفاعل تلقائي يحول طاقة كيميائية إلى كهربية، الأنود سالب.\n• التحليلية: مصدر خارجي يجبر تفاعلًا غير تلقائي، يحول كهربية إلى كيميائية، الأنود موجب.\n• في الحالتين: الأنود أكسدة والكاثود اختزال.','تلقائي مقابل مجبر.'],
+['✍️ مقالي: لماذا يزيل الإيثين لون ماء البروم بينما لا يفعل الإيثان ذلك؟','الإجابة النموذجية:\n• الإيثين ألكين فيه رابطة ثنائية غير مشبعة، يضيف البروم عليها فيتكون ثنائي برومو إيثان عديم اللون:\nC₂H₄ + Br₂ → C₂H₄Br₂\n• الإيثان ألكان مشبع روابطه أحادية، فلا يضيف البروم في الظروف العادية ويبقى اللون.','رابطة ثنائية تضيف.'],
+['✍️ مقالي: اشرح أثر زيادة الضغط على اتزان N₂ + 3H₂ ⇌ 2NH₃.','الإجابة النموذجية:\n• عدد مولات الغاز: المتفاعلات 4 مولات، النواتج مولان.\n• زيادة الضغط تدفع الاتزان نحو الطرف الأقل مولات غازية لتقليل الضغط (لوشاتيليه).\n• إذن يزداد إنتاج الأمونيا، ولهذا تُصنع تحت ضغط عالٍ.','الأقل مولات يكسب.']],
+biology:[
+['✍️ مقالي: اشرح الفرق بين المناعة النشطة والمناعة السلبية مع مثال لكل منهما.','الإجابة النموذجية:\n• النشطة: الجسم يصنع أجسامًا مضادة وخلايا ذاكرة بنفسه، بطيئة لكن طويلة. مثال: اللقاح أو الإصابة الطبيعية.\n• السلبية: أجسام مضادة جاهزة من الخارج، سريعة لكن قصيرة. مثال: المصل أو أجسام الأم للرضيع.','يصنع بنفسه مقابل جاهزة.'],
+['✍️ مقالي: تتبع رحلة جين من DNA حتى يصبح بروتينًا.','الإجابة النموذجية:\n• النسخ في النواة: يُبنى mRNA مكمل لشريط DNA بواسطة إنزيم بلمرة RNA.\n• يخرج mRNA للسيتوبلازم ويرتبط بالريبوسوم.\n• الترجمة: tRNA يجلب الأحماض الأمينية حسب كودونات mRNA، وتتكون سلسلة بروتين تنطوي لشكلها الوظيفي.','نسخ ثم ترجمة.'],
+['✍️ مقالي: لماذا يعد فقدان الملقحات كالنحل خطرًا على الأمن الغذائي؟','الإجابة النموذجية:\n• كثير من المحاصيل تحتاج تلقيحًا حشريًا لإنتاج الثمار والبذور.\n• قلة النحل تعني محصولًا أقل وأسعارًا أعلى وتنوعًا غذائيًا أفقر.\n• الحل: تقليل المبيدات الضارة وزراعة نباتات مزهرة وحماية خلايا النحل.','تلقيح = محصول.'],
+['✍️ مقالي: قارن بين الانقسام الميتوزي والميوزي من حيث العدد والوظيفة.','الإجابة النموذجية:\n• الميتوزي: انقسام واحد ينتج خليتين ثنائيتي المجموعة (46) مطابقة للأم، للنمو وتعويض التالف.\n• الميوزي: انقسامان ينتجان 4 خلايا أحادية (23) مختلفة وراثيًا، لتكوين المشيج والتنوع.','نمو مقابل مشيج.']]
+};
+DATA.forEach(s=>{if(APPLIED[s.id])s.questions.push(...APPLIED[s.id]);
+ if(ESSAYS[s.id])ESSAYS[s.id].forEach(e=>s.questions.push([e[0],[],-1,e[1],e[2],null,'essay']))});
+
 </script>
 <script>
 const $=id=>document.getElementById(id);
@@ -387,7 +456,7 @@ function openSubject(id){cur=DATA.find(s=>s.id===id);$('subTitle').textContent=c
  show('subjectView')}
 $('startBtn').onclick=()=>{qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
 function renderQ(){
- locked=false;const q=cur.questions[qi];
+ locked=false;window._essayShown=false;const q=cur.questions[qi];
  $('hudQ').textContent=`سؤال ${qi+1} / ${cur.questions.length}`;
  $('hudScore').textContent='⭐ '+score;$('hudHearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(3-hearts);
  $('hudStreak').textContent=streak>1?'🔥 ×'+streak:'';
@@ -395,12 +464,26 @@ function renderQ(){
  $('qText').textContent=q[0];
  const isLab=!!q[5];$('labBox').className=isLab?'lab':'lab hidden';
  $('labMsg').textContent='التجربة مستنية اختيارك…';$('labEq').classList.add('hidden');
- $('opts').innerHTML=q[1].map((o,i)=>`<button class="opt" onclick="answer(${i})">${'أبجد'[i]}. ${o}</button>`).join('');
+ if(q[6]==='essay'){$('opts').innerHTML='<textarea id="essayBox" placeholder="اكتب إجابتك هنا بكلماتك…"></textarea><button class="btn" onclick="showEssay()">شوف الإجابة النموذجية 📝</button>'}
+ else $('opts').innerHTML=q[1].map((o,i)=>`<button class="opt" onclick="answer(${i})">${'أبجد'[i]}. ${o}</button>`).join('');
  $('feedback').className='feedback hidden';$('hint').className='feedback hidden';$('nextBtn').classList.add('hidden');$('hintBtn').classList.remove('hidden');
- clearInterval(timer);timeLeft=60;$('hudTimer').textContent='⏱ 60';
- timer=setInterval(()=>{timeLeft--;$('hudTimer').textContent='⏱ '+timeLeft;if(timeLeft<=0){clearInterval(timer);answer(-1)}},1000);
+ clearInterval(timer);timeLeft=q[6]==='essay'?300:60;$('hudTimer').textContent='⏱ '+timeLeft;
+ timer=setInterval(()=>{timeLeft--;$('hudTimer').textContent='⏱ '+timeLeft;if(timeLeft<=0){clearInterval(timer);if(q[6]==='essay')showEssay();else answer(-1)}},1000);
 }
 $('hintBtn').onclick=()=>{const q=cur.questions[qi];$('hint').textContent='💡 '+(q[4]||'فكر في الفكرة الأساسية.');$('hint').classList.remove('hidden');score=Math.max(0,score-10);$('hudScore').textContent='⭐ '+score};
+
+function showEssay(){if(locked||window._essayShown)return;window._essayShown=true;clearInterval(timer);const q=cur.questions[qi];
+ const f=$('feedback');f.className='model';
+ f.innerHTML='<b>📝 الإجابة النموذجية:</b><br>'+q[3].replace(/\n/g,'<br>')+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟';
+ $('opts').innerHTML+='<div class="gradeRow"><button class="btn" onclick="gradeEssay(true)">✅ إجابتي صح</button><button class="btn ghost" onclick="gradeEssay(false)">❌ لسه ناقصاني</button></div>';
+ $('hintBtn').classList.add('hidden');}
+function gradeEssay(ok){if(locked)return;locked=true;answered++;const q=cur.questions[qi];
+ if(ok){correctCount++;streak++;score+=150+Math.min(50,streak*10)}else{hearts--;streak=0;mistakes.push(q[0])}
+ const f=$('feedback');f.className='feedback '+(ok?'ok':'no');
+ f.innerHTML=(ok?'✅ عاش! ':'📌 راجعها تاني. ')+'<b>الإجابة النموذجية:</b><br>'+q[3].replace(/\n/g,'<br>')+`<br>قلوب باقية: ${hearts}`;
+ $('hudScore').textContent='⭐ '+score;$('hudHearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(3-Math.max(0,hearts));
+ $('nextBtn').classList.remove('hidden');
+ $('nextBtn').textContent=(hearts<=0||qi>=cur.questions.length-1)?'شوف النتيجة 🏁':'التالي ⬅';}
 function answer(i){
  if(locked)return;locked=true;clearInterval(timer);answered++;
  const q=cur.questions[qi],ok=i===q[2];
