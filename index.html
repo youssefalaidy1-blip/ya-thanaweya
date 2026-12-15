@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy</title>
+<meta name="description" content="لعبة تدريب تالتة ثانوي: ملخصات وأسئلة كل المواد بشرح بسيط، ومعمل كيمياء تفاعلي.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YA ثانوية">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#0b0b0f;color:#f2f2f5}
+a{color:#ff5a5a}header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(11,11,15,.92);backdrop-filter:blur(8px);border-bottom:2px solid #c8102e}
+header img{width:40px;height:40px;border-radius:10px}header .brand{font-weight:800}header .brand small{display:block;color:#b9b9c4;font-weight:400}
+#installBtn{margin-inline-start:auto;background:#c8102e;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer}
+#installBtn:disabled{background:#2a2a33;color:#9a9aa6}
+main{max-width:980px;margin:auto;padding:18px 14px 60px}
+.hero{text-align:center;padding:22px 10px}.hero h1{font-size:2rem;margin:.2em 0}.hero p{color:#c9c9d4}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.stat{background:#17171f;border:1px solid #2b2b36;border-radius:14px;padding:10px 18px;text-align:center}.stat b{display:block;font-size:1.3rem;color:#ff5a5a}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.filters button{background:#17171f;color:#eee;border:1px solid #33333f;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700}
+.filters button.on{background:#c8102e;border-color:#c8102e;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#15151d;border:1px solid #2b2b36;border-radius:18px;padding:16px}
+.card h3{margin:.2em 0}.card p{color:#b9b9c4;font-size:.92rem}
+.tag{display:inline-block;background:#2a1218;color:#ff8a8a;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.btn{background:#c8102e;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
+.btn.ghost{background:#22222c;color:#eee;border:1px solid #3a3a48}
+.progress{height:9px;background:#26262f;border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#c8102e,#ff5a5a);width:0}
+details{background:#12121a;border:1px solid #2b2b36;border-radius:14px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:800}
+details li{margin:6px 0;color:#d8d8e0}
+.hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#15151d;border:1px solid #2b2b36;border-radius:14px;padding:10px 14px;margin:12px 0;font-weight:800}
+.q{background:#15151d;border:1px solid #2b2b36;border-radius:18px;padding:18px}
+.q h2{font-size:1.25rem;line-height:1.7}
+.opt{display:block;width:100%;text-align:right;background:#1e1e28;color:#f2f2f5;border:1px solid #353544;border-radius:12px;padding:13px 16px;margin:9px 0;cursor:pointer;font-size:1rem}
+.opt:hover{border-color:#c8102e}.opt.correct{background:#12351f;border-color:#2e9e57}.opt.wrong{background:#3d1420;border-color:#c8102e}
+.opt:disabled{cursor:default;opacity:.95}
+.feedback{border-radius:14px;padding:14px;margin-top:14px;line-height:1.8}.feedback.ok{background:#10281a;border:1px solid #2e9e57}.feedback.no{background:#2c1018;border:1px solid #c8102e}
+.hidden{display:none!important}
+.lab{text-align:center;background:radial-gradient(circle at 50% 30%,#23232f,#101016);border:1px solid #33333f;border-radius:18px;padding:16px;margin:14px 0}
+.flask{position:relative;width:110px;height:130px;margin:8px auto}
+.flask .neck{position:absolute;top:0;left:42px;width:26px;height:42px;border:4px solid #cfd2dc;border-bottom:0;border-radius:6px 6px 0 0}
+.flask .body{position:absolute;bottom:0;left:5px;width:100px;height:92px;border:4px solid #cfd2dc;border-radius:18px 18px 46px 46px;overflow:hidden;background:rgba(255,255,255,.04)}
+.liquid{position:absolute;bottom:0;left:0;width:100%;height:45%;background:#3b82f6;transition:all .8s}
+.bubble{position:absolute;bottom:6px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.85);animation:rise 1.1s infinite}
+@keyframes rise{to{transform:translateY(-52px);opacity:0}}
+.lab.success .liquid{background:#22c55e;height:62%}.lab.fail .liquid{background:#555;height:30%}
+.lab.fail .flask{animation:shake .45s 3}.lab.success .flask{animation:bounce .6s 2}
+@keyframes shake{25%{transform:translateX(-6px) rotate(-3deg)}75%{transform:translateX(6px) rotate(3deg)}}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+.eq{font-family:ui-monospace,Consolas,monospace;direction:ltr;font-size:1.05rem;background:#0d0d13;border-radius:10px;padding:10px;margin-top:10px;color:#ffd7d7}
+.smoke{font-size:1.6rem;letter-spacing:6px}
+footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border-radius:8px;vertical-align:middle}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
+.modal .box{background:#17171f;border:1px solid #3a3a48;border-radius:18px;padding:22px;max-width:420px;line-height:1.9}
+@media(max-width:560px){.hero h1{font-size:1.55rem}header .brand small{display:none}}
+</style>
+</head>
+<body>
+<header>
+<img src="icon-192.png" alt="YA">
+<div class="brand">YA ثانوية عامة<small>ملخصات وأسئلة تالتة ثانوي</small></div>
+<button id="installBtn">📲 ثبّت التطبيق</button>
+</header>
+<main>
+<section id="home">
+<div class="hero">
+<h1>ذاكر تالتة ثانوي وانت بتلعب 🎮</h1>
+<p>كل المواد: ملخص سريع + أسئلة بشرح بسيط بعد كل إجابة. اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء التفاعلي.</p>
+<div class="stats">
+<div class="stat"><b id="stSubjects">0</b>مادة</div>
+<div class="stat"><b id="stQuestions">0</b>سؤال</div>
+<div class="stat"><b id="stDone">0</b>مادة خلصتها</div>
+<div class="stat"><b id="stBest">0</b>أفضل نقط</div>
+</div>
+</div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="subjects"></div>
+<h2 style="margin-top:34px">📚 إزاي تذاكر هنا؟</h2>
+<details open><summary>الطريقة الصح</summary><ul>
+<li>اقرأ ملخص المادة الأول (٥ دقايق).</li>
+<li>العب الأسئلة، وكل غلطة اقرأ شرحها البسيط.</li>
+<li>خلصت المادة؟ ارجع لها بعد يومين عشان تثبت.</li>
+<li>الكيمياء فيها معمل: اختيارك الصح يشغّل التجربة، والغلط يبوّظها.</li>
+</ul></details>
+</section>
+
+<section id="subjectView" class="hidden">
+<button class="btn ghost" onclick="goHome()" style="width:auto">⬅ كل المواد</button>
+<h1 id="subTitle"></h1><p id="subDesc" style="color:#b9b9c4"></p>
+<h2>📝 الملخص السريع</h2><div id="summaries"></div>
+<button class="btn" id="startBtn">🎮 ابدأ الأسئلة</button>
+</section>
+
+<section id="quizView" class="hidden">
+<button class="btn ghost" onclick="goHome()" style="width:auto">⬅ خروج</button>
+<div class="hud"><span id="hudQ"></span><span id="hudScore"></span><span id="hudHearts"></span><span id="hudStreak"></span><span id="hudTimer" style="margin-inline-start:auto"></span></div>
+<div class="progress"><i id="qProg"></i></div>
+<div class="q">
+<div id="labBox" class="lab hidden">
+<div style="font-weight:800">🧪 معمل الكيمياء — اختار الصح وشوف التجربة</div>
+<div class="flask"><div class="neck"></div><div class="body"><div class="liquid" id="liquid"></div></div></div>
+<div id="labMsg">التجربة مستنية اختيارك…</div>
+<div class="eq hidden" id="labEq"></div>
+</div>
+<h2 id="qText"></h2>
+<div id="opts"></div>
+<button class="btn ghost" id="hintBtn" style="width:auto">💡 تلميح</button>
+<div id="hint" class="feedback hidden" style="background:#26220f;border:1px solid #8a7a2e"></div>
+<div id="feedback" class="feedback hidden"></div>
+<button class="btn hidden" id="nextBtn">التالي ⬅</button>
+</div>
+</section>
+
+<section id="resultView" class="hidden">
+<div class="q" style="text-align:center">
+<h1 id="resTitle"></h1><div id="resStars" style="font-size:2rem"></div>
+<p id="resText"></p>
+<div id="mistakes" style="text-align:right"></div>
+<button class="btn" onclick="goHome()">كل المواد</button>
+<button class="btn ghost" id="shareBtn">📤 شارك نتيجتك</button>
+</div>
+</section>
+</main>
+<footer>
+<img src="icon-192.png" alt="YA"> تصميم Youssef Alaidy ·
+<a href="https://t.me/youssef_alaidy" target="_blank" rel="noopener">@youssef_alaidy على تيليجرام</a>
+</footer>
+<div id="installModal" class="modal hidden"><div class="box">
+<h3>📲 تثبيت التطبيق</h3><p id="installText"></p>
+<button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')">تمام</button>
+</div></div>
+<script>
+const DATA=[
+{id:'arabic',branch:'مشترك',icon:'📖',name:'اللغة العربية',desc:'نحو وبلاغة وأدب ونصوص — أساس المجموع.',summaries:[
+['النحو في سطور',['المبتدأ والخبر مرفوعان، وكان وأخواتها ترفع الاسم وتنصب الخبر، وإن وأخواتها العكس.','الفاعل مرفوع والمفعول به منصوب، والحال منصوب ويصف هيئة صاحبه.','الممنوع من الصرف يُجر بالفتحة نيابة عن الكسرة ما لم يُضف أو يُعرّف بأل.']],
+['البلاغة بسرعة',['التشبيه: مشبه ومشبه به وأداة ووجه شبه. الاستعارة تشبيه حُذف أحد طرفيه.','الكناية معنى لازم من معنى آخر، والمجاز المرسل علاقة غير المشابهة.','الطباق تضاد، والمقابلة تضاد معنى بمعنى، والسجع توافق أواخر الجمل.']],
+['الأدب والنصوص',['المدارس: الإحياء والبعث (البارودي وشوقي)، الديوان، أبوللو، المهاجر.','في النص: الفكرة، العاطفة، الصور، الأسلوب (خبري/إنشائي)، ودلالة الألفاظ.']]],
+questions:[
+['«إن العلمَ نافعٌ» — خبر إن في الجملة:',['العلمَ','نافعٌ','إن','لا يوجد خبر'],1,'إن تنصب الاسم (العلمَ) وترفع الخبر (نافعٌ).','إن عكس كان.'],
+['«جاء الطالبُ مبتسمًا» كلمة «مبتسمًا»:',['حال منصوب','نعت مرفوع','مفعول به','خبر'],0,'مبتسمًا تصف هيئة الطالب وقت المجيء، فهي حال منصوب.','إزاي جاء؟'],
+['«رأيتُ مساجدَ كثيرةً» كلمة «مساجدَ» مجرورة/منصوبة بالفتحة لأنها:',['ممنوعة من الصرف','جمع مذكر سالم','مثنى','مبنية'],0,'مساجد على وزن مفاعل، صيغة منتهى الجموع، ممنوعة من الصرف.','وزن مفاعل.'],
+['«الجوُّ صافٍ» المبتدأ والخبر:',['كلاهما مرفوع','الخبر منصوب','المبتدأ منصوب','كلاهما مجرور'],0,'الجملة الاسمية: مبتدأ مرفوع وخبر مرفوع.','قاعدة أساسية.'],
+['«العلمُ نورٌ» الصورة البيانية:',['تشبيه بليغ','استعارة مكنية','كناية','مجاز مرسل'],0,'شبهنا العلم بالنور وحذفنا الأداة ووجه الشبه، فهو تشبيه بليغ.','مشبه ومشبه به بس.'],
+['«ضحك القمرُ» الصورة:',['استعارة مكنية','تشبيه مفصل','طباق','سجع'],0,'شبهنا القمر بإنسان يضحك وحذفنا الإنسان وذكرنا صفة من صفاته.','القمر بيضحك زي الإنسان.'],
+['«فلان كثير الرماد» كناية عن:',['الكرم','البخل','القوة','الذكاء'],0,'كثرة الرماد تعني كثرة الطبخ للضيوف، كناية عن الكرم.','بيطبخ كتير ليه؟'],
+['بين «الليل والنهار» محسن بديعي هو:',['طباق','جناس','سجع','تورية'],0,'الطباق جمع بين الشيء وضده.','ضدين في جملة.'],
+['رائد مدرسة الإحياء والبعث:',['محمود سامي البارودي','أحمد شوقي','العقاد','إيليا أبو ماضي'],0,'البارودي بعث الشعر العربي بعد ضعفه، وشوقي تلميذه.','بدأ النهضة الشعرية.'],
+['«كان الجوُّ صافيًا» خبر كان:',['صافيًا منصوب','الجو مرفوع','كان فعل ماضٍ','لا يوجد'],0,'كان ترفع الاسم (الجو) وتنصب الخبر (صافيًا).','كان عكس إن.'],
+['أسلوب «ما أجملَ السماءَ!» هو أسلوب:',['تعجب','نداء','نهي','استفهام'],0,'ما أفعلَ صيغة تعجب قياسية.','ما أجمل.'],
+['«يا طالبُ، اجتهد» المنادى نوعه:',['نكرة مقصودة مبني على الضم','مضاف منصوب','علم مبني','شبيه بالمضاف'],0,'طالب مقصود بعينه، نكرة مقصودة تبنى على الضم.','بننادي واحد معين.']]},
+{id:'english',branch:'مشترك',icon:'🇬🇧',name:'English',desc:'Grammar, vocabulary and reading — extra practice.',summaries:[
+['Grammar core',['Present perfect: have/has + p.p. for experience and unfinished time (since/for/already/yet).','Passive: be + p.p.; the doer is unknown or unimportant.','Conditionals: If + present, will (real future); If + past, would (imaginary).']],
+['Vocabulary & reading',['Guess meaning from context before translating every word.','Reading: skim for main idea, scan for details, watch pronouns (it/they refer to what?).','Linkers: however (contrast), therefore (result), moreover (addition), although (concession).']],
+['Writing',['Paragraph: topic sentence, supporting details, concluding sentence.','Email: greeting, purpose, details, polite closing.']]],
+questions:[
+['She ___ to London twice.',['has been','have been','is go','goes yesterday'],0,'Experience up to now = present perfect: has been.','Twice = experience.'],
+['I have lived here ___ 2020.',['since','for','from','at'],0,'Since + point in time (2020). For + duration.','2020 is a point.'],
+['The report ___ yesterday.',['was written','wrote','has write','is writing'],0,'Passive past: was + past participle.','The report receives the action.'],
+['If it rains, we ___ at home.',['will stay','would stay','stayed','stay yesterday'],0,'First conditional: If + present, will + verb.','Real future.'],
+['If I were rich, I ___ a school.',['would build','will build','build yesterday','am build'],0,'Second conditional (imaginary): If + past, would + verb.','Imaginary.'],
+['He is interested ___ science.',['in','on','at','for'],0,'Interested in is the fixed preposition.','Interested ___ .'],
+['The book ___ I bought is new.',['which','who','where','when'],0,'Which refers to things. Who is for people.','Book = thing.'],
+['She asked me where I ___.',['lived','live yesterday','am live','lives'],0,'Reported speech: backshift present to past.','Asked = past reporting.'],
+['Hardly had he arrived ___ it rained.',['when','than','then','that'],0,'Hardly...when is the pair. No sooner...than.','Hardly pairs with when.'],
+['He succeeded ___ hard work.',['through','by to','with of','from in'],0,'Through = by means of.','Means.'],
+['The synonym of "rapid" is:',['fast','slow','weak','late'],0,'Rapid means fast/quick.','Speed.'],
+['The antonym of "ancient" is:',['modern','old','antique','early'],0,'Ancient opposite is modern.','Old vs new.'],
+['Neither the teacher nor the students ___ late.',['were','was','is','be'],0,'Verb agrees with the nearer subject (students = were).','Nearer subject rules.'],
+['She made me ___ the homework again.',['do','to do','doing','done'],0,'Make + object + bare infinitive.','Make me do.'],
+['By this time tomorrow, we ___ the exam.',['will have finished','finish yesterday','finished','are finish'],0,'Future perfect: will have + p.p. before a future point.','By this time tomorrow.'],
+['He denied ___ the money.',['taking','to take','take','took'],0,'Deny + verb-ing.','Deny doing.'],
+['The film was so boring ___ I slept.',['that','than','to','for'],0,'So + adjective + that.','So...that.'],
+['___ the rain, the match continued.',['Despite','Although','Because','Unless'],0,'Despite + noun. Although + clause.','Despite + noun phrase.'],
+['She is used to ___ early.',['getting up','get up','got up','gets up'],0,'Be used to + verb-ing (accustomed).','Used to + ing here.'],
+['I wish I ___ more time.',['had','have yesterday','am having','will have'],0,'Wish + past simple for present unreal wish.','Wish about now = past form.'],
+['The man ___ car was stolen called the police.',['whose','who','which','whom'],0,'Whose shows possession.','His car.'],
+['He apologised ___ being late.',['for','to','of','with'],0,'Apologise for + verb-ing.','Apologise for.'],
+['Unless you study, you ___ pass.',["won't",'will','would yesterday','did'],0,'Unless = if not.','Unless = if not.'],
+['A "drought" is a long period without:',['rain','wind','sun','snow'],0,'Drought = no rain for a long time.','Dry land.']]},
+{id:'physics',branch:'علمي',icon:'⚛️',name:'الفيزياء',desc:'كهرباء ومغناطيسية وحديثة — أسئلة زيادة.',summaries:[
+['التيار الكهربي',['قانون أوم: V = IR. القدرة P = VI = I²R = V²/R.','التوصيل على التوالي: التيار ثابت والمقاومة الكلية مجموع. التوازي: الجهد ثابت ومقلوب الكلية مجموع المقلوبات.','كيرشوف: مجموع التيارات الداخلة = الخارجة، ومجموع الجهود في المسار المغلق = صفر.']],
+['المغناطيسية والحث',['القوة على سلك: F = BIL sinθ. عزم الازدواج على ملف: τ = NBIA sinθ.','الحث الكهرومغناطيسي: emf = -N ΔΦ/Δt، ولينز يعارض التغير.','المحول: Vs/Vp = Ns/Np، والقدرة ثابتة في المثالي.']],
+['الفيزياء الحديثة',['طاقة الفوتون E = hf = hc/λ. التأثير الكهروضوئي: KE = hf - φ.','مستويات ذرة الهيدروجين: En = -13.6/n² eV.','الليزر: انبعاث مستحث، ضوء مترابط وأحادي اللون.']]],
+questions:[
+['مقاومة 10Ω يمر بها تيار 2A، فرق الجهد:',['20V','5V','12V','0.2V'],0,'V=IR=2×10=20 فولت.','قانون أوم.'],
+['مقاومتان 6Ω و3Ω على التوازي، المكافئة:',['2Ω','9Ω','4.5Ω','18Ω'],0,'1/R=1/6+1/3=1/2 إذن R=2.','التوازي أقل من أصغر مقاومة.'],
+['مقاومتان 6Ω و3Ω على التوالي، المكافئة:',['9Ω','2Ω','3Ω','18Ω'],0,'التوالي يجمع: 6+3=9.','اجمع بس.'],
+['قدرة جهاز جهده 220V وتياره 2A:',['440W','110W','222W','218W'],0,'P=VI=220×2=440 وات.','P=VI.'],
+['وحدة المقاومة النوعية:',['Ω·m','Ω/m','Ω·m²','A·m'],0,'ρ وحدتها أوم·متر.','R=ρL/A.'],
+['سلك طوله يتضاعف ومساحته ثابتة، مقاومته:',['تتضاعف','تقل للنصف','ثابتة','تزيد 4 مرات'],0,'المقاومة تتناسب طرديًا مع الطول.','أطول = مقاومة أكبر.'],
+['القوة المغناطيسية على سلك موازٍ للمجال:',['صفر','أقصى ما يمكن','نصف القصوى','لا نهائية'],0,'sin0=0 فالقوة صفر.','F=BIL sinθ.'],
+['اتجاه القوة على شحنة متحركة يحدده:',['قاعدة اليد اليسرى/فلمنج','قانون أوم','كيرشوف','لينز'],0,'قاعدة فلمنج لليد اليسرى للمحرك.','يد يسرى = قوة.'],
+['وحدة الفيض المغناطيسي:',['ويبر','تسلا','أمبير','فولت'],0,'الفيض بالويبر، وكثافة الفيض بالتسلا.','Φ بالويبر.'],
+['قانون لنز يحدد:',['اتجاه التيار المستحث','قيمة المقاومة','سرعة الضوء','الشحنة'],0,'التيار المستحث يعارض التغير المسبب له.','معارضة التغير.'],
+['محول رافع للجهد عدد لفات ثانويه:',['أكبر من الابتدائي','أصغر','مساوٍ','صفر'],0,'Vs/Vp=Ns/Np، رفع الجهد يعني لفات أكثر.','لفات أكثر = جهد أكبر.'],
+['الدينامو يحول:',['طاقة ميكانيكية لكهربية','كهربية لميكانيكية','حرارية لضوئية','كيميائية لكهربية'],0,'المولد: حركة إلى كهرباء. المحرك العكس.','دينامو يولد.'],
+['طاقة الفوتون تتناسب مع:',['تردده طرديًا','طوله الموجي طرديًا','شدته','سرعته'],0,'E=hf، تردد أكبر طاقة أكبر.','E=hf.'],
+['في التأثير الكهروضوئي زيادة شدة الضوء تزيد:',['عدد الإلكترونات','طاقة كل إلكترون','التردد','دالة الشغل'],0,'الشدة = عدد فوتونات أكثر = إلكترونات أكثر، لا طاقة أكبر.','شدة = عدد.'],
+['أقل تردد يحرر إلكترون يسمى:',['التردد الحرج','تردد الرنين','التردد الأساسي','تردد القطع للمقاومة'],0,'دونه لا انبعاث مهما زادت الشدة.','حد أدنى.'],
+['طاقة مستوى n=1 في الهيدروجين:',['-13.6 eV','-3.4 eV','0','13.6 eV'],0,'En=-13.6/n²، عند n=1 تساوي -13.6.','الأرضي.'],
+['انتقال إلكترون لمستوى أعلى يحتاج:',['امتصاص طاقة','انبعاث طاقة','لا شيء','فقد إلكترون'],0,'الصعود يحتاج امتصاص فوتون بطاقة الفرق.','اطلع = امتص.'],
+['خاصية الليزر الأساسية:',['ترابط الضوء','تعدد الألوان','انتشار واسع','ضعف الشدة'],0,'الليزر مترابط وأحادي اللون ومتوازٍ.','انبعاث مستحث.'],
+['الأميتر يوصل في الدائرة على:',['التوالي','التوازي','لا يوصل','بين نقطتين فقط دائمًا'],0,'الأميتر يقيس التيار فيوصل توالي ومقاومته صغيرة.','تيار = توالي.'],
+['الفولتميتر مقاومته الداخلية:',['كبيرة جدًا','صغيرة جدًا','صفر','مساوية للمقاومة المقاسة'],0,'حتى لا يسحب تيارًا يغير القياس.','مقاومة كبيرة.'],
+['تيار 3A لمدة 10s، الشحنة المارة:',['30C','0.3C','13C','3C'],0,'Q=It=3×10=30 كولوم.','Q=It.'],
+['عند توصيل مقاومات توازي، الجهد عبر كل منها:',['متساوٍ','مختلف','صفر','مجموعها'],0,'التوازي جهد واحد للكل.','نفس النقطتين.'],
+['المكثف في دائرة تيار مستمر مستقرة يعمل كـ:',['دائرة مفتوحة','سلك','مقاومة صفر','مصدر'],0,'بعد الشحن يمنع مرور التيار المستمر.','يشحن ويقف.'],
+['سرعة موجة كهرومغناطيسية في الفراغ:',['3×10⁸ m/s','340 m/s','1500 m/s','تعتمد على ترددها'],0,'كل الموجات الكهرومغناطيسية بسرعة الضوء في الفراغ.','سرعة الضوء.']]},
+{id:'chemistry',branch:'علمي',icon:'🧪',name:'الكيمياء',desc:'عضوية وغير عضوية + معمل تفاعلي: اختيارك يشغّل التجربة.',summaries:[
+['الكيمياء العضوية',['الألكانات مشبعة أحادية، الألكينات فيها رابطة ثنائية، الألكاينات ثلاثية.','الكحولات فيها OH، الأحماض الكربوكسيلية COOH، الإسترات تتكون من حمض + كحول.','اختبار الألكين: يزيل لون ماء البروم.']],
+['الاتزان والكيمياء الكهربية',['ثابت الاتزان Kc يتغير بالحرارة فقط. لوشاتيليه: النظام يعارض التغير.','الأنود أكسدة والكاثود اختزال دائمًا. الخلية الجلفانية تلقائية، التحليلية غير تلقائية.','pH أقل من 7 حمضي، وأكبر قاعدي.']],
+['العناصر الانتقالية',['الحديد: Fe²⁺ أخضر فاتح، Fe³⁺ أصفر/بني. النحاس Cu²⁺ أزرق.','الكشف عن الكبريتات بكلوريد الباريوم: راسب أبيض لا يذوب في الحمض.']]],
+questions:[
+['🧪 في المعمل: أضفنا ماء البروم البرتقالي لغاز الإيثين. إيه اللي يحصل؟',['يختفي اللون البرتقالي','يزداد اللون','راسب أبيض','لا يتغير'],0,'الإيثين ألكين يضيف البروم على الرابطة الثنائية فيزول اللون.','رابطة ثنائية + بروم.', 'C₂H₄ + Br₂ → C₂H₄Br₂'],
+['🧪 حمض هيدروكلوريك + كربونات كالسيوم في أنبوبة. المشاهدة:',['فوران وغاز CO₂ يعكر ماء الجير','راسب أزرق','لهب أخضر','لا تفاعل'],0,'الأحماض مع الكربونات تطلق CO₂.','فوران = غاز.','CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑'],
+['🧪 قطعة صوديوم في الماء:',['تفاعل عنيف وغاز هيدروجين يشتعل بفرقعة','تذوب بهدوء','راسب أبيض','لا شيء'],0,'الصوديوم نشط جدًا مع الماء ويطلق H₂ وحرارة.','فلز قلوي + ماء.','2Na + 2H₂O → 2NaOH + H₂↑'],
+['🧪 محلول كبريتات النحاس الأزرق + مسمار حديد:',['يبهت اللون الأزرق ويترسب نحاس أحمر على المسمار','يزداد الزرقان','غاز أصفر','لا تفاعل'],0,'الحديد أنشط من النحاس فيحله محله.','إحلال بسيط.','Fe + CuSO₄ → FeSO₄ + Cu'],
+['🧪 الكشف عن أيون الكبريتات بكلوريد الباريوم يعطي:',['راسب أبيض لا يذوب في الحمض','راسب أزرق','غاز','لون بنفسجي'],0,'كبريتات الباريوم بيضاء غير ذوابة.','BaSO₄ أبيض.','BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl'],
+['🧪 عند تسخين كربونات النحاس الخضراء:',['تتحول لأكسيد نحاس أسود وCO₂','تذوب','تصبح زرقاء','تنفجر'],0,'التحلل الحراري للكربونات يعطي أكسيد وCO₂.','أخضر لأسود.','CuCO₃ →(Δ) CuO + CO₂↑'],
+['🧪 حمض + قلوي مع دليل فينولفثالين وردي، عند التعادل:',['يختفي اللون الوردي','يزداد الوردي','يصبح أسود','راسب'],0,'الفينولفثالين وردي في القلوي وعديم اللون في الحمض/المتعادل.','وردي يختفي.','HCl + NaOH → NaCl + H₂O'],
+['🧪 تحليل كهربي لمحلول كلوريد الصوديوم المركز، عند الأنود:',['غاز الكلور','غاز الهيدروجين','صوديوم','أكسجين فقط'],0,'أيونات الكلوريد تتأكسد عند الأنود لغاز الكلور.','أنود = أكسدة.','2Cl⁻ → Cl₂ + 2e⁻'],
+['الصيغة العامة للألكانات:',['CnH2n+2','CnH2n','CnH2n-2','CnHn'],0,'الألكانات مشبعة: CnH2n+2.','ميثان CH₄.'],
+['المجموعة الوظيفية للكحولات:',['-OH','-COOH','-CHO','-NH₂'],0,'الهيدروكسيل OH هي مجموعة الكحول.','OH.'],
+['الإستر يتكون من تفاعل:',['حمض كربوكسيلي + كحول','ألكان + أكسجين','حمض + معدن','ألكين + ماء'],0,'الأسترة: حمض + كحول ⇌ إستر + ماء.','رائحة فواكه.'],
+['أكسدة الكحول الأولي تعطي أولًا:',['ألدهيد','كيتون','إيثر','ألكان'],0,'أولي → ألدهيد → حمض كربوكسيلي.','درجتين أكسدة.'],
+['pH محلول قيمته 3 يعني أنه:',['حمضي','قاعدي','متعادل','ملحي'],0,'أقل من 7 حمضي.','7 هو الحد.'],
+['ثابت الاتزان Kc يتغير بتغير:',['درجة الحرارة فقط','التركيز','الضغط','المحفز'],0,'Kc ثابت عند حرارة ثابتة.','حرارة بس.'],
+['المحفز في الاتزان:',['يصل للاتزان أسرع دون تغيير موضعه','يزيد النواتج','يقلل النواتج','يغير Kc'],0,'المحفز يسرع الاتجاهين بالتساوي.','سرعة لا موضع.'],
+['في الخلية الجلفانية الأنود هو قطب:',['الأكسدة والسالب','الاختزال والموجب','الأكسدة والموجب دائمًا','لا تفاعل'],0,'جلفانية: أنود أكسدة وهو السالب.','AN OX.'],
+['عدد تأكسد الأكسجين في H₂O₂:',['-1','-2','0','+1'],0,'في فوق الأكسيد الأكسجين -1.','استثناء.'],
+['الحديد(III) مع هيدروكسيد الصوديوم يعطي راسب:',['بني محمر','أخضر فاتح','أزرق','أبيض'],0,'Fe(OH)₃ بني محمر. Fe(OH)₂ أخضر.','Fe³⁺ بني.'],
+['أقوى عامل مؤكسد بين الهالوجينات:',['الفلور','الكلور','البروم','اليود'],0,'الفلور أنشط الهالوجينات وأقواها أكسدة.','أعلى المجموعة.'],
+['رابطة الإيثاين (الأسيتيلين) بين الكربونتين:',['ثلاثية','أحادية','ثنائية','أيونية'],0,'الألكاينات روابط ثلاثية.','CnH2n-2.'],
+['البلمرة بالإضافة تحدث في:',['الألكينات','الألكانات','الأحماض','الكحولات فقط'],0,'الرابطة الثنائية تفتح للبلمرة مثل البولي إيثيلين.','رابطة ثنائية.'],
+['مول واحد من أي غاز في الظروف القياسية حجمه:',['22.4 لتر','1 لتر','44.8 لتر','24 لتر دائمًا'],0,'الحجم المولاري عند STP هو 22.4 لتر.','STP.'],
+['كتلة مول الماء H₂O:',['18 جم','16 جم','20 جم','10 جم'],0,'2×1+16=18.','H=1 O=16.'],
+['🧪 لهب بنزن + ملح صوديوم يعطي لون:',['أصفر ذهبي','أحمر قرمزي','أخضر','بنفسجي'],0,'الصوديوم أصفر، البوتاسيوم بنفسجي، الكالسيوم أحمر طوبي.','كشف اللهب.','Na⁺ → لهب أصفر ذهبي']]},
+{id:'biology',branch:'علمي',icon:'🧬',name:'الأحياء',desc:'وراثة وDNA ومناعة وبيئة.',summaries:[
+['DNA والوراثة',['DNA شريط مزدوج: A-T وC-G. النسخ يصنع mRNA، والترجمة تصنع بروتين في الريبوسوم.','الطفرة تغير في تسلسل القواعد، وقد تغير البروتين.']],
+['المناعة',['المناعة الطبيعية خط أول وثانٍ، والمكتسبة خلايا B (أجسام مضادة) وT.','اللقاح يعطي مناعة نشطة، والمصل مناعة سلبية جاهزة.']],
+['البيئة',['السلسلة الغذائية: منتج ← مستهلك أول ← ثانٍ، والطاقة تقل كل مستوى.']]],
+questions:[
+['قاعدة الأدينين A ترتبط في DNA بـ:',['الثايمين T','الجوانين G','السيتوزين C','اليوراسيل U'],0,'A-T وC-G في DNA.','A مع T.'],
+['مكان ترجمة mRNA لبروتين:',['الريبوسوم','النواة','الميتوكوندريا فقط','جولجي'],0,'الريبوسوم يقرأ الكودونات ويبني البروتين.','مصنع البروتين.'],
+['الإنزيم الذي يفك شريطي DNA:',['الهيليكيز','الليجيز','البوليميريز فقط','الأميليز'],0,'الهيليكيز يفك الالتفاف.','فك الشريط.'],
+['الخلايا المنتجة للأجسام المضادة:',['الخلايا B البلازمية','الخلايا T القاتلة','كرات الدم الحمراء','الصفائح'],0,'B تتحول لبلازمية تفرز أجسامًا مضادة.','B = أجسام مضادة.'],
+['اللقاح يعطي مناعة:',['نشطة طويلة','سلبية قصيرة','طبيعية فقط','لا مناعة'],0,'الجسم يصنع أجسامًا مضادة وخلايا ذاكرة.','نشطة.'],
+['عدد كروموسومات الخلية الجسدية في الإنسان:',['46','23','44','48'],0,'46 كروموسوم، والمشيج 23.','23 زوج.'],
+['الانقسام الميوزي ينتج خلايا:',['أحادية المجموعة الصبغية','ثنائية','مطابقة للأم','بلا نواة'],0,'الميوزي ينصف العدد للمشيج.','نصف العدد.'],
+['المنتجات في السلسلة الغذائية هي:',['النباتات الخضراء','آكلات اللحوم','المحللات فقط','الإنسان'],0,'النبات يصنع غذاءه بالبناء الضوئي.','بداية السلسلة.'],
+['هرمون الإنسولين يفرز من:',['جزر لانجرهانز بالبنكرياس','الغدة الدرقية','الكبد','النخامية'],0,'خلايا بيتا في البنكرياس.','سكر الدم.'],
+['الطفرة الصامتة:',['لا تغير الحمض الأميني','تقتل الخلية دائمًا','تغير كل البروتين','تحذف الجين'],0,'كودون مختلف لنفس الحمض الأميني.','صامتة.'],
+['وظيفة الميتوكوندريا:',['إنتاج الطاقة ATP','البناء الضوئي','صنع الدهون فقط','التخزين'],0,'محطة طاقة الخلية.','ATP.'],
+['فصيلة الدم المانح العام:',['O-','AB+','A+','B-'],0,'O- لا أنتيجينات، يعطي للكل.','مانح عام.']]},
+{id:'math',branch:'علمي',icon:'📐',name:'الرياضيات',desc:'تفاضل وتكامل وجبر وهندسة فراغية.',summaries:[
+['التفاضل',['مشتقة xⁿ هي n xⁿ⁻¹. مشتقة sin x هي cos x، وeˣ مشتقتها نفسها.','النقطة الحرجة عند f′=0، والقيمة العظمى/الصغرى باختبار الإشارة.']],
+['التكامل',['تكامل xⁿ هو xⁿ⁺¹/(n+1)+c. التكامل المحدود يحسب المساحة تحت المنحنى.']],
+['الجبر والهندسة',['المحدد صفر يعني مصفوفة لا معكوس لها. المتجهات: الضرب القياسي = |a||b|cosθ.']]],
+questions:[
+['مشتقة x³ هي:',['3x²','x²','3x','x⁴/4'],0,'أنزل الأس واضرب واطرح واحد.','n xⁿ⁻¹.'],
+['مشتقة sin x هي:',['cos x','-cos x','tan x','-sin x'],0,'مشتقة sin هي cos، ومشتقة cos هي -sin.','sin→cos.'],
+['تكامل 2x dx يساوي:',['x²+c','2+c','x+c','2x²+c'],0,'زود الأس واحد واقسم عليه.','عكس التفاضل.'],
+['نهاية sin x / x عندما x→0:',['1','0','∞','غير موجودة'],0,'نهاية مشهورة تساوي 1 بالراديان.','مشهورة.'],
+['إذا كانت f′ موجبة فالدالة:',['تزايدية','تناقصية','ثابتة','غير معرفة'],0,'ميل موجب يعني صاعدة.','ميل صاعد.'],
+['محدد مصفوفة [[1,2],[3,4]] يساوي:',['-2','10','2','-10'],0,'1×4-2×3=-2.','ad-bc.'],
+['الضرب القياسي لمتجهين متعامدين:',['صفر','واحد','أقصى قيمة','سالب دائمًا'],0,'cos90=0.','تعامد = صفر.'],
+['عدد طرق اختيار 2 من 5 (توافيق):',['10','20','25','5'],0,'C(5,2)=10.','5×4/2.'],
+['احتمال حدث مؤكد يساوي:',['1','0','0.5','∞'],0,'المؤكد احتماله واحد.','أكيد.'],
+['معادلة الدائرة x²+y²=25 نصف قطرها:',['5','25','10','√5'],0,'r²=25 إذن r=5.','الجذر.'],
+['log₁₀(100) يساوي:',['2','10','100','1'],0,'10²=100.','أس العشرة.'],
+['مجموع زوايا المثلث:',['180°','360°','90°','270°'],0,'مجموع داخلي المثلث 180.','أساسي.']]},
+{id:'history',branch:'أدبي',icon:'🏛️',name:'التاريخ',desc:'مصر والعالم العربي والحديث.',summaries:[
+['مصر الحديثة',['محمد علي بنى دولة حديثة وجيشًا قويًا، ومعاهدة لندن 1840 حدت توسعه.','ثورة 1919 بقيادة سعد زغلول، واستقلال 1922 منقوص، ودستور 1923.']],
+['العالم العربي',['سايكس بيكو قسمت المشرق، ووعد بلفور 1917 لليهود بفلسطين.','ثورة يوليو 1952 أنهت الملكية، وتأميم قناة السويس 1956.']]],
+questions:[
+['معاهدة لندن 1840 حدت من توسع:',['محمد علي','الخديو إسماعيل','سعد زغلول','عرابي'],0,'بعد انتصاراته في الشام تدخلت أوروبا.','محمد علي.'],
+['قائد ثورة 1919:',['سعد زغلول','مصطفى كامل','أحمد عرابي','محمد فريد'],0,'نفي سعد أشعل الثورة.','زعيم الأمة.'],
+['تصريح 28 فبراير 1922 أعطى مصر:',['استقلالًا منقوصًا','استقلالًا تامًا','حماية','جمهورية'],0,'بقيت تحفظات بريطانية أربعة.','منقوص.'],
+['تأميم قناة السويس كان سنة:',['1956','1952','1967','1973'],0,'عبد الناصر أممها 26 يوليو 1956.','بعد الثورة بأربع سنين.'],
+['وعد بلفور صدر سنة:',['1917','1916','1948','1936'],0,'وعد بريطاني بوطن قومي لليهود في فلسطين.','الحرب العالمية الأولى.'],
+['اتفاقية سايكس بيكو قسمت:',['المشرق العربي','المغرب العربي','الخليج فقط','مصر والسودان'],0,'بين بريطانيا وفرنسا سرًا 1916.','مشرق.'],
+['حرب أكتوبر 1973 بدأت بعبور:',['قناة السويس','نهر الأردن','الفرات','النيل'],0,'عبور خط بارليف.','العبور.'],
+['أول رئيس لمصر بعد ثورة يوليو:',['محمد نجيب','جمال عبد الناصر','السادات','مبارك'],0,'نجيب أول رئيس للجمهورية 1953.','نجيب أولًا.'],
+['معركة عين جالوت انتصر فيها:',['المماليك على المغول','العثمانيون','الفرنسيون','الإنجليز'],0,'قطز والظاهر بيبرس 1260م.','المغول.'],
+['حفر قناة السويس وافتتاحها في عهد:',['الخديو إسماعيل','محمد علي','عباس الأول','فؤاد'],0,'افتتحت 1869.','إسماعيل.']]},
+{id:'geography',branch:'أدبي',icon:'🌍',name:'الجغرافيا',desc:'سكان وموارد وبيئة وخرائط.',summaries:[
+['السكان',['الزيادة الطبيعية = مواليد - وفيات. الكثافة = السكان / المساحة.','الهجرة الداخلية من الريف للمدينة للعمل والخدمات.']],
+['الموارد والبيئة',['الموارد المتجددة كالشمس والرياح، وغير المتجددة كالنفط والفحم.','التصحر تدهور الأرض في المناطق الجافة.']]],
+questions:[
+['الكثافة السكانية تحسب بـ:',['السكان ÷ المساحة','المساحة ÷ السكان','المواليد - الوفيات','السكان × المساحة'],0,'عدد السكان في وحدة المساحة.','لكل كم².'],
+['الزيادة الطبيعية هي الفرق بين:',['المواليد والوفيات','الهجرة والمواليد','الذكور والإناث','الريف والحضر'],0,'مواليد ناقص وفيات.','طبيعية.'],
+['من الموارد المتجددة:',['الطاقة الشمسية','النفط','الفحم','الغاز الطبيعي'],0,'الشمس لا تنفد عمليًا.','متجددة.'],
+['التصحر يعني:',['تدهور الأرض وتحولها لصحراء','زيادة الأمطار','تشجير الغابات','فيضان الأنهار'],0,'فقدان الأرض إنتاجيتها في المناطق الجافة.','زحف الصحراء.'],
+['أطول أنهار العالم:',['النيل','الأمازون','المسيسيبي','اليانجتسي'],0,'النيل نحو 6650 كم.','نيل مصر.'],
+['خط الاستواء درجته:',['صفر','90 شمالًا','23.5','180'],0,'دوائر العرض تبدأ من الاستواء صفر.','صفر.'],
+['المناخ الموسمي يتميز بـ:',['أمطار صيفية غزيرة','جفاف دائم','ثلوج','حرارة ثابتة'],0,'رياح موسمية تحمل مطر الصيف.','مونسون.'],
+['الهجرة من الريف للمدينة تسمى:',['هجرة داخلية','هجرة خارجية','نزوح دولي','عودة'],0,'داخل حدود الدولة.','داخلية.'],
+['أكبر قارات العالم مساحة:',['آسيا','أفريقيا','أمريكا الشمالية','أوروبا'],0,'آسيا الأكبر سكانًا ومساحة.','آسيا.'],
+['الاحتباس الحراري سببه زيادة:',['غازات مثل CO₂','الأكسجين','النيتروجين','بخار الماء فقط'],0,'غازات الدفيئة تحبس الحرارة.','CO₂.']]},
+{id:'philosophy',branch:'أدبي',icon:'🤔',name:'الفلسفة والمنطق',desc:'منطق وأخلاق وفلسفة علم.',summaries:[
+['المنطق',['القياس: مقدمتان ونتيجة لازمة. الاستقراء من جزئيات لكلية.','المغالطة خطأ في الاستدلال يبدو صحيحًا.']],
+['الأخلاق',['الواجب عند كانط: افعل ما يصلح قانونًا عامًا. النفعية: أعظم سعادة لأكبر عدد.']]],
+questions:[
+['القياس المنطقي يتكون من:',['مقدمتين ونتيجة','سؤال وجواب','فرضية واحدة','تجربة'],0,'مقدمة كبرى وصغرى ثم نتيجة.','أرسطو.'],
+['الاستقراء ينتقل من:',['الجزئي إلى الكلي','الكلي إلى الجزئي','السبب للنتيجة فقط','اللغة للواقع'],0,'ملاحظة حالات ثم تعميم.','من أمثلة لقاعدة.'],
+['صاحب مذهب الواجب الأخلاقي:',['كانط','أرسطو','ابن خلدون','ديكارت'],0,'الأمر المطلق عند كانط.','كانط.'],
+['النفعية تقيس الفعل بـ:',['نتائجه وسعادته','نيته فقط','شكله','عمره'],0,'أعظم قدر من السعادة.','نتيجة.'],
+['«أنا أفكر إذن أنا موجود» لــ:',['ديكارت','أفلاطون','سقراط','الغزالي'],0,'الكوجيتو الديكارتي.','ديكارت.'],
+['المغالطة هي:',['استدلال خاطئ يبدو صحيحًا','برهان رياضي','تعريف','ملاحظة'],0,'خداع في الحجة.','يبدو صح.'],
+['علم الجمال يدرس:',['الجميل والفن','الأخلاق','الوجود','المعرفة'],0,'الإستطيقا.','جمال.'],
+['المنهج التجريبي يعتمد على:',['الملاحظة والتجربة','التأمل فقط','النقل','الحدس'],0,'بيكون ومنهج الاستقراء.','تجربة.'],
+['الحرية عند الوجودية مرتبطة بـ:',['المسؤولية','الحتمية','الصدفة','العادة'],0,'سارتر: الإنسان محكوم بالحرية ومسؤول.','مسؤولية.'],
+['الحد في المنطق هو:',['تعريف الشيء بذاتياته','اسم الشيء','مثال عليه','ضده'],0,'جنس وفصل.','تعريف جامع مانع.']]},
+{id:'psychology',branch:'أدبي',icon:'🧠',name:'علم النفس والاجتماع',desc:'شخصية وتعلم ومجتمع.',summaries:[
+['علم النفس',['التعلم تغير دائم نسبيًا في السلوك نتيجة الخبرة. التعزيز يقوي الاستجابة.','الشخصية تنظيم متكامل للسمات، والذكاء قدرة على التكيف وحل المشكلات.']],
+['الاجتماع',['التنشئة الاجتماعية تنقل ثقافة المجتمع للفرد. الأسرة أول مؤسساتها.']]],
+questions:[
+['التعلم هو تغير في السلوك نتيجة:',['الخبرة والممارسة','النضج فقط','التعب','المرض'],0,'شرط التعلم الخبرة.','خبرة.'],
+['التعزيز الإيجابي يعني:',['إضافة مثير محبب يقوي السلوك','عقاب','حذف مكافأة','تجاهل'],0,'مكافأة تزيد تكرار السلوك.','مكافأة.'],
+['أول مؤسسات التنشئة الاجتماعية:',['الأسرة','المدرسة','الإعلام','الأصدقاء'],0,'الأسرة أول ما يستقبل الطفل.','البيت.'],
+['الذكاء يقاس غالبًا بـ:',['اختبارات مقننة','الملاحظة العشوائية','الحلم','الانطباع'],0,'اختبارات ذكاء مقننة.','مقننة.'],
+['الدافعية هي:',['طاقة توجه السلوك لهدف','عادة فقط','انعكاس','نوم'],0,'محرك داخلي للسلوك.','هدف.'],
+['الانطواء والانبساط من سمات:',['الشخصية','الذكاء','الذاكرة','الإدراك'],0,'سمات شخصية عند يونج/أيزنك.','شخصية.'],
+['الضبط الاجتماعي يهدف إلى:',['تنظيم سلوك الأفراد وفق معايير المجتمع','إلغاء القوانين','زيادة الفوضى','عزل الفرد'],0,'قوانين وعادات وأعراف.','معايير.'],
+['الذاكرة قصيرة المدى سعتها:',['محدودة','لا نهائية','سنة كاملة','لا تخزن'],0,'نحو 7 وحدات.','محدودة.'],
+['القيادة الديمقراطية تعتمد على:',['المشاركة','الأوامر فقط','الفوضى','العقاب'],0,'مشاركة الأعضاء في القرار.','مشاركة.'],
+['الثقافة تشمل:',['العادات والقيم والمعارف','المباني فقط','الطبيعة','الوراثة'],0,'كل ما يكتسبه الإنسان كعضو مجتمع.','مكتسبة.']]},
+{id:'geology',branch:'علمي',icon:'🪨',name:'الجيولوجيا وعلوم البيئة',desc:'صخور ومعادن وزلازل وبيئة.',summaries:[
+['الصخور',['نارية من تبريد الصهارة، رسوبية من ترسيب، متحولة بالحرارة والضغط.','مقياس موس لصلادة المعادن من 1 التلك إلى 10 الألماس.']],
+['البيئة',['الزلازل من حركة الصفائح، ومقياس ريختر لقوتها.']]],
+questions:[
+['الصخور النارية تتكون من:',['تبريد الصهارة','ترسيب الرمال','الحرارة والضغط فقط','تبخر الماء'],0,'ماجما تبرد وتتصلب.','صهارة.'],
+['أصلب المعادن على مقياس موس:',['الألماس','الكوارتز','التلك','الجبس'],0,'الألماس درجة 10.','10.'],
+['الرخام صخر:',['متحول','ناري','رسوبي','بركاني'],0,'تحول الحجر الجيري بالحرارة والضغط.','من جيري.'],
+['مقياس قوة الزلزال:',['ريختر','موس','بوفورت','فهرنهايت'],0,'ريختر للطاقة المنطلقة.','زلزال.'],
+['الصفائح التكتونية تتحرك بسبب:',['تيارات الحمل في الوشاح','الرياح','المد والجزر','دوران القمر'],0,'حمل حراري تحت القشرة.','وشاح.'],
+['الفحم صخر:',['رسوبي عضوي','ناري','متحول','معدن نقي'],0,'بقايا نباتات مضغوطة.','نباتات قديمة.'],
+['طبقة الأوزون تحمي من:',['الأشعة فوق البنفسجية','الأمطار','الرياح','الزلازل'],0,'تمتص UV الضارة.','UV.'],
+['المياه الجوفية تتجمع في:',['الخزان الجوفي','السحاب','البحر فقط','الجليد فقط'],0,'طبقات مسامية مشبعة بالماء.','خزان.'],
+['البترول يتكون أساسًا من:',['بقايا كائنات بحرية دقيقة','أشجار فقط','صخور نارية','رمال'],0,'مواد عضوية بحرية تحت ضغط وحرارة.','بحري.'],
+['التعرية هي:',['تفتت ونقل الصخور','تكون الجبال','ذوبان الجليد فقط','ترسيب فقط'],0,'عوامل خارجية تفتت وتنقل.','تفتيت ونقل.']]},
+{id:'french',branch:'مشترك',icon:'🇫🇷',name:'اللغة الثانية (فرنساوي)',desc:'Grammaire et vocabulaire.',summaries:[
+['Grammaire',['Être: je suis, tu es, il est, nous sommes. Avoir: j’ai, tu as, il a, nous avons.','Passé composé: avoir/être + participe passé. Futur: infinitif + ai/as/a/ons/ez/ont.']],
+['Vocabulaire',['École, livre, ami, maison, ville, travail, famille.']]],
+questions:[
+['Je ___ étudiant.',['suis','es','est','sommes'],0,'Être avec je = suis.','Je suis.'],
+['Nous ___ un livre.',['avons','avez','ont','as'],0,'Avoir avec nous = avons.','Nous avons.'],
+['Hier, je ___ allé au marché.',['suis','ai','es','est'],0,'Aller uses être in passé composé.','Aller + être.'],
+['Demain, tu ___ à Paris.',['iras','vas hier','allais','es allé'],0,'Futur of aller: j’irai, tu iras.','Demain = futur.'],
+['«Merci beaucoup» veut dire:',['شكرًا جزيلًا','صباح الخير','إلى اللقاء','من فضلك'],0,'Merci = شكرًا.','Merci.'],
+['Le contraire de «grand» est:',['petit','beau','nouveau','rapide'],0,'Grand عكسه petit.','كبير/صغير.'],
+['Elle ___ une pomme.',['mange','manges','mangeons','mangent'],0,'Elle + verbe en -e.','Elle mange.'],
+['Où est la bibliothèque ? — ___ est près d’ici.',['Elle','Il','Nous','Vous'],0,'Bibliothèque مؤنثة = elle.','Féminin.'],
+['Je voudrais ___ café, s’il vous plaît.',['un','une','des livres','le école'],0,'Café مذكر مفرد = un.','Un café.'],
+['«Bonjour» se dit:',['في الصباح للتحية','عند النوم','للاعتذار','للسؤال عن السعر'],0,'Bonjour تحية النهار.','تحية.']]}
+];
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let branch='الكل',cur=null,qi=0,score=0,hearts=3,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false;
+let progress={};try{progress=JSON.parse(localStorage.getItem('yaThanaweya')||'{}')}catch(e){}
+function save(){localStorage.setItem('yaThanaweya',JSON.stringify(progress))}
+function totalQ(){return DATA.reduce((a,s)=>a+s.questions.length,0)}
+function renderFilters(){const bs=['الكل','مشترك','علمي','أدبي'];$('filters').innerHTML=bs.map(b=>`<button class="${b===branch?'on':''}" onclick="setBranch('${b}')">${b}</button>`).join('')}
+function setBranch(b){branch=b;renderHome()}
+function renderHome(){
+ renderFilters();
+ $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
+ $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
+ $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
+ $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
+  const p=progress[s.id]||{};const pct=p.done?100:0;
+  return `<div class="card"><span class="tag">${s.branch}</span><h3>${s.icon} ${s.name}</h3><p>${s.desc}</p>
+  <p>${s.questions.length} سؤال · ${s.summaries.length} ملخصات ${p.done?'· ✅ خلصتها':''} ${p.best?'· أفضل نقط '+p.best:''}</p>
+  <div class="progress"><i style="width:${pct}%"></i></div>
+  <button class="btn" onclick="openSubject('${s.id}')">افتح المادة</button></div>`}).join('');
+}
+function show(id){['home','subjectView','quizView','resultView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function goHome(){clearInterval(timer);show('home');renderHome()}
+function openSubject(id){cur=DATA.find(s=>s.id===id);$('subTitle').textContent=cur.icon+' '+cur.name;$('subDesc').textContent=cur.desc+' ('+cur.questions.length+' سؤال)';
+ $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${s[0]}</summary><ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
+ show('subjectView')}
+$('startBtn').onclick=()=>{qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
+function renderQ(){
+ locked=false;const q=cur.questions[qi];
+ $('hudQ').textContent=`سؤال ${qi+1} / ${cur.questions.length}`;
+ $('hudScore').textContent='⭐ '+score;$('hudHearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(3-hearts);
+ $('hudStreak').textContent=streak>1?'🔥 ×'+streak:'';
+ $('qProg').style.width=(qi/cur.questions.length*100)+'%';
+ $('qText').textContent=q[0];
+ const isLab=!!q[5];$('labBox').className=isLab?'lab':'lab hidden';
+ $('labMsg').textContent='التجربة مستنية اختيارك…';$('labEq').classList.add('hidden');
+ $('opts').innerHTML=q[1].map((o,i)=>`<button class="opt" onclick="answer(${i})">${'أبجد'[i]}. ${o}</button>`).join('');
+ $('feedback').className='feedback hidden';$('hint').className='feedback hidden';$('nextBtn').classList.add('hidden');$('hintBtn').classList.remove('hidden');
+ clearInterval(timer);timeLeft=60;$('hudTimer').textContent='⏱ 60';
+ timer=setInterval(()=>{timeLeft--;$('hudTimer').textContent='⏱ '+timeLeft;if(timeLeft<=0){clearInterval(timer);answer(-1)}},1000);
+}
+$('hintBtn').onclick=()=>{const q=cur.questions[qi];$('hint').textContent='💡 '+(q[4]||'فكر في الفكرة الأساسية.');$('hint').classList.remove('hidden');score=Math.max(0,score-10);$('hudScore').textContent='⭐ '+score};
+function answer(i){
+ if(locked)return;locked=true;clearInterval(timer);answered++;
+ const q=cur.questions[qi],ok=i===q[2];
+ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');if(j===i&&!ok)b.classList.add('wrong')});
+ if(ok){correctCount++;streak++;score+=100+Math.min(50,streak*10)+Math.max(0,timeLeft)}else{hearts--;streak=0;mistakes.push(q[0])}
+ if(q[5]){const lab=$('labBox');lab.classList.add(ok?'success':'fail');
+  $('labMsg').innerHTML=ok?'✅ التجربة نجحت! شوف الناتج:':'💨 التجربة باظت! الاختيار ده غلط، والناتج الصح:';
+  $('labEq').textContent=q[5];$('labEq').classList.remove('hidden');
+  if(ok){const liq=$('liquid');for(let k=0;k<8;k++){const b=document.createElement('span');b.className='bubble';b.style.left=(10+k*11)+'%';b.style.animationDelay=(k*0.13)+'s';liq.appendChild(b)}}}
+ const f=$('feedback');f.className='feedback '+(ok?'ok':'no');
+ f.innerHTML=(ok?'✅ إجابة صح! ':'❌ غلط. الإجابة الصح: <b>'+q[1][q[2]]+'</b><br>')+'<b>الفكرة بسيطة:</b> '+q[3]+`<br>قلوب باقية: ${hearts}`;
+ $('hudScore').textContent='⭐ '+score;$('hudHearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(3-Math.max(0,hearts));
+ $('hintBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');
+ $('nextBtn').textContent=(hearts<=0||qi>=cur.questions.length-1)?'شوف النتيجة 🏁':'التالي ⬅';
+}
+$('nextBtn').onclick=()=>{if(hearts<=0||qi>=cur.questions.length-1)finish();else{qi++;renderQ()}};
+function finish(){
+ clearInterval(timer);const total=cur.questions.length,doneAll=answered>=total;
+ const pct=answered?correctCount/answered:0;
+ const stars=hearts<=0?0:(pct>=0.9?3:pct>=0.7?2:pct>=0.5?1:0);
+ $('resTitle').textContent=hearts<=0?'💔 خلصت القلوب':'🎉 خلصت '+cur.name;
+ $('resStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+ $('resText').textContent=`إجابات صح: ${correctCount} من ${answered} سؤال جاوبته · نقطك ${score} · قلوب باقية ${Math.max(0,hearts)}`;
+ $('mistakes').innerHTML=mistakes.length?'<h3>📌 راجع دول قبل الامتحان</h3><ul>'+mistakes.map(m=>`<li>${m}</li>`).join('')+'</ul>':'<p>مفيش أخطاء، عاش! 🔥</p>';
+ const p=progress[cur.id]||{};p.best=Math.max(p.best||0,score);if(doneAll&&hearts>0)p.done=true;progress[cur.id]=p;save();
+ show('resultView');
+}
+$('shareBtn').onclick=async()=>{const t=`جبت ${correctCount} من ${answered} في ${cur.name} على YA ثانوية عامة 🎮 ${location.href}`;
+ if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{await navigator.clipboard.writeText(t);alert('اتنسخت النتيجة، ابعتها لصحابك')}};
+renderHome();
+/* PWA install */
+let deferred=null;const btn=$('installBtn');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function installed(){btn.textContent='✅ التطبيق مثبّت';btn.disabled=true}
+if(standalone)installed();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+addEventListener('appinstalled',installed);
+btn.onclick=async()=>{
+ if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ $('installText').innerHTML=ios?'على الآيفون: دوس زرار المشاركة ⬆️ تحت في Safari، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».':'من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+ $('installModal').classList.remove('hidden');
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
