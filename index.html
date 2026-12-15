@@ -41,6 +41,8 @@ details li{margin:6px 0;color:#d8d8e0}
 .opt:disabled{cursor:default;opacity:.95}
 .feedback{border-radius:14px;padding:14px;margin-top:14px;line-height:1.8}.feedback.ok{background:#10281a;border:1px solid #2e9e57}.feedback.no{background:#2c1018;border:1px solid #c8102e}
 .hidden{display:none!important}
+#hudTimer.warn{color:#ff5a5a;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.35}}
+.btn:disabled{opacity:.45;cursor:not-allowed}.mistakeCard{background:#1a1218;border:1px solid #5a2436;border-radius:12px;padding:12px;margin:10px 0;line-height:1.8}.mistakeCard b{color:#ff8a8a}
 .lab{text-align:center;background:radial-gradient(circle at 50% 30%,#23232f,#101016);border:1px solid #33333f;border-radius:18px;padding:16px;margin:14px 0}
 .flask{position:relative;width:110px;height:130px;margin:8px auto}
 .flask .neck{position:absolute;top:0;left:42px;width:26px;height:42px;border:4px solid #cfd2dc;border-bottom:0;border-radius:6px 6px 0 0}
@@ -110,7 +112,7 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 </div>
 <h2 id="qText"></h2>
 <div id="opts"></div>
-<button class="btn ghost" id="hintBtn" style="width:auto">💡 تلميح</button>
+<button class="btn ghost" id="hintBtn" style="width:auto">💡 تلميح (-10 نقط)</button>
 <div id="hint" class="feedback hidden" style="background:#26220f;border:1px solid #8a7a2e"></div>
 <div id="feedback" class="feedback hidden"></div>
 <button class="btn hidden" id="nextBtn">التالي ⬅</button>
@@ -122,6 +124,7 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 <h1 id="resTitle"></h1><div id="resStars" style="font-size:2rem"></div>
 <p id="resText"></p>
 <div id="mistakes" style="text-align:right"></div>
+<button class="btn hidden" id="retryBtn">🔁 راجع الغلطات بس</button>
 <button class="btn" onclick="goHome()">كل المواد</button>
 <button class="btn ghost" id="shareBtn">📤 شارك نتيجتك</button>
 </div>
@@ -425,13 +428,39 @@ biology:[
 ['✍️ مقالي: لماذا يعد فقدان الملقحات كالنحل خطرًا على الأمن الغذائي؟','الإجابة النموذجية:\n• كثير من المحاصيل تحتاج تلقيحًا حشريًا لإنتاج الثمار والبذور.\n• قلة النحل تعني محصولًا أقل وأسعارًا أعلى وتنوعًا غذائيًا أفقر.\n• الحل: تقليل المبيدات الضارة وزراعة نباتات مزهرة وحماية خلايا النحل.','تلقيح = محصول.'],
 ['✍️ مقالي: قارن بين الانقسام الميتوزي والميوزي من حيث العدد والوظيفة.','الإجابة النموذجية:\n• الميتوزي: انقسام واحد ينتج خليتين ثنائيتي المجموعة (46) مطابقة للأم، للنمو وتعويض التالف.\n• الميوزي: انقسامان ينتجان 4 خلايا أحادية (23) مختلفة وراثيًا، لتكوين المشيج والتنوع.','نمو مقابل مشيج.']]
 };
-DATA.forEach(s=>{if(APPLIED[s.id])s.questions.push(...APPLIED[s.id]);
+
+const EXTRA={
+philosophy:[
+['سقراط اشتهر بطريقة:',['الحوار والأسئلة','الكتابة المطولة','التجربة المعملية','الخطابة السياسية'],0,'سقراط كان يحاور الناس بأسئلة تكشف تناقض أفكارهم.','أسئلة وحوار.'],
+['كتاب «الجمهورية» في الفلسفة السياسية لــ:',['أرسطو','أفلاطون','كانط','ابن خلدون'],1,'الجمهورية لأفلاطون وفيها فكرة المدينة الفاضلة والملك الفيلسوف.','المدينة الفاضلة.'],
+['مغالطة «رجل القش» تعني:',['تشويه حجة الخصم ثم الرد على النسخة المشوهة','الاستشهاد بخبير','التعميم من حالة واحدة','التهديد بالقوة'],0,'بدل الرد على الحجة الحقيقية، نصنع نسخة ضعيفة منها ونرد عليها.','نسخة مشوهة.'],
+['«قابلية التكذيب» عند كارل بوبر تعني أن النظرية العلمية:',['يجب أن تكون قابلة للاختبار والدحض','صحيحة دائمًا','لا تُختبر','تعتمد على الحدس فقط'],0,'بوبر: العلمي هو ما يمكن اختباره واحتمال تكذيبه.','اختبار ودحض.'],
+['أخلاق الفضيلة عند أرسطو تركز على:',['نية الفاعل فقط','نتائج الفعل فقط','شخصية الإنسان وعاداته الطيبة','القوانين المكتوبة'],2,'أرسطو ركز على بناء شخصية فاضلة بالعادة والاعتدال.','شخصية وعادة.'],
+['ابن رشد اشتهر بـ:',['شرح فلسفة أرسطو والدفاع عن العقل','تأسيس علم الاجتماع','وضع المنطق الصوري','نظرية التطور'],0,'ابن رشد شرح أرسطو ودافع عن التوافق بين العقل والنقل.','شارح أرسطو.'],
+['التعميم المتسرع مغالطة تحدث عندما:',['نستنتج قاعدة عامة من أمثلة قليلة غير كافية','نستخدم تعريفًا دقيقًا','نقارن بين شيئين','نذكر مصدرًا موثوقًا'],0,'حالة أو حالتين لا تكفي لبناء حكم عام.','أمثلة قليلة.'],
+['الحتمية في الفلسفة تعني أن:',['كل حدث له أسباب تحدد وقوعه','الإنسان حر تمامًا بلا أسباب','الصدفة تحكم كل شيء','لا وجود للسببية'],0,'الحتمية: الأحداث محكومة بأسباب سابقة.','أسباب محددة.']],
+geology:[
+['الحدود المتقاربة بين الصفائح قد تنتج:',['جبالًا وخنادق محيطية','اتساع قاع المحيط فقط','لا شيء','أنهارًا فقط'],0,'تصادم الصفائح يرفع الجبال ويكوّن الخنادق.','تصادم.'],
+['الكوارتز درجته على مقياس موس:',['3','5','7','9'],2,'الكوارتز صلادته 7 على مقياس موس.','سبعة.'],
+['الحجر الجيري يتكون أساسًا من معدن:',['الكالسيت','الكوارتز','الفلسبار','الميكا'],0,'الحجر الجيري غني بكربونات الكالسيوم (كالسيت).','كربونات كالسيوم.'],
+['الأحافير المرشدة تفيد في:',['تحديد عمر الطبقات الصخرية','قياس حرارة الأرض','تكوين البترول مباشرة','منع الزلازل'],0,'وجود أحفورة مرشدة يدل على عمر الطبقة.','عمر الطبقة.'],
+['مركز الزلزال السطحي (البؤرة السطحية) هو النقطة:',['على سطح الأرض فوق بؤرة الزلزال مباشرة','في أعمق نقطة بالوشاح','عند أقرب بركان','في مركز الأرض'],0,'النقطة السطحية فوق البؤرة مباشرة.','فوق البؤرة.'],
+['غازات الكلوروفلوروكربون (CFC) اشتهرت بأنها:',['تستنزف طبقة الأوزون','تزيد الأكسجين','تمنع الزلازل','تخصب التربة'],0,'CFC تكسر جزيئات الأوزون في الستراتوسفير.','أوزون.'],
+['في دورة الصخور، الصخر الرسوبي يمكن أن يتحول إلى متحول بـ:',['التجوية فقط','الحرارة والضغط','التبريد السريع','الذوبان في الماء'],1,'الحرارة والضغط العميقان يحولان الصخور.','حرارة وضغط.'],
+['من أسباب التصحر:',['الرعي الجائر وقطع الأشجار','زيادة الغابات','ترشيد الري','حماية التربة'],0,'إزالة الغطاء النباتي تدهور التربة وتسرّع التصحر.','غطاء نباتي.']]
+};
+
+DATA.forEach(s=>{if(EXTRA[s.id])s.questions.push(...EXTRA[s.id]);if(APPLIED[s.id])s.questions.push(...APPLIED[s.id]);
  if(ESSAYS[s.id])ESSAYS[s.id].forEach(e=>s.questions.push([e[0],[],-1,e[1],e[2],null,'essay']))});
 
 </script>
 <script>
 const $=id=>document.getElementById(id);
-let branch='الكل',cur=null,qi=0,score=0,hearts=3,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false;
+let branch='الكل',cur=null,qi=0,score=0,hearts=3,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function modelText(q){return q[3].replace(/^(الإجابة النموذجية:|Model answer:)\s*\n?/,'')}
+function updateTimer(){const el=$('hudTimer');const warn=timeLeft<=10;el.textContent='⏱ '+timeLeft+(warn&&timeLeft>0?' ⚠️ الوقت بيخلص!':'');el.classList.toggle('warn',warn)}
 let progress={};try{progress=JSON.parse(localStorage.getItem('yaThanaweya')||'{}')}catch(e){}
 function save(){localStorage.setItem('yaThanaweya',JSON.stringify(progress))}
 function totalQ(){return DATA.reduce((a,s)=>a+s.questions.length,0)}
@@ -454,9 +483,10 @@ function goHome(){clearInterval(timer);show('home');renderHome()}
 function openSubject(id){cur=DATA.find(s=>s.id===id);$('subTitle').textContent=cur.icon+' '+cur.name;$('subDesc').textContent=cur.desc+' ('+cur.questions.length+' سؤال)';
  $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${s[0]}</summary><ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
  show('subjectView')}
-$('startBtn').onclick=()=>{qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
+$('startBtn').onclick=()=>{isRetry=false;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
 function renderQ(){
- locked=false;window._essayShown=false;const q=cur.questions[qi];
+ locked=false;hintUsed=false;window._essayShown=false;const q=cur.questions[qi];
+ const hb=$('hintBtn');hb.disabled=false;hb.textContent='💡 تلميح (-10 نقط)';$('hudTimer').classList.remove('warn');
  $('hudQ').textContent=`سؤال ${qi+1} / ${cur.questions.length}`;
  $('hudScore').textContent='⭐ '+score;$('hudHearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(3-hearts);
  $('hudStreak').textContent=streak>1?'🔥 ×'+streak:'';
@@ -464,31 +494,32 @@ function renderQ(){
  $('qText').textContent=q[0];
  const isLab=!!q[5];$('labBox').className=isLab?'lab':'lab hidden';
  $('labMsg').textContent='التجربة مستنية اختيارك…';$('labEq').classList.add('hidden');
- if(q[6]==='essay'){$('opts').innerHTML='<textarea id="essayBox" placeholder="اكتب إجابتك هنا بكلماتك…"></textarea><button class="btn" onclick="showEssay()">شوف الإجابة النموذجية 📝</button>'}
- else $('opts').innerHTML=q[1].map((o,i)=>`<button class="opt" onclick="answer(${i})">${'أبجد'[i]}. ${o}</button>`).join('');
+ if(q[6]==='essay'){$('opts').innerHTML='<textarea id="essayBox" oninput="essayInput()" placeholder="اكتب إجابتك هنا بكلماتك… (30 حرف على الأقل)"></textarea><div id="essayCount" style="color:#b9b9c4;margin-top:6px">0 / 30 حرف — اكتب إجابتك الأول</div><button class="btn" id="showEssayBtn" disabled onclick="showEssay()">شوف الإجابة النموذجية 📝</button>'}
+ else{const order=shuffle(q[1].map((o,i)=>i));$('opts').innerHTML=order.map((orig,pos)=>`<button class="opt" data-orig="${orig}" onclick="answer(${orig})">${'أبجد'[pos]}. ${q[1][orig]}</button>`).join('')}
  $('feedback').className='feedback hidden';$('hint').className='feedback hidden';$('nextBtn').classList.add('hidden');$('hintBtn').classList.remove('hidden');
- clearInterval(timer);timeLeft=q[6]==='essay'?300:60;$('hudTimer').textContent='⏱ '+timeLeft;
- timer=setInterval(()=>{timeLeft--;$('hudTimer').textContent='⏱ '+timeLeft;if(timeLeft<=0){clearInterval(timer);if(q[6]==='essay')showEssay();else answer(-1)}},1000);
+ clearInterval(timer);timeLeft=q[6]==='essay'?300:60;updateTimer();
+ timer=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timer);if(q[6]==='essay'){const f=$('feedback');f.className='feedback no';f.textContent='⏰ خلص الوقت! اكتب إجابتك (30 حرف على الأقل) وبعدين دوس «شوف الإجابة النموذجية» بنفسك.'}else answer(-1)}},1000);
 }
-$('hintBtn').onclick=()=>{const q=cur.questions[qi];$('hint').textContent='💡 '+(q[4]||'فكر في الفكرة الأساسية.');$('hint').classList.remove('hidden');score=Math.max(0,score-10);$('hudScore').textContent='⭐ '+score};
+function essayInput(){const box=$('essayBox');if(!box)return;const n=box.value.trim().length;const c=$('essayCount');if(c)c.textContent=n+' / 30 حرف'+(n>=30?' ✅ تقدر تشوف الإجابة النموذجية':' — كمّل كتابة');const b=$('showEssayBtn');if(b)b.disabled=n<30}
+$('hintBtn').onclick=()=>{if(hintUsed||locked)return;hintUsed=true;const hb=$('hintBtn');hb.disabled=true;hb.textContent='💡 استخدمت التلميح';const q=cur.questions[qi];$('hint').textContent='💡 '+(q[4]||'فكر في الفكرة الأساسية.');$('hint').classList.remove('hidden');score=Math.max(0,score-10);$('hudScore').textContent='⭐ '+score};
 
-function showEssay(){if(locked||window._essayShown)return;window._essayShown=true;clearInterval(timer);const q=cur.questions[qi];
+function showEssay(){if(locked||window._essayShown)return;const box=$('essayBox');if(!box||box.value.trim().length<30){essayInput();return}window._essayShown=true;clearInterval(timer);$('hudTimer').classList.remove('warn');const q=cur.questions[qi];
  const f=$('feedback');f.className='model';
- f.innerHTML='<b>📝 الإجابة النموذجية:</b><br>'+q[3].replace(/\n/g,'<br>')+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟';
+ f.innerHTML='<b>📝 الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟';
  $('opts').innerHTML+='<div class="gradeRow"><button class="btn" onclick="gradeEssay(true)">✅ إجابتي صح</button><button class="btn ghost" onclick="gradeEssay(false)">❌ لسه ناقصاني</button></div>';
  $('hintBtn').classList.add('hidden');}
 function gradeEssay(ok){if(locked)return;locked=true;answered++;const q=cur.questions[qi];
- if(ok){correctCount++;streak++;score+=150+Math.min(50,streak*10)}else{hearts--;streak=0;mistakes.push(q[0])}
+ if(ok){correctCount++;streak++;score+=150}else{hearts--;streak=0;mistakes.push({q:q[0],correct:'راجع الإجابة النموذجية تحت',explain:modelText(q),ref:q})}
  const f=$('feedback');f.className='feedback '+(ok?'ok':'no');
- f.innerHTML=(ok?'✅ عاش! ':'📌 راجعها تاني. ')+'<b>الإجابة النموذجية:</b><br>'+q[3].replace(/\n/g,'<br>')+`<br>قلوب باقية: ${hearts}`;
+ f.innerHTML=(ok?'✅ عاش! ':'📌 راجعها تاني. ')+'<b>الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+`<br>قلوب باقية: ${hearts}`;
  $('hudScore').textContent='⭐ '+score;$('hudHearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(3-Math.max(0,hearts));
  $('nextBtn').classList.remove('hidden');
  $('nextBtn').textContent=(hearts<=0||qi>=cur.questions.length-1)?'شوف النتيجة 🏁':'التالي ⬅';}
 function answer(i){
  if(locked)return;locked=true;clearInterval(timer);answered++;
  const q=cur.questions[qi],ok=i===q[2];
- document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');if(j===i&&!ok)b.classList.add('wrong')});
- if(ok){correctCount++;streak++;score+=100+Math.min(50,streak*10)+Math.max(0,timeLeft)}else{hearts--;streak=0;mistakes.push(q[0])}
+ document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const orig=+b.dataset.orig;if(orig===q[2])b.classList.add('correct');if(orig===i&&!ok)b.classList.add('wrong')});
+ if(ok){correctCount++;streak++;score+=100+Math.min(10,Math.max(0,Math.ceil(timeLeft/6)))}else{hearts--;streak=0;mistakes.push({q:q[0],correct:q[1][q[2]],explain:q[3],ref:q})}
  if(q[5]){const lab=$('labBox');lab.classList.add(ok?'success':'fail');
   $('labMsg').innerHTML=ok?'✅ التجربة نجحت! شوف الناتج:':'💨 التجربة باظت! الاختيار ده غلط، والناتج الصح:';
   $('labEq').textContent=q[5];$('labEq').classList.remove('hidden');
@@ -507,10 +538,12 @@ function finish(){
  $('resTitle').textContent=hearts<=0?'💔 خلصت القلوب':'🎉 خلصت '+cur.name;
  $('resStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
  $('resText').textContent=`إجابات صح: ${correctCount} من ${answered} سؤال جاوبته · نقطك ${score} · قلوب باقية ${Math.max(0,hearts)}`;
- $('mistakes').innerHTML=mistakes.length?'<h3>📌 راجع دول قبل الامتحان</h3><ul>'+mistakes.map(m=>`<li>${m}</li>`).join('')+'</ul>':'<p>مفيش أخطاء، عاش! 🔥</p>';
- const p=progress[cur.id]||{};p.best=Math.max(p.best||0,score);if(doneAll&&hearts>0)p.done=true;progress[cur.id]=p;save();
+ $('mistakes').innerHTML=mistakes.length?'<h3>📌 مراجعة الغلطات ('+mistakes.length+')</h3>'+mistakes.map(m=>`<div class="mistakeCard"><div>${esc(m.q)}</div><div>✅ الصح: <b>${esc(m.correct)}</b></div><div style="color:#d8d8e0">الفكرة بسيطة: ${esc(m.explain).replace(/\n/g,'<br>')}</div></div>`).join(''):'<p>مفيش أخطاء، عاش! 🔥</p>';
+ $('retryBtn').classList.toggle('hidden',!mistakes.length);
+ if(!isRetry){const p=progress[cur.id]||{};p.best=Math.max(p.best||0,score);if(doneAll&&hearts>0)p.done=true;progress[cur.id]=p;save()}
  show('resultView');
 }
+$('retryBtn').onclick=()=>{if(!mistakes.length)return;const qs=mistakes.map(m=>m.ref);cur=Object.assign({},cur,{questions:qs});isRetry=true;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];show('quizView');renderQ()};
 $('shareBtn').onclick=async()=>{const t=`جبت ${correctCount} من ${answered} في ${cur.name} على YA ثانوية عامة 🎮 ${location.href}`;
  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{await navigator.clipboard.writeText(t);alert('اتنسخت النتيجة، ابعتها لصحابك')}};
 renderHome();
