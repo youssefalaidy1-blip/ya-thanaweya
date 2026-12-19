@@ -306,22 +306,33 @@ function showInstallHelp(){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent
  $('installText').innerHTML=ios?'على الآيفون: دوس زرار المشاركة ⬆️ تحت في Safari، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».<br><br>على الأندرويد: من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».':'على الأندرويد: من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». لو الاختيار مش ظاهر، حدّث الصفحة وجرّب من Chrome.<br><br>على الآيفون: من Safari دوس المشاركة ⬆️ وبعدين «إضافة إلى الشاشة الرئيسية».';
  $('installModal').classList.remove('hidden')}
 btn.onclick=async()=>{
- if(deferred){try{deferred.prompt();const choice=await deferred.userChoice;deferred=null;if(choice&&choice.outcome==='accepted')return}catch(e){deferred=null}showInstallHelp();return}
+ if(deferred){try{const pr=deferred.prompt();if(pr&&pr.catch)pr.catch(()=>{});const choice=await deferred.userChoice.catch(()=>null);deferred=null;if(choice&&choice.outcome==='accepted')return}catch(e){deferred=null}showInstallHelp();return}
  showInstallHelp();
 };
 /* Visitor counter: hide the line if the badge is blocked/fails, never leave it empty */
 (function(){const img=$('visitsImg'),line=$('visitsLine');if(!img||!line)return;
- function hideVisits(){line.classList.add('hidden')}
+ let visitsOk=false;
+ function hideVisits(){visitsOk=false;line.classList.add('hidden')}
+ function checkVisits(){if(img.complete&&img.naturalWidth>=10){visitsOk=true;line.classList.remove('hidden')}else hideVisits()}
  img.addEventListener('error',hideVisits);
- img.addEventListener('load',()=>{if(!img.naturalWidth)hideVisits()});
- if(img.complete&&!img.naturalWidth)hideVisits();
- setTimeout(()=>{if(img.complete&&!img.naturalWidth)hideVisits()},8000)})();
+ img.addEventListener('load',checkVisits);
+ checkVisits();
+ document.addEventListener('DOMContentLoaded',checkVisits);
+ addEventListener('load',checkVisits);
+ [1000,3000,8000].forEach(ms=>setTimeout(()=>{if(!visitsOk)checkVisits()},ms))})();
 if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=false;
- function showUpdate(worker){if(updateShown||!navigator.serviceWorker.controller)return;updateShown=true;const b=$('updateBanner');if(b)b.classList.remove('hidden');
+ function notifyUpdate(){try{if('Notification' in window&&Notification.permission==='granted'&&swReg)swReg.showNotification('✨ فيه أسئلة جديدة في YA ثانوية!',{body:'أنا نزلت تحديث جديد، افتح التطبيق وحدّث عشان تشوف الأسئلة الجديدة.',icon:'icon-192.png',badge:'icon-192.png',tag:'ya-update'})}catch(e){}}
+ function showUpdate(worker){if(updateShown||!navigator.serviceWorker.controller)return;updateShown=true;const b=$('updateBanner');if(b)b.classList.remove('hidden');notifyUpdate();
   const btn=$('updateBtn');if(btn)btn.onclick=()=>{btn.disabled=true;btn.textContent='بحدّث…';worker.postMessage({type:'SKIP_WAITING'})}}
+ function checkUpdate(){if(swReg&&navigator.onLine)swReg.update().catch(()=>{})}
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
  navigator.serviceWorker.register('sw.js').then(reg=>{swReg=reg;
   if(reg.waiting)showUpdate(reg.waiting);
   reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&reg.waiting)showUpdate(reg.waiting)})});
-  setInterval(()=>{reg.update().catch(()=>{})},60*60*1000);
- }).catch(()=>{})}
+  checkUpdate();
+  setInterval(checkUpdate,60*60*1000);
+ }).catch(()=>{});
+ /* As soon as internet returns or the app is reopened, check for a new version */
+ window.addEventListener('online',checkUpdate);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+}
