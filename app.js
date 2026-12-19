@@ -32,11 +32,21 @@ function renderPlayer(){
  if($('boardStatus'))$('boardStatus').textContent=boardOnline?'🌐 الترتيب العام محدّث أونلاين — كل الطلبة في لوحة واحدة.':'دي لوحة نقطك على الجهاز ده، اجمع نقط واطلع الأول 🏆';
  if($('boardLeader'))$('boardLeader').textContent=top&&top.points>0?('👑 المتصدر دلوقتي: '+top.name+' بـ '+top.points+' نقطة — تقدر تعديه؟'):'👑 لسه مفيش متصدر — كن أول واحد يجمع نقط!';
 }
+function askName(inputId){const el=$(inputId),msg=$(inputId+'Msg');
+ if(msg)msg.textContent='اكتب اسمك الأول عشان نحسب نقطك';
+ if(el){el.classList.add('nameError');el.setAttribute('aria-invalid','true');
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  try{el.focus({preventScroll:true})}catch(e){el.focus()}}
+ return false}
+function clearNameMsg(inputId){const el=$(inputId),msg=$(inputId+'Msg');
+ if(msg)msg.textContent='';if(el){el.classList.remove('nameError');el.removeAttribute('aria-invalid')}}
+['homeName','subjectName'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>clearNameMsg(id))});
 function saveName(inputId){const el=$(inputId);const name=(el?el.value:'').trim().slice(0,30);
- if(name.length<2){alert('اكتب اسمك الأول (حرفين على الأقل)');if(el)el.focus();return false}
+ if(name.length<2)return askName(inputId);
+ clearNameMsg(inputId);
  profile.name=name;const e=boardEntry(name);profile.totalPoints=e.points;saveProfile();renderPlayer();return true}
 function ensureName(){const sn=$('subjectName');if(sn&&sn.value.trim()&&sn.value.trim()!==profile.name){if(!saveName('subjectName'))return false}
- if(!profile.name){alert('اكتب اسمك الأول عشان نقطك تتحفظ باسمك');if(sn)sn.focus();return false}return true}
+ if(!profile.name)return askName('subjectName');return true}
 function addPoints(points){const e=boardEntry(profile.name);e.points+=points;e.plays++;e.correct+=correctCount;e.answered+=answered;profile.totalPoints=e.points;saveProfile();renderPlayer();submitGlobalScore(points);return e}
 const DIFFS=[['mixed','🎲 مختلط'],['easy','🟢 سهل ×1'],['medium','🟡 متوسط ×1.5'],['hard','🔴 صعب ×2']];
 const CHAPTER_WEIGHTS={arabic:[30,30,40],english:[30,25,20,15,10],physics:[25,20,20,15,20],chemistry:[20,25,15,15,25],biology:[25,25,25,25],math:[20,25,25,30],'math-applied':[40,40,20],history:[65,35],geography:[30,25,25,20],philosophy:[35,20,25,20],psychology:[55,45],geology:[45,55],french:[60,40]};
