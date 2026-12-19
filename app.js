@@ -2,8 +2,8 @@ const $=id=>document.getElementById(id);
 let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='mixed',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[];
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-/* لغة الواجهة: عربي/EN، محفوظة على الجهاز. الأسئلة والملخصات تفضل زي ما هي. */
-let LANG='ar';try{LANG=localStorage.getItem('yaThanaweyaLang')==='en'?'en':'ar'}catch(e){}
+/* الموقع عربي بس. */
+let LANG='ar';try{localStorage.removeItem('yaThanaweyaLang')}catch(e){}
 function tr(ar,en){return LANG==='en'?en:ar}
 const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['ذاكر تالتة ثانوي وانت بتلعب 🎮','Study 3rd secondary while you play 🎮'],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:['👤 اكتب اسمك واجمع نقط','👤 Write your name and earn points'],saveName:['حفظ الاسم','Save name'],boardBig:['🏆 اجمع نقط واطلع الأول على لوحة الشرف!','🏆 Earn points and top the leaderboard!'],howTitle:['📚 إزاي تذاكر هنا؟','📚 How to study here?'],statsTitle:['📊 إحصائيات على الجهاز ده','📊 Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:['📚 مراجعة كل باب','📚 Review by chapter'],diffTitle:['🎚️ اختار صعوبة الأسئلة','🎚️ Choose difficulty'],summaryTitle:['📝 الملخص السريع','📝 Quick summary'],masteryTitle:['📊 تقدمك في كل باب (على الجهاز ده)','📊 Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:['✨ فيه أسئلة جديدة نزلت! حدّث عشان تشوفها.','✨ New questions are out! Update to see them.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:['🔁 راجع الغلطات بس','🔁 Review mistakes only'],shareBtn:['📤 شارك نتيجتك','📤 Share your result'],
 heroDesc:['أنا جهزت لك 13 مادة للعلمي والأدبي معًا: ملخص سريع + أسئلة بشرح بسيط + امتحان بنمط الوزارة وامتحان سريع، وأسئلة تطبيقية ومقالية بإجابات نموذجية. الفرنساوي هنا لغة تانية اختيارية (البدائل ألماني/إسباني مش موجودة عندي في الموقع دلوقتي). اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء اللي عملته لك.','I prepared 13 subjects for both Science and Literary sections: quick summaries + questions with simple explanations + ministry-style and quick exams, plus applied and essay questions with model answers. French here is an optional second language (German/Spanish are not on the site yet). Earn points, hearts and stars, and try the chemistry lab I made for you.'],
@@ -33,12 +33,11 @@ function branchName(b){return LANG==='en'?({'مشترك':'Common','علمي':'Sc
 function subjName(s){return LANG==='en'?(SUBJECT_EN[s.id]||s.name):s.name}
 function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';document.documentElement.dir=LANG==='en'?'ltr':'rtl';
  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=I18N[el.dataset.i18n];if(v)el.textContent=LANG==='en'?v[1]:v[0]});
- const lb=$('langBtn');if(lb){lb.textContent=LANG==='en'?'عربي':'EN';lb.setAttribute('aria-label',LANG==='en'?'التبديل للعربي':'Switch to English')}
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr('📲 ثبّت التطبيق','📲 Install app');
  const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v17 · ','Version v17 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v18 · ','Version v18 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -52,7 +51,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=17';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=18';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>reject(new Error('load failed'));document.head.appendChild(sc)});
@@ -208,7 +207,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v17 · ','Version v17 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v18 · ','Version v18 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -388,7 +387,7 @@ function reportProblem(btn){
  window.open('https://t.me/youssef_alaidy','_blank','noopener');
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{if(btn){const old=btn.textContent;btn.textContent='✅ اتنسخ البلاغ — الصقه في تيليجرام وابعت';setTimeout(()=>btn.textContent=old,4500)}}).catch(()=>{})}
 }
-const _lb=$('langBtn');if(_lb)_lb.onclick=()=>setLang(LANG==='en'?'ar':'en');applyLang();renderHome();loadGlobalBoard();
+applyLang();renderHome();loadGlobalBoard();
 (function(){const c=new URLSearchParams(location.search).get('c');const ch=c?decodeChallenge(c):null;
  if(ch&&DATA.some(s=>s.id===ch.s)){openSubject(ch.s);challenge={seed:ch.seed,oppName:ch.name,oppScore:ch.score};
   const n=$('challengeNote');if(n)n.textContent='🏆 '+(ch.name||'صاحبك')+' جاب '+ch.score+' من 10 في '+baseCur.name+' وبيتحداك في نفس الأسئلة. '+(profile.name?'دوس «تحدي صديق» عشان تلعب.':'اكتب اسمك ودوس «تحدي صديق» عشان تلعب.');return}
