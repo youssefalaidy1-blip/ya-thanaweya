@@ -21,12 +21,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <header>
 <img src="icon-192.png" alt="YA">
-<div class="brand">YA ثانوية عامة<small data-i18n="brandSub">ملخصات وأسئلة تالتة ثانوي</small></div>
+<div class="brand"><span data-i18n="brandName">YA ثانوية عامة</span><small data-i18n="brandSub">ملخصات وأسئلة تالتة ثانوي</small></div>
 <button id="installBtn" aria-label="تثبيت التطبيق">📲 ثبّت التطبيق</button><button id="langBtn" aria-label="Switch language / تبديل اللغة">EN</button>
 <nav id="subjectTabs" aria-label="صفحات المواد"></nav>
 </header>
@@ -35,7 +35,7 @@
 <section id="home">
 <div class="hero">
 <h1 data-i18n="heroTitle">ذاكر تالتة ثانوي وانت بتلعب 🎮</h1>
-<p>أنا جهزت لك 13 مادة للعلمي والأدبي معًا: ملخص سريع + أسئلة بشرح بسيط + امتحان بنمط الوزارة وامتحان سريع، وأسئلة تطبيقية ومقالية بإجابات نموذجية. الفرنساوي هنا لغة تانية اختيارية (البدائل ألماني/إسباني مش موجودة عندي في الموقع دلوقتي). اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء اللي عملته لك.</p>
+<p data-i18n="heroDesc">أنا جهزت لك 13 مادة للعلمي والأدبي معًا: ملخص سريع + أسئلة بشرح بسيط + امتحان بنمط الوزارة وامتحان سريع، وأسئلة تطبيقية ومقالية بإجابات نموذجية. الفرنساوي هنا لغة تانية اختيارية (البدائل ألماني/إسباني مش موجودة عندي في الموقع دلوقتي). اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء اللي عملته لك.</p>
 <div class="stats">
 <div class="stat"><b id="stSubjects">0</b><span data-i18n="stSubjects">مادة</span></div>
 <div class="stat"><b id="stQuestions">0</b><span data-i18n="stQuestions">سؤال</span></div>
@@ -49,36 +49,36 @@
 <div id="homeNameWrap"><div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" data-i18n="saveName" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p></div>
 <div id="homeNameSaved" class="nameSaved hidden"><span>👤 <b id="homeSavedName"></b></span><button type="button" class="nameEditBtn" id="homeEditNameBtn" onclick="editName('home')">✏️ تعديل الاسم</button></div>
 <div id="homeNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="homeNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="homeNameEditMsg"><button class="btn" id="homeSaveEditBtn" onclick="saveNameEdit('home')">حفظ</button><button class="btn ghost" id="homeCancelEditBtn" onclick="cancelNameEdit('home')">إلغاء</button></div><p class="nameMsg" id="homeNameEditMsg" role="alert" aria-live="polite"></p></div>
-<p>⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي ثابت 150 نقطة من غير مضاعف</p>
+<p id="pointsLine">⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي ثابت 150 نقطة من غير مضاعف</p>
 <div class="boardBanner">
 <div class="big" data-i18n="boardBig">🏆 اجمع نقط واطلع الأول على لوحة الشرف!</div>
-<p>كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.</p>
+<p data-i18n="boardSub">كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.</p>
 <p id="boardLeader" style="font-weight:800"></p>
 </div>
 <h3 id="boardTitle">🏆 لوحة الشرف</h3><p id="boardStatus" style="color:#b9b9c4">دي لوحة نقطك على الجهاز ده، اجمع نقط واطلع الأول 🏆</p>
 <div class="board" id="leaderboard"></div>
 </div>
 <div class="reminderCard">
-<h2 style="margin-top:0">🔔 تذكير مذاكرة يومي</h2>
-<p style="color:#c9c9d4;line-height:1.8">اختار معاد، وهنفكّرك تراجع باب وتجمع نقط. التفعيل اختياري وتقدر توقفه في أي وقت.</p>
+<h2 style="margin-top:0" data-i18n="reminderTitle">🔔 تذكير مذاكرة يومي</h2>
+<p style="color:#c9c9d4;line-height:1.8" data-i18n="reminderDesc">اختار معاد، وهنفكّرك تراجع باب وتجمع نقط. التفعيل اختياري وتقدر توقفه في أي وقت.</p>
 <div class="reminderRow">
-<label for="reminderTime"><b>المعاد</b></label>
+<label for="reminderTime"><b data-i18n="reminderTime">المعاد</b></label>
 <input type="time" id="reminderTime" value="19:00">
 <button class="btn" id="reminderBtn" onclick="toggleReminder()">فعّل التذكير 🔔</button>
 <button class="btn ghost hidden" id="reminderTest" onclick="sendStudyReminder(true)">جرّب تنبيه</button>
 </div>
 <p id="reminderStatus"></p>
 </div>
-<p style="color:#b9b9c4;line-height:1.8">📌 تقدمك ونقطك محفوظين على الجهاز ده، فلو فتحت من موبايل تاني هتبدأ من الأول هناك. والأسئلة المعلّمة «📄 بنمط امتحانات سابقة» أنا جهزتها بنفس أسلوب الامتحانات، مش نص رسمي منقول.</p>
+<p style="color:#b9b9c4;line-height:1.8" data-i18n="deviceNote">📌 تقدمك ونقطك محفوظين على الجهاز ده، فلو فتحت من موبايل تاني هتبدأ من الأول هناك. والأسئلة المعلّمة «📄 بنمط امتحانات سابقة» أنا جهزتها بنفس أسلوب الامتحانات، مش نص رسمي منقول.</p>
 <div class="filters" id="filters"></div>
 <div class="grid" id="subjects"></div>
 <h2 style="margin-top:34px" data-i18n="howTitle">📚 إزاي تذاكر هنا؟</h2>
 <details id="localStatsBox"><summary data-i18n="statsTitle">📊 إحصائيات على الجهاز ده</summary><div id="localStats"></div><p style="color:#b9b9c4" data-i18n="statsNote">دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.</p></details>
-<details open><summary>الطريقة الصح</summary><ul>
-<li>اقرأ ملخص المادة الأول (٥ دقايق).</li>
-<li>العب الأسئلة، وكل غلطة اقرأ شرحها البسيط.</li>
-<li>خلصت المادة؟ ارجع لها بعد يومين عشان تثبت.</li>
-<li>الكيمياء فيها معمل: اختيارك الصح يشغّل التجربة، والغلط يبوّظها.</li>
+<details open><summary data-i18n="howSummary">الطريقة الصح</summary><ul>
+<li data-i18n="how1">اقرأ ملخص المادة الأول (٥ دقايق).</li>
+<li data-i18n="how2">العب الأسئلة، وكل غلطة اقرأ شرحها البسيط.</li>
+<li data-i18n="how3">خلصت المادة؟ ارجع لها بعد يومين عشان تثبت.</li>
+<li data-i18n="how4">الكيمياء فيها معمل: اختيارك الصح يشغّل التجربة، والغلط يبوّظها.</li>
 </ul></details>
 </section>
 
@@ -86,14 +86,14 @@
 <button class="btn ghost" data-i18n="allSubjects" onclick="goHome()" style="width:auto">⬅ كل المواد</button>
 <h1 id="subTitle"></h1><p id="subDesc" style="color:#b9b9c4"></p>
 <div class="nameCard" id="subjectNameCard">
-<div id="subjectNameWrap"><label for="subjectName"><b>👤 اسمك</b></label>
-<div class="nameRow" style="margin-top:8px"><input type="text" id="subjectName" maxlength="30" placeholder="اكتب اسمك قبل ما تبدأ…" aria-describedby="subjectNameMsg"><button class="btn" onclick="saveName('subjectName')">حفظ</button></div><p class="nameMsg" id="subjectNameMsg" role="alert" aria-live="polite"></p></div>
+<div id="subjectNameWrap"><label for="subjectName"><b data-i18n="yourName">👤 اسمك</b></label>
+<div class="nameRow" style="margin-top:8px"><input type="text" id="subjectName" maxlength="30" placeholder="اكتب اسمك قبل ما تبدأ…" aria-describedby="subjectNameMsg"><button class="btn" data-i18n="save" onclick="saveName('subjectName')">حفظ</button></div><p class="nameMsg" id="subjectNameMsg" role="alert" aria-live="polite"></p></div>
 <div id="subjectNameSaved" class="nameSaved hidden"><span>👤 <b id="subjectSavedName"></b></span><button type="button" class="nameEditBtn" id="subjectEditNameBtn" onclick="editName('subject')">✏️ تعديل الاسم</button></div>
 <div id="subjectNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="subjectNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="subjectNameEditMsg"><button class="btn" id="subjectSaveEditBtn" onclick="saveNameEdit('subject')">حفظ</button><button class="btn ghost" id="subjectCancelEditBtn" onclick="cancelNameEdit('subject')">إلغاء</button></div><p class="nameMsg" id="subjectNameEditMsg" role="alert" aria-live="polite"></p></div>
 </div>
 <h2 data-i18n="chaptersTitle">📚 مراجعة كل باب</h2>
-<p style="color:#b9b9c4">اختار باب واحد تراجع عليه، أو راجع المادة كلها. الوزن اللي جنب كل باب تقريبي مني عشان تعرف تبدأ بإيه، مش وزن رسمي.</p>
-<p style="color:#b9b9c4">📄 الأسئلة المعلّمة «بنمط امتحانات سابقة» بنفس أسلوب الامتحانات، مش نص رسمي منقول.</p>
+<p style="color:#b9b9c4" data-i18n="chapterIntro">اختار باب واحد تراجع عليه، أو راجع المادة كلها. الوزن اللي جنب كل باب تقريبي مني عشان تعرف تبدأ بإيه، مش وزن رسمي.</p>
+<p style="color:#b9b9c4" data-i18n="pastNote">📄 الأسئلة المعلّمة «بنمط امتحانات سابقة» بنفس أسلوب الامتحانات، مش نص رسمي منقول.</p>
 <div class="chapterGrid" id="chapterGrid"></div>
 <h2 data-i18n="diffTitle">🎚️ اختار صعوبة الأسئلة</h2>
 <div class="choiceRow" id="diffRow"></div>
@@ -115,8 +115,8 @@
 <div class="progress" role="progressbar" aria-label="تقدم الأسئلة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgWrap"><i id="qProg"></i></div>
 <div class="q">
 <div id="labBox" class="lab hidden">
-<div class="labTitle">🧪 معمل الكيمياء ثلاثي الأبعاد — اختار الصح وشوف التجربة</div>
-<div class="labHint">حرّك الماوس أو صباعك فوق المعمل عشان تشوفه من زاوية تانية 👀</div>
+<div class="labTitle" data-i18n="labTitle">🧪 معمل الكيمياء ثلاثي الأبعاد — اختار الصح وشوف التجربة</div>
+<div class="labHint" data-i18n="labHint">حرّك الماوس أو صباعك فوق المعمل عشان تشوفه من زاوية تانية 👀</div>
 <div class="labScene" id="labScene" aria-hidden="true">
 <div class="shelf">
 <span class="bottle" style="--c:#2563eb;left:4%"></span><span class="bottle" style="--c:#dc2626;left:18%;height:40px"></span><span class="bottle" style="--c:#16a34a;right:18%;height:42px"></span><span class="bottle" style="--c:#9333ea;right:4%"></span>
@@ -159,15 +159,16 @@
 <a href="https://t.me/youssef_alaidy" target="_blank" rel="noopener">@youssef_alaidy على تيليجرام</a>
 <div><button class="reportBtn" onclick="reportProblem(this)">🐞 بلّغ عن مشكلة / اقترح تعديل على تيليجرام</button></div>
 <div class="reportNote">الزرار بيفتح محادثتي على تيليجرام وبينسخ نص البلاغ (ومعه المادة والسؤال لو إنت جوّه سؤال) — الصقه وابعتلي على طول وأنا هراجعه.</div>
+<div id="appVersion" style="margin-top:10px;color:#b9b9c4;font-size:.85rem"></div>
 <div id="visitsLine" class="hidden" style="margin-top:12px">👁️ زيارات الموقع (النهاردة / الكل):
 <a href="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya/" target="_blank" rel="noopener" title="إحصائيات زيارات الموقع"><img id="visitsImg" src="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=e11d48&amp;labelColor=111827" alt="عدد زيارات موقع YA ثانوية عامة" onerror="document.getElementById('visitsLine').classList.add('hidden')" style="width:auto;height:20px;vertical-align:middle;border-radius:4px"></a>
 </div>
 </footer>
 <div id="installModal" class="modal hidden"><div class="box">
-<h3>📲 تثبيت التطبيق</h3><p id="installText"></p>
-<button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')">تمام</button>
+<h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
+<button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js"></script>
-<script src="app.js"></script>
+<script src="questions.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

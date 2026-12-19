@@ -5,16 +5,41 @@ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 /* لغة الواجهة: عربي/EN، محفوظة على الجهاز. الأسئلة والملخصات تفضل زي ما هي. */
 let LANG='ar';try{LANG=localStorage.getItem('yaThanaweyaLang')==='en'?'en':'ar'}catch(e){}
 function tr(ar,en){return LANG==='en'?en:ar}
-const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['ذاكر تالتة ثانوي وانت بتلعب 🎮','Study 3rd secondary while you play 🎮'],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:['👤 اكتب اسمك واجمع نقط','👤 Write your name and earn points'],saveName:['حفظ الاسم','Save name'],boardBig:['🏆 اجمع نقط واطلع الأول على لوحة الشرف!','🏆 Earn points and top the leaderboard!'],howTitle:['📚 إزاي تذاكر هنا؟','📚 How to study here?'],statsTitle:['📊 إحصائيات على الجهاز ده','📊 Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:['📚 مراجعة كل باب','📚 Review by chapter'],diffTitle:['🎚️ اختار صعوبة الأسئلة','🎚️ Choose difficulty'],summaryTitle:['📝 الملخص السريع','📝 Quick summary'],masteryTitle:['📊 تقدمك في كل باب (على الجهاز ده)','📊 Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:['✨ فيه أسئلة جديدة نزلت! حدّث عشان تشوفها.','✨ New questions are out! Update to see them.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:['🔁 راجع الغلطات بس','🔁 Review mistakes only'],shareBtn:['📤 شارك نتيجتك','📤 Share your result']};
-const SUBJECT_EN={arabic:'Arabic',physics:'Physics',chemistry:'Chemistry',biology:'Biology',math:'Pure Mathematics','math-applied':'Applied Mathematics',history:'History',geography:'Geography',philosophy:'Philosophy & Logic',psychology:'Psychology & Sociology',geology:'Geology & Environment'};
+const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['ذاكر تالتة ثانوي وانت بتلعب 🎮','Study 3rd secondary while you play 🎮'],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:['👤 اكتب اسمك واجمع نقط','👤 Write your name and earn points'],saveName:['حفظ الاسم','Save name'],boardBig:['🏆 اجمع نقط واطلع الأول على لوحة الشرف!','🏆 Earn points and top the leaderboard!'],howTitle:['📚 إزاي تذاكر هنا؟','📚 How to study here?'],statsTitle:['📊 إحصائيات على الجهاز ده','📊 Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:['📚 مراجعة كل باب','📚 Review by chapter'],diffTitle:['🎚️ اختار صعوبة الأسئلة','🎚️ Choose difficulty'],summaryTitle:['📝 الملخص السريع','📝 Quick summary'],masteryTitle:['📊 تقدمك في كل باب (على الجهاز ده)','📊 Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:['✨ فيه أسئلة جديدة نزلت! حدّث عشان تشوفها.','✨ New questions are out! Update to see them.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:['🔁 راجع الغلطات بس','🔁 Review mistakes only'],shareBtn:['📤 شارك نتيجتك','📤 Share your result'],
+heroDesc:['أنا جهزت لك 13 مادة للعلمي والأدبي معًا: ملخص سريع + أسئلة بشرح بسيط + امتحان بنمط الوزارة وامتحان سريع، وأسئلة تطبيقية ومقالية بإجابات نموذجية. الفرنساوي هنا لغة تانية اختيارية (البدائل ألماني/إسباني مش موجودة عندي في الموقع دلوقتي). اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء اللي عملته لك.','I prepared 13 subjects for both Science and Literary sections: quick summaries + questions with simple explanations + ministry-style and quick exams, plus applied and essay questions with model answers. French here is an optional second language (German/Spanish are not on the site yet). Earn points, hearts and stars, and try the chemistry lab I made for you.'],
+boardSub:['كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.','Every correct answer gets you closer to the top — I made this board so you can challenge yourself and see your progress.'],
+reminderTitle:['🔔 تذكير مذاكرة يومي','🔔 Daily study reminder'],
+reminderDesc:['اختار معاد، وهنفكّرك تراجع باب وتجمع نقط. التفعيل اختياري وتقدر توقفه في أي وقت.','Pick a time and we will remind you to review a chapter and earn points. It is optional and you can stop it anytime.'],
+reminderTime:['المعاد','Time'],
+deviceNote:['📌 تقدمك ونقطك محفوظين على الجهاز ده، فلو فتحت من موبايل تاني هتبدأ من الأول هناك. والأسئلة المعلّمة «📄 بنمط امتحانات سابقة» أنا جهزتها بنفس أسلوب الامتحانات، مش نص رسمي منقول.','📌 Your progress and points are saved on this device, so opening on another phone starts fresh there. Questions marked “📄 past-exam style” follow the exam style; they are not official copied text.'],
+howSummary:['الطريقة الصح','The right way'],
+how1:['اقرأ ملخص المادة الأول (٥ دقايق).','Read the subject summary first (5 minutes).'],
+how2:['العب الأسئلة، وكل غلطة اقرأ شرحها البسيط.','Play the questions, and read the simple explanation for every mistake.'],
+how3:['خلصت المادة؟ ارجع لها بعد يومين عشان تثبت.','Finished a subject? Come back after two days so it sticks.'],
+how4:['الكيمياء فيها معمل: اختيارك الصح يشغّل التجربة، والغلط يبوّظها.','Chemistry has a lab: a correct choice runs the experiment, a wrong one ruins it.'],
+chapterIntro:['اختار باب واحد تراجع عليه، أو راجع المادة كلها. الوزن اللي جنب كل باب تقريبي مني عشان تعرف تبدأ بإيه، مش وزن رسمي.','Pick one chapter to review, or review the whole subject. The weight beside each chapter is my approximation to help you start, not an official weight.'],
+pastNote:['📄 الأسئلة المعلّمة «بنمط امتحانات سابقة» بنفس أسلوب الامتحانات، مش نص رسمي منقول.','📄 Questions marked “past-exam style” follow the exam style; they are not official copied text.'],
+yourName:['👤 اسمك','👤 Your name'],
+save:['حفظ','Save'],
+labTitle:['🧪 معمل الكيمياء ثلاثي الأبعاد — اختار الصح وشوف التجربة','🧪 3D chemistry lab — pick correctly and watch the experiment'],
+labHint:['حرّك الماوس أو صباعك فوق المعمل عشان تشوفه من زاوية تانية 👀','Move your mouse or finger over the lab to see it from another angle 👀'],
+installTitle:['📲 تثبيت التطبيق','📲 Install the app'],
+ok:['تمام','OK'],
+brandName:['YA ثانوية عامة','YA Thanaweya']};
+const SUBJECT_EN={arabic:'Arabic',english:'English',physics:'Physics',chemistry:'Chemistry',biology:'Biology',math:'Pure Mathematics','math-applied':'Applied Mathematics',history:'History',geography:'Geography',philosophy:'Philosophy & Logic',psychology:'Psychology & Sociology',geology:'Geology & Environment',french:'Second Language (French)'};
+const SUBJECT_DESC_EN={arabic:'I prepared literature, reading, grammar and spelling for you — the base of your total.',english:'I prepared grammar, vocabulary, reading and The Count of Monte Cristo for you.',physics:'I prepared electricity, magnetism, AC, semiconductors and modern physics, with step-by-step solved problems.',chemistry:'I prepared 5 chapters: transition elements, analysis, equilibrium, electrochemistry and organic + an interactive lab your choice runs.',biology:'I prepared 4 chapters: support & movement, hormonal coordination, reproduction, and molecular biology.',math:'I prepared binomial theorem, complex numbers, spatial geometry and calculus — on its own.',"math-applied":'I prepared statics, dynamics and projectiles — on its own.',history:'I prepared modern Egyptian history and the Arab world.',geography:'I prepared political and economic geography: the state, borders, blocs and alliances.',philosophy:'I prepared applied & environmental philosophy, bioethics, and inductive & symbolic logic.',psychology:'I prepared psychology & sociology: learning, intelligence, personality and socialization.',geology:'I prepared rocks, minerals, earthquakes, environment and resources.',french:'I prepared French as an optional second language: Grammaire et vocabulaire.'};
+function subjDesc(s){return LANG==='en'?(SUBJECT_DESC_EN[s.id]||s.desc):s.desc}
+function branchName(b){return LANG==='en'?({'مشترك':'Common','علمي':'Science','أدبي':'Literary'}[b]||b):b}
 function subjName(s){return LANG==='en'?(SUBJECT_EN[s.id]||s.name):s.name}
 function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';document.documentElement.dir=LANG==='en'?'ltr':'rtl';
  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=I18N[el.dataset.i18n];if(v)el.textContent=LANG==='en'?v[1]:v[0]});
  const lb=$('langBtn');if(lb){lb.textContent=LANG==='en'?'عربي':'EN';lb.setAttribute('aria-label',LANG==='en'?'التبديل للعربي':'Switch to English')}
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr('📲 ثبّت التطبيق','📲 Install app');
  const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
- updateOffline();renderStats()}
-function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true)}
+ updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
+ document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v17 · ','Version v17 · ')+totalQ()+tr(' سؤال',' questions')}
+function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
 addEventListener('offline',updateOffline);addEventListener('online',updateOffline);
@@ -27,9 +52,9 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=17';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){reject(new Error('no questions'));return}
-   sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub._loaded=true;resolve(sub)};
+   sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>reject(new Error('load failed'));document.head.appendChild(sc)});
  return _qLoading[sub.id]}
 function modelText(q){return q[3].replace(/^(الإجابة النموذجية:|Model answer:)\s*\n?/,'')}
@@ -48,20 +73,21 @@ async function submitGlobalScore(points){if(!BOARD_ONLINE)return false;try{const
 function saveProfile(){try{localStorage.setItem('yaThanaweyaProfile',JSON.stringify(profile));localStorage.setItem('yaThanaweyaBoard',JSON.stringify(board))}catch(e){}}
 function boardEntry(name){let e=board.find(x=>x.name===name);if(!e){e={name:name,points:0,plays:0,correct:0,answered:0};board.push(e)}return e}
 function boardHTML(limit){const src=(boardOnline&&globalBoard)?globalBoard:board;const rows=src.slice().sort((a,b)=>b.points-a.points).slice(0,limit||10);
- if(!rows.length)return '<p style="color:#b9b9c4">'+(profile.name?'لسه مفيش نقط — العب أول مراجعة 🏁':'لسه مفيش نقط — اكتب اسمك والعب أول مراجعة 🏁')+'</p>';
- return rows.map((e,i)=>`<div class="boardRow ${e.name===profile.name?'me':''}"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'}</span><b>${esc(e.name)}</b><span style="color:#b9b9c4">${e.plays} لعبة · ${e.answered?Math.round(e.correct/e.answered*100):0}% صح</span><span class="pts">⭐ ${e.points}</span></div>`).join('')}
+ if(!rows.length)return '<p style="color:#b9b9c4">'+(profile.name?tr('لسه مفيش نقط — العب أول مراجعة 🏁','No points yet — play your first review 🏁'):tr('لسه مفيش نقط — اكتب اسمك والعب أول مراجعة 🏁','No points yet — write your name and play your first review 🏁'))+'</p>';
+ return rows.map((e,i)=>`<div class="boardRow ${e.name===profile.name?'me':''}"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'}</span><b>${esc(e.name)}</b><span style="color:#b9b9c4">${e.plays} ${tr('لعبة','games')} · ${e.answered?Math.round(e.correct/e.answered*100):0}% ${tr('صح','correct')}</span><span class="pts">⭐ ${e.points}</span></div>`).join('')}
 function renderPlayer(){
  const hn=$('homeName'),sn=$('subjectName');
  if(hn&&document.activeElement!==hn)hn.value=profile.name||'';
  if(sn&&document.activeElement!==sn)sn.value=profile.name||'';
- if($('playerGreeting'))$('playerGreeting').textContent=profile.name?('أهلًا يا '+profile.name+' 👋 كمّل جمع النقط واطلع في لوحة الشرف.'):'اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.';
+ if($('playerGreeting'))$('playerGreeting').textContent=profile.name?tr('أهلًا يا '+profile.name+' 👋 كمّل جمع النقط واطلع في لوحة الشرف.','Hi '+profile.name+' 👋 Keep earning points and climb the leaderboard.'):tr('اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.','Write your name so your points are saved under it and shown on the leaderboard.');
+ const pl=$('pointsLine');if(pl)pl.innerHTML=tr('⭐ مجموع نقطك: <b id="playerTotal">','⭐ Your total points: <b id="playerTotal">')+(profile.totalPoints||0)+tr('</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي ثابت 150 نقطة من غير مضاعف','</b> points · Easy ×1 · Medium ×1.5 · Hard ×2 · Essay fixed at 150 points, no multiplier');
  if($('playerTotal'))$('playerTotal').textContent=profile.totalPoints||0;
  renderNameUI();
  if($('leaderboard'))$('leaderboard').innerHTML=boardHTML(10);
  const src=(boardOnline&&globalBoard)?globalBoard:board;const top=src.slice().sort((a,b)=>b.points-a.points)[0];
  if($('boardTitle'))$('boardTitle').textContent=boardOnline?tr('🏆 لوحة الشرف العامة (كل الطلبة أونلاين)','🏆 Global leaderboard (all students online)'):tr('🏆 لوحة الشرف','🏆 Leaderboard');
  if($('boardStatus'))$('boardStatus').textContent=boardOnline?tr('🌐 الترتيب العام محدّث أونلاين — كل الطلبة في لوحة واحدة.','🌐 Global ranking updated online.'):tr('دي لوحة نقطك على الجهاز ده، اجمع نقط واطلع الأول 🏆','Your points board on this device. Earn points and top it 🏆');
- if($('boardLeader'))$('boardLeader').textContent=top&&top.points>0?('👑 المتصدر دلوقتي: '+top.name+' بـ '+top.points+' نقطة — تقدر تعديه؟'):'👑 لسه مفيش متصدر — كن أول واحد يجمع نقط!';
+ if($('boardLeader'))$('boardLeader').textContent=top&&top.points>0?tr('👑 المتصدر دلوقتي: '+top.name+' بـ '+top.points+' نقطة — تقدر تعديه؟','👑 Current leader: '+top.name+' with '+top.points+' points — can you beat them?'):tr('👑 لسه مفيش متصدر — كن أول واحد يجمع نقط!','👑 No leader yet — be the first to earn points!');
 }
 /* الاسم بيتكتب مرة واحدة ويتحفظ، وبعدها الخانة بتختفي خالص ويفضل زرار تعديل صغير */
 function renderNameUI(){
@@ -148,8 +174,8 @@ function masteryPct(sid,ci){const m=(mastery[sid]||{})[ci];return m&&m.a?Math.ro
 function renderMastery(){const el=$('masteryBoard');if(!el||!baseCur)return;
  const rows=baseCur.chapters.map((name,i)=>{const p=masteryPct(baseCur.id,i);const w=(CHAPTER_WEIGHTS[baseCur.id]||[])[i];
   return {name,i,p,w,need:p===null?999:(100-p)+(w||0)}}).sort((a,b)=>b.need-a.need);
- el.innerHTML=rows.map((r,idx)=>`<div class="masteryRow"><span>${idx===0?'👉 ابدأ بده: ':''}باب ${r.i+1}: ${r.name}</span><b>${r.p===null?'لسه ما جربتش':r.p+'% إتقان'}${r.w?' · وزن تقريبي '+r.w+'%':''}</b></div>`).join('')
- +'<p style="color:#b9b9c4">أنا حسبت الإتقان من محاولاتك على الجهاز ده، والوزن تقريبي مني مش رسمي.</p>'}
+ el.innerHTML=rows.map((r,idx)=>`<div class="masteryRow"><span>${idx===0?tr('👉 ابدأ بده: ','👉 Start here: '):''}${tr('باب','Chapter')} ${r.i+1}: ${r.name}</span><b>${r.p===null?tr('لسه ما جربتش','Not tried yet'):r.p+tr('% إتقان','% mastery')}${r.w?' · '+tr('وزن تقريبي','approx. weight')+' '+r.w+'%':''}</b></div>`).join('')
+ +'<p style="color:#b9b9c4">'+tr('أنا حسبت الإتقان من محاولاتك على الجهاز ده، والوزن تقريبي مني مش رسمي.','I calculated mastery from your attempts on this device; the weight is my approximation, not official.')+'</p>'}
 function diffLabel(d){return LANG==='en'?(d==='easy'?'🟢 Easy':d==='medium'?'🟡 Medium':'🔴 Hard'):(d==='easy'?'🟢 سهل':d==='medium'?'🟡 متوسط':'🔴 صعب')}
 function diffMult(q){return q._diff==='hard'?2:q._diff==='medium'?1.5:1}
 function filteredQuestions(){if(!baseCur)return[];return baseCur.questions.filter(q=>(selectedChapter<0||q._chapter===selectedChapter)&&(selectedDiff==='mixed'||q._diff===selectedDiff))}
@@ -157,12 +183,12 @@ function renderSubjectControls(){if(!baseCur)return;renderPlayer();
  const allCount=baseCur.questions.filter(q=>selectedDiff==='mixed'||q._diff===selectedDiff).length;
  let html=`<button aria-pressed="${selectedChapter<0}" class="chapterBtn ${selectedChapter<0?'on':''}" onclick="selectChapter(-1)"><b>📖 ${tr('المادة كلها','Whole subject')}</b><span>${allCount} ${tr('سؤال بالصعوبة المختارة','questions at this difficulty')}</span></button>`;
  html+=baseCur.chapters.map((name,i)=>{const n=baseCur.questions.filter(q=>q._chapter===i&&(selectedDiff==='mixed'||q._diff===selectedDiff)).length;
-  const w=(CHAPTER_WEIGHTS[baseCur.id]||[])[i];const pr=w>=30?'أولوية عالية':w>=20?'أولوية متوسطة':'أولوية أقل';const mp=masteryPct(baseCur.id,i);return `<button aria-pressed="${selectedChapter===i}" class="chapterBtn ${selectedChapter===i?'on':''}" onclick="selectChapter(${i})"><b>${tr('باب','Chapter')} ${i+1}: ${name}</b><span>${n} ${tr('سؤال مراجعة','review questions')}${w?' · '+tr('وزن تقريبي','approx. weight')+' '+w+'% · '+pr:''}${mp!==null?' · '+tr('إتقانك','mastery')+' '+mp+'%':''}</span></button>`}).join('');
+  const w=(CHAPTER_WEIGHTS[baseCur.id]||[])[i];const pr=w>=30?tr('أولوية عالية','High priority'):w>=20?tr('أولوية متوسطة','Medium priority'):tr('أولوية أقل','Lower priority');const mp=masteryPct(baseCur.id,i);return `<button aria-pressed="${selectedChapter===i}" class="chapterBtn ${selectedChapter===i?'on':''}" onclick="selectChapter(${i})"><b>${tr('باب','Chapter')} ${i+1}: ${name}</b><span>${n} ${tr('سؤال مراجعة','review questions')}${w?' · '+tr('وزن تقريبي','approx. weight')+' '+w+'% · '+pr:''}${mp!==null?' · '+tr('إتقانك','mastery')+' '+mp+'%':''}</span></button>`}).join('');
  $('chapterGrid').innerHTML=html;
  $('diffRow').innerHTML=DIFFS.map(d=>{const n=baseCur.questions.filter(q=>(selectedChapter<0||q._chapter===selectedChapter)&&(d[0]==='mixed'||q._diff===d[0])).length;
   return `<button aria-pressed="${selectedDiff===d[0]}" class="${selectedDiff===d[0]?'on':''}" ${n?'':'disabled'} onclick="selectDiff('${d[0]}')">${diffName(d[0])} (${n})</button>`}).join('');
  const total=filteredQuestions().length;
- const chapterName=selectedChapter<0?'المادة كلها':'باب '+(selectedChapter+1)+': '+baseCur.chapters[selectedChapter];
+ const chapterName=selectedChapter<0?tr('المادة كلها','Whole subject'):tr('باب ','Chapter ')+(selectedChapter+1)+': '+baseCur.chapters[selectedChapter];
  const dName=diffName(selectedDiff);
  renderMastery();
  const spec=EXAM_SPECS[baseCur.id]||[40,180];const mcq=baseCur.questions.filter(q=>q[6]!=='essay').length;
@@ -173,26 +199,29 @@ function renderSubjectControls(){if(!baseCur)return;renderPlayer();
 }
 function selectChapter(i){selectedChapter=i;renderSubjectControls()}
 function selectDiff(d){selectedDiff=d;renderSubjectControls()}
-function totalQ(){return DATA.reduce((a,s)=>a+(s.qcount||s.questions.length),0)}
+/* العدد بيتحسب تلقائي: طول الأسئلة المحمّلة لو المادة اتفتحت، وإلا qcount اللي في بيانات المادة */
+function totalQ(){return DATA.reduce((a,s)=>a+((s._loaded&&s.questions.length)?s.questions.length:(s.qcount||s.questions.length)),0)}
 function renderTabs(active){const t=$('subjectTabs');if(!t)return;t.innerHTML='<button aria-pressed="'+(!active)+'" class="'+(!active?'on':'')+'" onclick="goHome()">🏠 '+tr('الرئيسية','Home')+'</button>'+DATA.map(s=>'<button aria-pressed="'+(s.id===active)+'" class="'+(s.id===active?'on':'')+'" onclick="openSubject(\''+s.id+'\')">'+s.icon+' '+subjName(s)+'</button>').join('');const on=t.querySelector('button.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 function renderFilters(){const bs=['الكل','مشترك','علمي','أدبي'];const bl={'الكل':tr('الكل','All'),'مشترك':tr('مشترك','Common'),'علمي':tr('علمي','Science'),'أدبي':tr('أدبي','Literary')};$('filters').innerHTML=bs.map(b=>`<button aria-pressed="${b===branch}" class="${b===branch?'on':''}" onclick="setBranch('${b}')">${bl[b]}</button>`).join('')}
 function setBranch(b){branch=b;renderHome()}
 function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
+ const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v17 · ','Version v17 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
   const p=progress[s.id]||{};const pct=p.done?100:0;
-  return `<div class="card"><span class="tag">${s.branch}</span><h3>${s.icon} ${subjName(s)}</h3><p>${s.desc}</p>
+  return `<div class="card"><span class="tag">${branchName(s.branch)}</span><h3>${s.icon} ${subjName(s)}</h3><p>${subjDesc(s)}</p>
   <p>${s.qcount||s.questions.length} ${tr('سؤال','questions')} · ${s.summaries.length} ${tr('ملخصات','summaries')} ${p.done?'· ✅ '+tr('خلصتها','finished'):''} ${p.best?'· '+tr('أفضل نقط','best')+' '+p.best:''}</p>
   <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
   <button class="btn" aria-label="${tr('افتح','Open')} ${subjName(s)}" onclick="openSubject('${s.id}')">${tr('افتح المادة','Open subject')}</button></div>`}).join('');
 }
 function show(id){['home','subjectView','quizView','resultView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 function goHome(){clearInterval(timer);examMode=false;document.title='YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy';try{history.replaceState(null,'','#')}catch(e){}show('home');renderHome()}
-async function openSubject(id,keepSel){clearInterval(timer);baseCur=DATA.find(s=>s.id===id);cur=baseCur;if(!cur)return;if(!keepSel){selectedChapter=-1;selectedDiff='mixed'}try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);recordOpen(id);$('subTitle').textContent=cur.icon+' '+subjName(cur);$('subDesc').textContent=tr('بجهز الأسئلة…','Loading questions…');show('subjectView');try{await loadQuestions(cur)}catch(e){$('subDesc').textContent=tr('مش قادر أحمّل أسئلة المادة، جرّب تاني وانت أونلاين.','Could not load questions, try again online.');return}$('subDesc').textContent=cur.desc+' ('+cur.questions.length+' '+tr('سؤال','questions')+' · '+cur.chapters.length+' '+tr('أبواب','chapters')+')';
- $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>باب ${i+1}: ${baseCur.chapters[i]||s[0]}</summary><ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
+async function openSubject(id,keepSel,skipRecord){clearInterval(timer);baseCur=DATA.find(s=>s.id===id);cur=baseCur;if(!cur)return;if(!keepSel){selectedChapter=-1;selectedDiff='mixed'}try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);if(!skipRecord)recordOpen(id);$('subTitle').textContent=cur.icon+' '+subjName(cur);$('subDesc').textContent=tr('بجهز الأسئلة…','Loading questions…');show('subjectView');try{await loadQuestions(cur)}catch(e){$('subDesc').textContent=tr('مش قادر أحمّل أسئلة المادة، جرّب تاني وانت أونلاين.','Could not load questions, try again online.');return}$('subDesc').textContent=subjDesc(cur)+' ('+cur.questions.length+' '+tr('سؤال','questions')+' · '+cur.chapters.length+' '+tr('أبواب','chapters')+')';
+ $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${tr('باب','Chapter')} ${i+1}: ${baseCur.chapters[i]||s[0]}</summary><ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
  document.title='امتحانات تالتة ثانوي '+cur.name+' | YA ثانوية عامة';
  const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content','أنا جهزت لك امتحانات تالتة ثانوي '+cur.name+' وملخصات وأسئلة بشرح بسيط وامتحان بنمط الوزارة ومراجعة أخطاء.');
  renderSubjectControls()}
@@ -376,10 +405,10 @@ function reminderState(){try{return JSON.parse(localStorage.getItem(REM_KEY)||'{
 function saveReminder(st){try{localStorage.setItem(REM_KEY,JSON.stringify(st))}catch(e){}}
 function renderReminder(){const st=reminderState(),b=$('reminderBtn'),t=$('reminderTest'),msg=$('reminderStatus');if(!b)return;
  if(st.time)$('reminderTime').value=st.time;
- if(!('Notification' in window)){b.disabled=true;b.textContent='التنبيهات مش مدعومة هنا';msg.textContent='المتصفح ده مش بيدعم التنبيهات. جرّب تثبّت التطبيق أو افتحه من Chrome.';return}
- if(Notification.permission==='denied'){b.textContent='التنبيهات مقفولة من المتصفح';msg.textContent='إنت قافل التنبيهات للموقع من إعدادات المتصفح. افتحها من هناك لو عايز التذكير.';t.classList.add('hidden');return}
- if(st.enabled&&Notification.permission==='granted'){b.textContent='وقّف التذكير 🔕';t.classList.remove('hidden');msg.textContent='✅ التذكير شغال كل يوم الساعة '+st.time+'. هيوصلك وانت فاتح التطبيق، وعلى أجهزة بتدعم التنبيهات الخلفية ممكن يوصلك وانت قافله.'}
- else{b.textContent='فعّل التذكير 🔔';t.classList.add('hidden');msg.textContent='لسه مش مفعّل. دوس «فعّل التذكير» ووافق على إذن التنبيهات.'}}
+ if(!('Notification' in window)){b.disabled=true;b.textContent=tr('التنبيهات مش مدعومة هنا','Notifications not supported here');msg.textContent=tr('المتصفح ده مش بيدعم التنبيهات. جرّب تثبّت التطبيق أو افتحه من Chrome.','This browser does not support notifications. Try installing the app or opening it in Chrome.');return}
+ if(Notification.permission==='denied'){b.textContent=tr('التنبيهات مقفولة من المتصفح','Notifications blocked in browser');msg.textContent=tr('إنت قافل التنبيهات للموقع من إعدادات المتصفح. افتحها من هناك لو عايز التذكير.','You blocked notifications for this site in browser settings. Allow them there if you want the reminder.');t.classList.add('hidden');return}
+ if(st.enabled&&Notification.permission==='granted'){b.textContent=tr('وقّف التذكير 🔕','Stop reminder 🔕');t.textContent=tr('جرّب تنبيه','Test notification');t.classList.remove('hidden');msg.textContent=tr('✅ التذكير شغال كل يوم الساعة '+st.time+'. هيوصلك وانت فاتح التطبيق، وعلى أجهزة بتدعم التنبيهات الخلفية ممكن يوصلك وانت قافله.','✅ Reminder is on every day at '+st.time+'. It arrives while the app is open, and on devices with background notifications it may arrive while closed.')}
+ else{b.textContent=tr('فعّل التذكير 🔔','Enable reminder 🔔');t.classList.add('hidden');msg.textContent=tr('لسه مش مفعّل. دوس «فعّل التذكير» ووافق على إذن التنبيهات.','Not enabled yet. Tap “Enable reminder” and allow notifications.')}}
 async function sendStudyReminder(test){if(!('Notification' in window)||Notification.permission!=='granted')return false;
  const title='📚 وقت المذاكرة يا بطل!',opts={body:(profile.name?profile.name+'، ':'')+'راجع باب واحد والعب 10 أسئلة واجمع نقط 🏆',icon:'icon-192.png',badge:'icon-192.png',tag:'ya-study-reminder',renotify:true,data:{url:location.href}};
  try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,opts)}catch(e){try{new Notification(title,opts)}catch(_){return false}}
@@ -429,11 +458,11 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
   const btn=$('updateBtn');if(btn)btn.onclick=()=>{btn.disabled=true;btn.textContent='بحدّث…';worker.postMessage({type:'SKIP_WAITING'})}}
  function checkUpdate(){if(swReg&&navigator.onLine)swReg.update().catch(()=>{})}
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
- navigator.serviceWorker.register('sw.js').then(reg=>{swReg=reg;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{swReg=reg;
   if(reg.waiting)showUpdate(reg.waiting);
   reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&reg.waiting)showUpdate(reg.waiting)})});
   checkUpdate();
-  setInterval(checkUpdate,60*60*1000);
+  setInterval(checkUpdate,15*60*1000);
  }).catch(()=>{});
  /* As soon as internet returns or the app is reopened, check for a new version */
  window.addEventListener('online',checkUpdate);
