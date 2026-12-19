@@ -134,3 +134,10 @@ a{color:#ff8a8a}
 .chapterBtn{text-align:start}
 [dir=ltr] .nameCard,[dir=ltr] .boardMini{text-align:left}
 #localStats .masteryRow span{overflow-wrap:anywhere}
+
+/* الاسم بيتحفظ مرة واحدة وبعدها الخانة بتختفي، ويفضل تعديل صغير بس */
+.nameSaved{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}
+.nameEditBtn{background:transparent;color:#c9c9d4;border:1px solid #3a3a4a;border-radius:999px;padding:6px 14px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:44px}
+.nameEditBtn:hover{color:#fff;border-color:#5a5a72}
+.nameRowSmall input{padding:9px 12px}
+.nameRowSmall .btn{padding:9px 16px}

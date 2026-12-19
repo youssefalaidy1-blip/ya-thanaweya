@@ -44,9 +44,11 @@
 </div>
 </div>
 <div class="nameCard">
-<h2 style="margin-top:0" data-i18n="nameTitle">👤 اكتب اسمك واجمع نقط</h2>
+<h2 style="margin-top:0" id="homeNameTitle" data-i18n="nameTitle">👤 اكتب اسمك واجمع نقط</h2>
 <p id="playerGreeting" style="color:#c9c9d4">اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.</p>
-<div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" data-i18n="saveName" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p>
+<div id="homeNameWrap"><div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" data-i18n="saveName" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p></div>
+<div id="homeNameSaved" class="nameSaved hidden"><span>👤 <b id="homeSavedName"></b></span><button type="button" class="nameEditBtn" id="homeEditNameBtn" onclick="editName('home')">✏️ تعديل الاسم</button></div>
+<div id="homeNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="homeNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="homeNameEditMsg"><button class="btn" id="homeSaveEditBtn" onclick="saveNameEdit('home')">حفظ</button><button class="btn ghost" id="homeCancelEditBtn" onclick="cancelNameEdit('home')">إلغاء</button></div><p class="nameMsg" id="homeNameEditMsg" role="alert" aria-live="polite"></p></div>
 <p>⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي ثابت 150 نقطة من غير مضاعف</p>
 <div class="boardBanner">
 <div class="big" data-i18n="boardBig">🏆 اجمع نقط واطلع الأول على لوحة الشرف!</div>
@@ -83,9 +85,11 @@
 <section id="subjectView" class="hidden">
 <button class="btn ghost" data-i18n="allSubjects" onclick="goHome()" style="width:auto">⬅ كل المواد</button>
 <h1 id="subTitle"></h1><p id="subDesc" style="color:#b9b9c4"></p>
-<div class="nameCard">
-<label for="subjectName"><b>👤 اسمك</b></label>
-<div class="nameRow" style="margin-top:8px"><input type="text" id="subjectName" maxlength="30" placeholder="اكتب اسمك قبل ما تبدأ…" aria-describedby="subjectNameMsg"><button class="btn" onclick="saveName('subjectName')">حفظ</button></div><p class="nameMsg" id="subjectNameMsg" role="alert" aria-live="polite"></p>
+<div class="nameCard" id="subjectNameCard">
+<div id="subjectNameWrap"><label for="subjectName"><b>👤 اسمك</b></label>
+<div class="nameRow" style="margin-top:8px"><input type="text" id="subjectName" maxlength="30" placeholder="اكتب اسمك قبل ما تبدأ…" aria-describedby="subjectNameMsg"><button class="btn" onclick="saveName('subjectName')">حفظ</button></div><p class="nameMsg" id="subjectNameMsg" role="alert" aria-live="polite"></p></div>
+<div id="subjectNameSaved" class="nameSaved hidden"><span>👤 <b id="subjectSavedName"></b></span><button type="button" class="nameEditBtn" id="subjectEditNameBtn" onclick="editName('subject')">✏️ تعديل الاسم</button></div>
+<div id="subjectNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="subjectNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="subjectNameEditMsg"><button class="btn" id="subjectSaveEditBtn" onclick="saveNameEdit('subject')">حفظ</button><button class="btn ghost" id="subjectCancelEditBtn" onclick="cancelNameEdit('subject')">إلغاء</button></div><p class="nameMsg" id="subjectNameEditMsg" role="alert" aria-live="polite"></p></div>
 </div>
 <h2 data-i18n="chaptersTitle">📚 مراجعة كل باب</h2>
 <p style="color:#b9b9c4">اختار باب واحد تراجع عليه، أو راجع المادة كلها. الوزن اللي جنب كل باب تقريبي مني عشان تعرف تبدأ بإيه، مش وزن رسمي.</p>

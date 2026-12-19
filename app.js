@@ -48,7 +48,7 @@ async function submitGlobalScore(points){if(!BOARD_ONLINE)return false;try{const
 function saveProfile(){try{localStorage.setItem('yaThanaweyaProfile',JSON.stringify(profile));localStorage.setItem('yaThanaweyaBoard',JSON.stringify(board))}catch(e){}}
 function boardEntry(name){let e=board.find(x=>x.name===name);if(!e){e={name:name,points:0,plays:0,correct:0,answered:0};board.push(e)}return e}
 function boardHTML(limit){const src=(boardOnline&&globalBoard)?globalBoard:board;const rows=src.slice().sort((a,b)=>b.points-a.points).slice(0,limit||10);
- if(!rows.length)return '<p style="color:#b9b9c4">لسه مفيش نقط — اكتب اسمك والعب أول مراجعة 🏁</p>';
+ if(!rows.length)return '<p style="color:#b9b9c4">'+(profile.name?'لسه مفيش نقط — العب أول مراجعة 🏁':'لسه مفيش نقط — اكتب اسمك والعب أول مراجعة 🏁')+'</p>';
  return rows.map((e,i)=>`<div class="boardRow ${e.name===profile.name?'me':''}"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'}</span><b>${esc(e.name)}</b><span style="color:#b9b9c4">${e.plays} لعبة · ${e.answered?Math.round(e.correct/e.answered*100):0}% صح</span><span class="pts">⭐ ${e.points}</span></div>`).join('')}
 function renderPlayer(){
  const hn=$('homeName'),sn=$('subjectName');
@@ -56,27 +56,87 @@ function renderPlayer(){
  if(sn&&document.activeElement!==sn)sn.value=profile.name||'';
  if($('playerGreeting'))$('playerGreeting').textContent=profile.name?('أهلًا يا '+profile.name+' 👋 كمّل جمع النقط واطلع في لوحة الشرف.'):'اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.';
  if($('playerTotal'))$('playerTotal').textContent=profile.totalPoints||0;
+ renderNameUI();
  if($('leaderboard'))$('leaderboard').innerHTML=boardHTML(10);
  const src=(boardOnline&&globalBoard)?globalBoard:board;const top=src.slice().sort((a,b)=>b.points-a.points)[0];
  if($('boardTitle'))$('boardTitle').textContent=boardOnline?tr('🏆 لوحة الشرف العامة (كل الطلبة أونلاين)','🏆 Global leaderboard (all students online)'):tr('🏆 لوحة الشرف','🏆 Leaderboard');
  if($('boardStatus'))$('boardStatus').textContent=boardOnline?tr('🌐 الترتيب العام محدّث أونلاين — كل الطلبة في لوحة واحدة.','🌐 Global ranking updated online.'):tr('دي لوحة نقطك على الجهاز ده، اجمع نقط واطلع الأول 🏆','Your points board on this device. Earn points and top it 🏆');
  if($('boardLeader'))$('boardLeader').textContent=top&&top.points>0?('👑 المتصدر دلوقتي: '+top.name+' بـ '+top.points+' نقطة — تقدر تعديه؟'):'👑 لسه مفيش متصدر — كن أول واحد يجمع نقط!';
 }
+/* الاسم بيتكتب مرة واحدة ويتحفظ، وبعدها الخانة بتختفي خالص ويفضل زرار تعديل صغير */
+function renderNameUI(){
+ const saved=!!(profile.name&&profile.name.trim().length>=2);
+ [['home','homeName'],['subject','subjectName']].forEach(([where,inputId])=>{
+  const wrap=$(where+'NameWrap'),savedBox=$(where+'NameSaved'),editBox=$(where+'NameEdit');
+  const editing=editBox&&!editBox.classList.contains('hidden');
+  if(wrap)wrap.classList.toggle('hidden',saved);
+  if(savedBox)savedBox.classList.toggle('hidden',!saved||editing);
+  if(!saved&&editBox)editBox.classList.add('hidden');
+  const nameEl=$(where+'SavedName');if(nameEl)nameEl.textContent=profile.name||'';
+  const editBtn=$(where+'EditNameBtn');if(editBtn)editBtn.textContent=tr('✏️ تعديل الاسم','✏️ Edit name');
+  const saveBtn=$(where+'SaveEditBtn');if(saveBtn)saveBtn.textContent=tr('حفظ','Save');
+  const cancelBtn=$(where+'CancelEditBtn');if(cancelBtn)cancelBtn.textContent=tr('إلغاء','Cancel');
+ });
+ const title=$('homeNameTitle');if(title)title.classList.toggle('hidden',saved);
+}
+function editName(where){
+ const editBox=$(where+'NameEdit'),savedBox=$(where+'NameSaved'),input=$(where+'NameEditInput'),msg=$(where+'NameEditMsg');
+ if(!editBox||!input)return;
+ if(msg)msg.textContent='';input.classList.remove('nameError');input.removeAttribute('aria-invalid');
+ input.value=profile.name||'';
+ if(savedBox)savedBox.classList.add('hidden');
+ editBox.classList.remove('hidden');
+ input.scrollIntoView({behavior:'smooth',block:'center'});
+ try{input.focus({preventScroll:true});input.select()}catch(e){input.focus()}
+}
+function cancelNameEdit(where){
+ const editBox=$(where+'NameEdit');if(editBox)editBox.classList.add('hidden');
+ renderNameUI();
+}
+function saveNameEdit(where){
+ const input=$(where+'NameEditInput'),msg=$(where+'NameEditMsg');
+ const name=(input?input.value:'').trim().slice(0,30);
+ if(name.length<2){
+  if(msg)msg.textContent=tr('اكتب اسمك الأول عشان نحسب نقطك','Write your name first so we can count your points');
+  if(input){input.classList.add('nameError');input.setAttribute('aria-invalid','true');input.focus()}
+  return false;
+ }
+ const old=profile.name;
+ if(name!==old){
+  /* النقط بتتنقل للاسم الجديد، ولو الاسم الجديد موجود قبل كده بتتدمج معاه */
+  const oldEntry=board.find(x=>x.name===old);
+  const newEntry=boardEntry(name);
+  if(oldEntry&&oldEntry!==newEntry){
+   newEntry.points+=oldEntry.points;newEntry.plays+=oldEntry.plays;
+   newEntry.correct+=oldEntry.correct;newEntry.answered+=oldEntry.answered;
+   board=board.filter(x=>x!==oldEntry);
+  }
+  profile.name=name;profile.totalPoints=newEntry.points;
+ }
+ const editBox=$(where+'NameEdit');if(editBox)editBox.classList.add('hidden');
+ saveProfile();renderPlayer();return true;
+}
 function askName(inputId){const el=$(inputId),msg=$(inputId+'Msg');
- if(msg)msg.textContent='اكتب اسمك الأول عشان نحسب نقطك';
+ if(msg)msg.textContent=tr('اكتب اسمك الأول عشان نحسب نقطك','Write your name first so we can count your points');
+ const wrap=$(inputId.replace(/Name$/,'')+'NameWrap');if(wrap)wrap.classList.remove('hidden');
  if(el){el.classList.add('nameError');el.setAttribute('aria-invalid','true');
   el.scrollIntoView({behavior:'smooth',block:'center'});
   try{el.focus({preventScroll:true})}catch(e){el.focus()}}
  return false}
 function clearNameMsg(inputId){const el=$(inputId),msg=$(inputId+'Msg');
  if(msg)msg.textContent='';if(el){el.classList.remove('nameError');el.removeAttribute('aria-invalid')}}
-['homeName','subjectName'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>clearNameMsg(id))});
+['homeName','subjectName'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',()=>clearNameMsg(id));el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveName(id)}})}});
+['home','subject'].forEach(where=>{const el=$(where+'NameEditInput');if(el){el.addEventListener('input',()=>{const m=$(where+'NameEditMsg');if(m)m.textContent='';el.classList.remove('nameError');el.removeAttribute('aria-invalid')});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveNameEdit(where)}else if(e.key==='Escape')cancelNameEdit(where)})}});
 function saveName(inputId){const el=$(inputId);const name=(el?el.value:'').trim().slice(0,30);
  if(name.length<2)return askName(inputId);
  clearNameMsg(inputId);
  profile.name=name;const e=boardEntry(name);profile.totalPoints=e.points;saveProfile();renderPlayer();return true}
-function ensureName(){const sn=$('subjectName');if(sn&&sn.value.trim()&&sn.value.trim()!==profile.name){if(!saveName('subjectName'))return false}
- if(!profile.name)return askName('subjectName');return true}
+function ensureName(){
+ const editBox=$('subjectNameEdit'),editInput=$('subjectNameEditInput');
+ if(editBox&&!editBox.classList.contains('hidden')&&editInput&&editInput.value.trim()!==profile.name){if(!saveNameEdit('subject'))return false}
+ if(profile.name&&profile.name.trim().length>=2)return true;
+ const sn=$('subjectName');if(sn&&sn.value.trim())return saveName('subjectName');
+ return askName('subjectName')}
 function addPoints(points){const e=boardEntry(profile.name);e.points+=points;e.plays++;e.correct+=correctCount;e.answered+=answered;profile.totalPoints=e.points;saveProfile();renderPlayer();submitGlobalScore(points);return e}
 const DIFFS=[['mixed','🎲 مختلط'],['easy','🟢 سهل ×1'],['medium','🟡 متوسط ×1.5'],['hard','🔴 صعب ×2']];
 function diffName(d){return LANG==='en'?{mixed:'🎲 Mixed',easy:'🟢 Easy ×1',medium:'🟡 Medium ×1.5',hard:'🔴 Hard ×2'}[d]:DIFFS.find(x=>x[0]===d)[1]}
@@ -302,7 +362,7 @@ function reportProblem(btn){
 const _lb=$('langBtn');if(_lb)_lb.onclick=()=>setLang(LANG==='en'?'ar':'en');applyLang();renderHome();loadGlobalBoard();
 (function(){const c=new URLSearchParams(location.search).get('c');const ch=c?decodeChallenge(c):null;
  if(ch&&DATA.some(s=>s.id===ch.s)){openSubject(ch.s);challenge={seed:ch.seed,oppName:ch.name,oppScore:ch.score};
-  const n=$('challengeNote');if(n)n.textContent='🏆 '+(ch.name||'صاحبك')+' جاب '+ch.score+' من 10 في '+baseCur.name+' وبيتحداك في نفس الأسئلة. اكتب اسمك ودوس «تحدي صديق» عشان تلعب.';return}
+  const n=$('challengeNote');if(n)n.textContent='🏆 '+(ch.name||'صاحبك')+' جاب '+ch.score+' من 10 في '+baseCur.name+' وبيتحداك في نفس الأسئلة. '+(profile.name?'دوس «تحدي صديق» عشان تلعب.':'اكتب اسمك ودوس «تحدي صديق» عشان تلعب.');return}
  openFromHash()})();
 function openFromHash(){const h=(location.hash||'').slice(1);
  if(h&&DATA.some(s=>s.id===h)){if(!(baseCur&&baseCur.id===h&&!$('subjectView').classList.contains('hidden')))openSubject(h);return true}
