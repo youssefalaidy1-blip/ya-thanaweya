@@ -1,5 +1,5 @@
-const C='ya-thanaweya-v8';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','style.css','questions.js','app.js','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','og-image.png'])))});
+const C='ya-thanaweya-v9';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','style.css','questions.js','app.js','manifest.json','icon-192.png','apple-touch-icon.png'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
  if(new URL(e.request.url).hostname==='hits.sh')return; /* visitor counter: never cache, every load must count */

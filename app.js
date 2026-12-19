@@ -12,7 +12,7 @@ let globalBoard=null,boardOnline=false;
 const SB_URL='https://jlfhxmxspjxlrzelkbzy.supabase.co',SB_KEY='sb_publishable_nwHSAW73cF4LWdI16Y591A_2mUrUUPh';
 function deviceId(){let d='';try{d=localStorage.getItem('yaThanaweyaDevice')||'';if(!d){d=(crypto.randomUUID?crypto.randomUUID():'d'+Date.now()+Math.random().toString(36).slice(2));localStorage.setItem('yaThanaweyaDevice',d)}}catch(e){d='anon'}return d}
 async function loadGlobalBoard(){try{const r=await fetch(SB_URL+'/rest/v1/thanaweya_leaderboard?select=name,points,plays,correct,answered&order=points.desc,updated_at.asc&limit=20',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(!r.ok)throw 0;globalBoard=await r.json();boardOnline=true}catch(e){boardOnline=false}renderPlayer();return boardOnline}
-async function submitGlobalScore(points){try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_thanaweya_score',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_device_id:deviceId(),p_name:profile.name,p_points:Math.max(0,Math.round(points)),p_correct:correctCount,p_answered:answered})});if(!r.ok)throw 0;const rows=await r.json();if(rows&&rows[0])profile.totalPoints=rows[0].points;saveProfile();await loadGlobalBoard();const bm=$('boardMini');if(bm)bm.innerHTML='<h3>🏆 لوحة الشرف العامة</h3>'+boardHTML(5);const rp=$('resPoints');if(rp&&!isRetry)rp.textContent='🏆 +'+score+' نقطة اتحفظت أونلاين باسم '+profile.name+' · مجموع نقطك '+(profile.totalPoints||0);return true}catch(e){boardOnline=false;renderPlayer();return false}}
+async function submitGlobalScore(points){try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_thanaweya_score',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_device_id:deviceId(),p_name:profile.name,p_points:Math.max(0,Math.round(points)),p_correct:correctCount,p_answered:answered})});if(!r.ok)throw 0;const rows=await r.json();if(rows&&rows[0])profile.totalPoints=rows[0].points;saveProfile();await loadGlobalBoard();const bm=$('boardMini');if(bm)bm.innerHTML='<h3>'+(boardOnline?'🏆 لوحة الشرف العامة':'🏆 لوحة الشرف')+'</h3>'+boardHTML(5);const rp=$('resPoints');if(rp&&!isRetry)rp.textContent='🏆 +'+score+' نقطة اتحفظت أونلاين باسم '+profile.name+' · مجموع نقطك '+(profile.totalPoints||0);return true}catch(e){boardOnline=false;renderPlayer();return false}}
 function saveProfile(){try{localStorage.setItem('yaThanaweyaProfile',JSON.stringify(profile));localStorage.setItem('yaThanaweyaBoard',JSON.stringify(board))}catch(e){}}
 function boardEntry(name){let e=board.find(x=>x.name===name);if(!e){e={name:name,points:0,plays:0,correct:0,answered:0};board.push(e)}return e}
 function boardHTML(limit){const src=(boardOnline&&globalBoard)?globalBoard:board;const rows=src.slice().sort((a,b)=>b.points-a.points).slice(0,limit||10);
@@ -22,11 +22,12 @@ function renderPlayer(){
  const hn=$('homeName'),sn=$('subjectName');
  if(hn&&document.activeElement!==hn)hn.value=profile.name||'';
  if(sn&&document.activeElement!==sn)sn.value=profile.name||'';
- if($('playerGreeting'))$('playerGreeting').textContent=profile.name?('أهلًا يا '+profile.name+' 👋 كمّل جمع النقط واطلع في لوحة الشرف.'):'اكتب اسمك عشان نقطك تتحفظ أونلاين وتظهر في لوحة الشرف العامة لكل الطلبة.';
+ if($('playerGreeting'))$('playerGreeting').textContent=profile.name?('أهلًا يا '+profile.name+' 👋 كمّل جمع النقط واطلع في لوحة الشرف.'):'اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.';
  if($('playerTotal'))$('playerTotal').textContent=profile.totalPoints||0;
  if($('leaderboard'))$('leaderboard').innerHTML=boardHTML(10);
  const src=(boardOnline&&globalBoard)?globalBoard:board;const top=src.slice().sort((a,b)=>b.points-a.points)[0];
- if($('boardStatus'))$('boardStatus').textContent=boardOnline?'🌐 الترتيب العام محدّث أونلاين — كل الطلبة في لوحة واحدة.':'📴 مش قادر أوصل للوحة العامة دلوقتي، اللي ظاهر ترتيب الجهاز ده مؤقتًا.';
+ if($('boardTitle'))$('boardTitle').textContent=boardOnline?'🏆 لوحة الشرف العامة (كل الطلبة أونلاين)':'🏆 لوحة الشرف';
+ if($('boardStatus'))$('boardStatus').textContent=boardOnline?'🌐 الترتيب العام محدّث أونلاين — كل الطلبة في لوحة واحدة.':'دي لوحة نقطك على الجهاز ده، اجمع نقط واطلع الأول 🏆';
  if($('prizeLeader'))$('prizeLeader').textContent=top&&top.points>0?('👑 المتصدر دلوقتي: '+top.name+' بـ '+top.points+' نقطة — تقدر تعديه؟'):'👑 لسه مفيش متصدر — كن أول واحد يجمع نقط!';
 }
 function saveName(inputId){const el=$(inputId);const name=(el?el.value:'').trim().slice(0,30);
@@ -235,7 +236,7 @@ function finish(){
  if(challenge){const link=location.origin+location.pathname+'?c='+encodeChallenge({s:baseCur.id,seed:challenge.seed,score:correctCount,name:profile.name});$('challengeLink').value=link;clb.classList.remove('hidden')}else clb.classList.add('hidden');
  if(!isRetry&&!sessionPointsAdded){sessionPointsAdded=true;addPoints(score)}
  $('resPoints').textContent=isRetry?'🔁 دي مراجعة غلطات للتدريب، نقطها مش بتتضاف لرصيدك.':('🏆 +'+score+' نقطة اتضافت باسم '+profile.name+' · مجموع نقطك دلوقتي '+(profile.totalPoints||0));
- $('boardMini').innerHTML='<h3>🏆 لوحة الشرف العامة</h3>'+boardHTML(5);
+ $('boardMini').innerHTML='<h3>'+(boardOnline?'🏆 لوحة الشرف العامة':'🏆 لوحة الشرف')+'</h3>'+boardHTML(5);
  $('mistakes').innerHTML=mistakes.length?'<h3>📌 مراجعة الغلطات ('+mistakes.length+')</h3>'+mistakes.map(m=>`<div class="mistakeCard"><div>${esc(m.q)}</div><div>✅ الصح: <b>${esc(m.correct)}</b></div><div style="color:#d8d8e0">الفكرة بسيطة: ${esc(m.explain).replace(/\n/g,'<br>')}</div></div>`).join(''):'<p>مفيش أخطاء، عاش! 🔥</p>';
  $('retryBtn').classList.toggle('hidden',!mistakes.length);
  if(!isRetry){const p=progress[baseCur.id]||{};p.best=Math.max(p.best||0,score);p.modes=p.modes||{};const mk=selectedChapter+'_'+selectedDiff;p.modes[mk]=Math.max(p.modes[mk]||0,score);if(!examMode&&selectedChapter<0&&selectedDiff==='mixed'&&doneAll&&hearts>0)p.done=true;progress[baseCur.id]=p;save()}
@@ -259,7 +260,12 @@ renderHome();loadGlobalBoard();
 (function(){const c=new URLSearchParams(location.search).get('c');const ch=c?decodeChallenge(c):null;
  if(ch&&DATA.some(s=>s.id===ch.s)){openSubject(ch.s);challenge={seed:ch.seed,oppName:ch.name,oppScore:ch.score};
   const n=$('challengeNote');if(n)n.textContent='🏆 '+(ch.name||'صاحبك')+' جاب '+ch.score+' من 10 في '+baseCur.name+' وبيتحداك في نفس الأسئلة. اكتب اسمك ودوس «تحدي صديق» عشان تلعب.';return}
- const h=(location.hash||'').slice(1);if(h&&DATA.some(s=>s.id===h))openSubject(h)})();
+ openFromHash()})();
+function openFromHash(){const h=(location.hash||'').slice(1);
+ if(h&&DATA.some(s=>s.id===h)){if(!(baseCur&&baseCur.id===h&&!$('subjectView').classList.contains('hidden')))openSubject(h);return true}
+ if(!h||h==='home'){if($('home').classList.contains('hidden'))goHome();return true}
+ return false}
+addEventListener('hashchange',openFromHash);
 
 /* Study reminder opt-in */
 const REM_KEY='ya_thanaweya_reminder';
@@ -296,12 +302,20 @@ function installed(){btn.textContent='✅ التطبيق مثبّت';btn.disable
 if(standalone)installed();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 addEventListener('appinstalled',installed);
+function showInstallHelp(){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ $('installText').innerHTML=ios?'على الآيفون: دوس زرار المشاركة ⬆️ تحت في Safari، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».<br><br>على الأندرويد: من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».':'على الأندرويد: من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». لو الاختيار مش ظاهر، حدّث الصفحة وجرّب من Chrome.<br><br>على الآيفون: من Safari دوس المشاركة ⬆️ وبعدين «إضافة إلى الشاشة الرئيسية».';
+ $('installModal').classList.remove('hidden')}
 btn.onclick=async()=>{
- if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}
- const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- $('installText').innerHTML=ios?'على الآيفون: دوس زرار المشاركة ⬆️ تحت في Safari، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».':'من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
- $('installModal').classList.remove('hidden');
+ if(deferred){try{deferred.prompt();const choice=await deferred.userChoice;deferred=null;if(choice&&choice.outcome==='accepted')return}catch(e){deferred=null}showInstallHelp();return}
+ showInstallHelp();
 };
+/* Visitor counter: hide the line if the badge is blocked/fails, never leave it empty */
+(function(){const img=$('visitsImg'),line=$('visitsLine');if(!img||!line)return;
+ function hideVisits(){line.classList.add('hidden')}
+ img.addEventListener('error',hideVisits);
+ img.addEventListener('load',()=>{if(!img.naturalWidth)hideVisits()});
+ if(img.complete&&!img.naturalWidth)hideVisits();
+ setTimeout(()=>{if(img.complete&&!img.naturalWidth)hideVisits()},8000)})();
 if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=false;
  function showUpdate(worker){if(updateShown||!navigator.serviceWorker.controller)return;updateShown=true;const b=$('updateBanner');if(b)b.classList.remove('hidden');
   const btn=$('updateBtn');if(btn)btn.onclick=()=>{btn.disabled=true;btn.textContent='بحدّث…';worker.postMessage({type:'SKIP_WAITING'})}}

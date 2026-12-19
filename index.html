@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="أنا جهزت لك ملخصات وأسئلة تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.">
+<meta name="description" content="أنا جهزت لك 848 سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="YA ثانوية عامة | ملخصات وأسئلة وامتحانات تالتة ثانوي">
 <meta property="og:description" content="أنا جهزت لك ملخصات وأسئلة وامتحانات بنمط الوزارة لتالتة ثانوي، بشرح بسيط ومراجعة أخطاء.">
@@ -14,7 +14,6 @@
 <meta name="twitter:description" content="أنا جهزت لك ملخصات وأسئلة وامتحانات بنمط الوزارة لتالتة ثانوي.">
 <meta name="twitter:image" content="https://youssefalaidy1-blip.github.io/ya-thanaweya/og-image.png">
 <title>YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy</title>
-<meta name="description" content="لعبة تدريب تالتة ثانوي: ملخصات وأسئلة كل المواد بشرح بسيط، ومعمل كيمياء تفاعلي.">
 <meta name="theme-color" content="#0b0b0f">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -45,7 +44,7 @@
 </div>
 <div class="nameCard">
 <h2 style="margin-top:0">👤 اكتب اسمك واجمع نقط</h2>
-<p id="playerGreeting" style="color:#c9c9d4">اكتب اسمك عشان نقطك تتحفظ أونلاين وتظهر في لوحة الشرف العامة لكل الطلبة.</p>
+<p id="playerGreeting" style="color:#c9c9d4">اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.</p>
 <div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…"><button class="btn" onclick="saveName('homeName')">حفظ الاسم</button></div>
 <p>⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي ثابت 150 نقطة من غير مضاعف</p>
 <div class="prizeBanner">
@@ -53,7 +52,7 @@
 <p>اجمع أكتر نقط وخليك رقم ١ — أنا هعمل لصاحب المركز الأول موقع مجاني هدية مني.</p>
 <p id="prizeLeader" style="font-weight:800"></p>
 </div>
-<h3>🏆 لوحة الشرف العامة (كل الطلبة أونلاين)</h3><p id="boardStatus" style="color:#b9b9c4">جاري تحميل الترتيب العام…</p>
+<h3 id="boardTitle">🏆 لوحة الشرف</h3><p id="boardStatus" style="color:#b9b9c4">دي لوحة نقطك على الجهاز ده، اجمع نقط واطلع الأول 🏆</p>
 <div class="board" id="leaderboard"></div>
 </div>
 <div class="reminderCard">
@@ -154,8 +153,8 @@
 <a href="https://t.me/youssef_alaidy" target="_blank" rel="noopener">@youssef_alaidy على تيليجرام</a>
 <div><button class="reportBtn" onclick="reportProblem(this)">🐞 بلّغ عن مشكلة / اقترح تعديل على تيليجرام</button></div>
 <div class="reportNote">الزرار بيفتح محادثتي على تيليجرام وبينسخ نص البلاغ (ومعه المادة والسؤال لو إنت جوّه سؤال) — الصقه وابعتلي على طول وأنا هراجعه.</div>
-<div style="margin-top:12px">👁️ زيارات الموقع (النهاردة / الكل):
-<a href="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya/" target="_blank" rel="noopener" title="إحصائيات زيارات الموقع"><img src="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=e11d48&amp;labelColor=111827" alt="عدد زيارات موقع YA ثانوية عامة" loading="lazy" style="width:auto;height:20px;vertical-align:middle;border-radius:4px"></a>
+<div id="visitsLine" style="margin-top:12px">👁️ زيارات الموقع (النهاردة / الكل):
+<a href="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya/" target="_blank" rel="noopener" title="إحصائيات زيارات الموقع"><img id="visitsImg" src="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=e11d48&amp;labelColor=111827" alt="عدد زيارات موقع YA ثانوية عامة" loading="lazy" style="width:auto;height:20px;vertical-align:middle;border-radius:4px"></a>
 </div>
 </footer>
 <div id="installModal" class="modal hidden"><div class="box">
