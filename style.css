@@ -95,9 +95,9 @@ input[type=time]{background:#1e1e28;color:#f2f2f5;border:1px solid #353544;borde
 input[type=text]{width:100%;background:#1e1e28;color:#f2f2f5;border:1px solid #353544;border-radius:12px;padding:13px;font-size:1rem;font-family:inherit}
 .nameCard{background:#15151d;border:1px solid #2b2b36;border-radius:18px;padding:16px;margin:18px 0;text-align:right}
 .nameRow{display:flex;gap:10px}.nameRow input{flex:1}.nameRow .btn{width:auto;margin-top:0;white-space:nowrap}
-.prizeBanner{background:linear-gradient(135deg,#3a0d18,#17171f 55%,#2a2108);border:2px solid #d4af37;border-radius:16px;padding:16px;margin:14px 0;text-align:center;box-shadow:0 0 24px rgba(212,175,55,.18)}
-.prizeBanner .big{font-size:1.35rem;font-weight:900;color:#ffd75e;line-height:1.6}
-.prizeBanner p{margin:6px 0;color:#f2e8c9}
+.boardBanner{background:linear-gradient(135deg,#3a0d18,#17171f 55%,#2a2108);border:2px solid #d4af37;border-radius:16px;padding:16px;margin:14px 0;text-align:center;box-shadow:0 0 24px rgba(212,175,55,.18)}
+.boardBanner .big{font-size:1.35rem;font-weight:900;color:#ffd75e;line-height:1.6}
+.boardBanner p{margin:6px 0;color:#f2e8c9}
 .board{margin-top:12px}.boardRow{display:flex;align-items:center;gap:10px;background:#101016;border:1px solid #26262f;border-radius:12px;padding:10px 12px;margin:7px 0}
 .boardRow.me{border-color:#c8102e;background:#211016}.boardRow .pts{margin-inline-start:auto;font-weight:900;color:#ff5a5a;white-space:nowrap}
 .choiceRow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.choiceRow button{background:#17171f;color:#eee;border:1px solid #33333f;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:800;font-family:inherit}

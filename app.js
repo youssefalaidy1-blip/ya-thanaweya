@@ -28,7 +28,7 @@ function renderPlayer(){
  const src=(boardOnline&&globalBoard)?globalBoard:board;const top=src.slice().sort((a,b)=>b.points-a.points)[0];
  if($('boardTitle'))$('boardTitle').textContent=boardOnline?'🏆 لوحة الشرف العامة (كل الطلبة أونلاين)':'🏆 لوحة الشرف';
  if($('boardStatus'))$('boardStatus').textContent=boardOnline?'🌐 الترتيب العام محدّث أونلاين — كل الطلبة في لوحة واحدة.':'دي لوحة نقطك على الجهاز ده، اجمع نقط واطلع الأول 🏆';
- if($('prizeLeader'))$('prizeLeader').textContent=top&&top.points>0?('👑 المتصدر دلوقتي: '+top.name+' بـ '+top.points+' نقطة — تقدر تعديه؟'):'👑 لسه مفيش متصدر — كن أول واحد يجمع نقط!';
+ if($('boardLeader'))$('boardLeader').textContent=top&&top.points>0?('👑 المتصدر دلوقتي: '+top.name+' بـ '+top.points+' نقطة — تقدر تعديه؟'):'👑 لسه مفيش متصدر — كن أول واحد يجمع نقط!';
 }
 function saveName(inputId){const el=$(inputId);const name=(el?el.value:'').trim().slice(0,30);
  if(name.length<2){alert('اكتب اسمك الأول (حرفين على الأقل)');if(el)el.focus();return false}
