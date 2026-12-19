@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="أنا جهزت لك 848 سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.">
+<meta name="description" content="أنا جهزت لك 920 سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="YA ثانوية عامة | ملخصات وأسئلة وامتحانات تالتة ثانوي">
 <meta property="og:description" content="أنا جهزت لك ملخصات وأسئلة وامتحانات بنمط الوزارة لتالتة ثانوي، بشرح بسيط ومراجعة أخطاء.">
@@ -26,29 +26,30 @@
 <body>
 <header>
 <img src="icon-192.png" alt="YA">
-<div class="brand">YA ثانوية عامة<small>ملخصات وأسئلة تالتة ثانوي</small></div>
-<button id="installBtn">📲 ثبّت التطبيق</button>
+<div class="brand">YA ثانوية عامة<small data-i18n="brandSub">ملخصات وأسئلة تالتة ثانوي</small></div>
+<button id="installBtn" aria-label="تثبيت التطبيق">📲 ثبّت التطبيق</button><button id="langBtn" aria-label="Switch language / تبديل اللغة">EN</button>
 <nav id="subjectTabs" aria-label="صفحات المواد"></nav>
 </header>
 <main>
+<div id="offlineBanner" class="offlineBanner hidden" role="status" aria-live="polite">📴 انت أوفلاين، نقطك محفوظة على جهازك</div>
 <section id="home">
 <div class="hero">
-<h1>ذاكر تالتة ثانوي وانت بتلعب 🎮</h1>
+<h1 data-i18n="heroTitle">ذاكر تالتة ثانوي وانت بتلعب 🎮</h1>
 <p>أنا جهزت لك 13 مادة للعلمي والأدبي معًا: ملخص سريع + أسئلة بشرح بسيط + امتحان بنمط الوزارة وامتحان سريع، وأسئلة تطبيقية ومقالية بإجابات نموذجية. الفرنساوي هنا لغة تانية اختيارية (البدائل ألماني/إسباني مش موجودة عندي في الموقع دلوقتي). اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء اللي عملته لك.</p>
 <div class="stats">
-<div class="stat"><b id="stSubjects">0</b>مادة</div>
-<div class="stat"><b id="stQuestions">0</b>سؤال</div>
-<div class="stat"><b id="stDone">0</b>مادة خلصتها</div>
-<div class="stat"><b id="stBest">0</b>أفضل نقط</div>
+<div class="stat"><b id="stSubjects">0</b><span data-i18n="stSubjects">مادة</span></div>
+<div class="stat"><b id="stQuestions">0</b><span data-i18n="stQuestions">سؤال</span></div>
+<div class="stat"><b id="stDone">0</b><span data-i18n="stDone">مادة خلصتها</span></div>
+<div class="stat"><b id="stBest">0</b><span data-i18n="stBest">أفضل نقط</span></div>
 </div>
 </div>
 <div class="nameCard">
-<h2 style="margin-top:0">👤 اكتب اسمك واجمع نقط</h2>
+<h2 style="margin-top:0" data-i18n="nameTitle">👤 اكتب اسمك واجمع نقط</h2>
 <p id="playerGreeting" style="color:#c9c9d4">اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.</p>
-<div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p>
+<div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" data-i18n="saveName" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p>
 <p>⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي ثابت 150 نقطة من غير مضاعف</p>
 <div class="boardBanner">
-<div class="big">🏆 اجمع نقط واطلع الأول على لوحة الشرف!</div>
+<div class="big" data-i18n="boardBig">🏆 اجمع نقط واطلع الأول على لوحة الشرف!</div>
 <p>كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.</p>
 <p id="boardLeader" style="font-weight:800"></p>
 </div>
@@ -69,7 +70,8 @@
 <p style="color:#b9b9c4;line-height:1.8">📌 تقدمك ونقطك محفوظين على الجهاز ده، فلو فتحت من موبايل تاني هتبدأ من الأول هناك. والأسئلة المعلّمة «📄 بنمط امتحانات سابقة» أنا جهزتها بنفس أسلوب الامتحانات، مش نص رسمي منقول.</p>
 <div class="filters" id="filters"></div>
 <div class="grid" id="subjects"></div>
-<h2 style="margin-top:34px">📚 إزاي تذاكر هنا؟</h2>
+<h2 style="margin-top:34px" data-i18n="howTitle">📚 إزاي تذاكر هنا؟</h2>
+<details id="localStatsBox"><summary data-i18n="statsTitle">📊 إحصائيات على الجهاز ده</summary><div id="localStats"></div><p style="color:#b9b9c4" data-i18n="statsNote">دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.</p></details>
 <details open><summary>الطريقة الصح</summary><ul>
 <li>اقرأ ملخص المادة الأول (٥ دقايق).</li>
 <li>العب الأسئلة، وكل غلطة اقرأ شرحها البسيط.</li>
@@ -79,19 +81,19 @@
 </section>
 
 <section id="subjectView" class="hidden">
-<button class="btn ghost" onclick="goHome()" style="width:auto">⬅ كل المواد</button>
+<button class="btn ghost" data-i18n="allSubjects" onclick="goHome()" style="width:auto">⬅ كل المواد</button>
 <h1 id="subTitle"></h1><p id="subDesc" style="color:#b9b9c4"></p>
 <div class="nameCard">
 <label for="subjectName"><b>👤 اسمك</b></label>
 <div class="nameRow" style="margin-top:8px"><input type="text" id="subjectName" maxlength="30" placeholder="اكتب اسمك قبل ما تبدأ…" aria-describedby="subjectNameMsg"><button class="btn" onclick="saveName('subjectName')">حفظ</button></div><p class="nameMsg" id="subjectNameMsg" role="alert" aria-live="polite"></p>
 </div>
-<h2>📚 مراجعة كل باب</h2>
+<h2 data-i18n="chaptersTitle">📚 مراجعة كل باب</h2>
 <p style="color:#b9b9c4">اختار باب واحد تراجع عليه، أو راجع المادة كلها. الوزن اللي جنب كل باب تقريبي مني عشان تعرف تبدأ بإيه، مش وزن رسمي.</p>
 <p style="color:#b9b9c4">📄 الأسئلة المعلّمة «بنمط امتحانات سابقة» بنفس أسلوب الامتحانات، مش نص رسمي منقول.</p>
 <div class="chapterGrid" id="chapterGrid"></div>
-<h2>🎚️ اختار صعوبة الأسئلة</h2>
+<h2 data-i18n="diffTitle">🎚️ اختار صعوبة الأسئلة</h2>
 <div class="choiceRow" id="diffRow"></div>
-<h2>📝 الملخص السريع</h2><div id="summaries"></div>
+<h2 data-i18n="summaryTitle">📝 الملخص السريع</h2><div id="summaries"></div>
 <button class="btn" id="startBtn">🎮 ابدأ الأسئلة</button>
 <button class="btn" id="examBtn">📝 امتحان بنمط الوزارة</button>
 <button class="btn ghost" id="quickBtn">⚡ امتحان سريع: 10 أسئلة في 5 دقايق</button>
@@ -99,14 +101,14 @@
 <button class="btn ghost" id="printBtn">🖨️ اطبع أسئلة + نموذج الإجابة PDF</button>
 <button class="btn ghost" id="challengeBtn">🏆 تحدي صديق: 10 أسئلة، وابعتله اللينك يشوف مين أعلى</button>
 <p id="challengeNote" style="color:#ffb3b3;font-weight:800"></p>
-<h2>📊 تقدمك في كل باب (على الجهاز ده)</h2>
+<h2 data-i18n="masteryTitle">📊 تقدمك في كل باب (على الجهاز ده)</h2>
 <div id="masteryBoard"></div>
 </section>
 
 <section id="quizView" class="hidden">
-<button class="btn ghost" onclick="goHome()" style="width:auto">⬅ خروج</button>
-<div class="hud"><span id="hudMode"></span><span id="hudQ"></span><span id="hudScore"></span><span id="hudHearts"></span><span id="hudStreak"></span><span id="hudTimer" style="margin-inline-start:auto"></span></div>
-<div class="progress"><i id="qProg"></i></div>
+<button class="btn ghost" data-i18n="exit" onclick="goHome()" style="width:auto">⬅ خروج</button>
+<div class="hud" aria-live="polite"><span id="hudMode"></span><span id="hudQ"></span><span id="hudScore"></span><span id="hudHearts"></span><span id="hudStreak"></span><span id="hudTimer" style="margin-inline-start:auto"></span></div>
+<div class="progress" role="progressbar" aria-label="تقدم الأسئلة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgWrap"><i id="qProg"></i></div>
 <div class="q">
 <div id="labBox" class="lab hidden">
 <div class="labTitle">🧪 معمل الكيمياء ثلاثي الأبعاد — اختار الصح وشوف التجربة</div>
@@ -127,7 +129,7 @@
 </div>
 <h2 id="qText"></h2>
 <div id="opts"></div>
-<button class="btn ghost" id="hintBtn" style="width:auto">💡 تلميح (-10 نقط)</button>
+<button class="btn ghost" id="hintBtn" style="width:auto" aria-label="تلميح">💡 تلميح (-10 نقط)</button>
 <button class="reportBtn" onclick="reportProblem(this)">🐞 بلّغ عن مشكلة في السؤال / اقترح تعديل</button>
 <div id="hint" class="feedback hidden" style="background:#26220f;border:1px solid #8a7a2e"></div>
 <div id="feedback" class="feedback hidden"></div>
@@ -138,16 +140,16 @@
 <section id="resultView" class="hidden">
 <div class="q" style="text-align:center">
 <h1 id="resTitle"></h1><div id="resStars" style="font-size:2rem"></div>
-<p id="resText"></p><p id="resPoints" style="font-weight:900;color:#ff5a5a"></p><div class="board" id="boardMini" style="text-align:right"></div>
+<p id="resText"></p><p id="resPoints" style="font-weight:900;color:#ff5a5a"></p><div class="board" id="boardMini" style="text-align:start"></div>
 <div id="mistakes" style="text-align:right"></div>
-<button class="btn hidden" id="retryBtn">🔁 راجع الغلطات بس</button>
-<button class="btn" onclick="goHome()">كل المواد</button>
-<div id="challengeLinkBox" class="hidden" style="text-align:right;margin:10px 0"><b>🏆 لينك التحدي لصاحبك:</b><input type="text" id="challengeLink" readonly onclick="this.select()"></div>
-<button class="btn ghost" id="shareBtn">📤 شارك نتيجتك</button>
+<button class="btn hidden" id="retryBtn" data-i18n="retryBtn">🔁 راجع الغلطات بس</button>
+<button class="btn" data-i18n="allSubjectsPlain" onclick="goHome()">كل المواد</button>
+<div id="challengeLinkBox" class="hidden" style="text-align:start;margin:10px 0"><b>🏆 لينك التحدي لصاحبك:</b><input type="text" id="challengeLink" readonly onclick="this.select()"></div>
+<button class="btn ghost" id="shareBtn" data-i18n="shareBtn">📤 شارك نتيجتك</button>
 </div>
 </section>
 </main>
-<div id="updateBanner" class="updateBanner hidden"><span>✨ فيه أسئلة جديدة نزلت! حدّث عشان تشوفها.</span><button class="btn" id="updateBtn">حدّث دلوقتي</button></div>
+<div id="updateBanner" class="updateBanner hidden"><span data-i18n="updateText">✨ فيه أسئلة جديدة نزلت! حدّث عشان تشوفها.</span><button class="btn" id="updateBtn" data-i18n="updateBtn">حدّث دلوقتي</button></div>
 <footer>
 <img src="icon-192.png" alt="YA">
 <a href="https://t.me/youssef_alaidy" target="_blank" rel="noopener">@youssef_alaidy على تيليجرام</a>

@@ -118,3 +118,19 @@ footer{text-align:center;color:#9a9aa6;padding:26px}footer img{width:34px;border
 .updateBanner .btn{width:auto;margin:0;white-space:nowrap}
 .masteryRow{display:flex;justify-content:space-between;gap:10px;background:#101016;border:1px solid #26262f;border-radius:12px;padding:10px 12px;margin:7px 0}
 @media print{header,footer,.btn,.reportBtn,#installBtn,.hud,.filters,.nameCard,.reminderCard{display:none!important}body{background:#fff;color:#000}.q,.card{border:0;box-shadow:none}}
+
+/* إتاحة + أوفلاين + لغة */
+#langBtn{background:#22222c;color:#fff;border:1px solid #4a4a5c;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;min-height:44px;min-width:52px}
+#installBtn{min-height:44px}
+button,.btn,.opt,.chapterBtn,.choiceRow button,.filters button,#subjectTabs button,.reportBtn,summary{min-height:44px}
+#subjectTabs button,.filters button,.choiceRow button{padding-top:10px;padding-bottom:10px}
+.card p,.chapterBtn span,details li{color:#d6d6e2}
+.hero p,#boardStatus,.reportNote,footer{color:#c9c9d6}
+.tag{color:#ffb3b3;background:#3a1420}
+.stat b{color:#ff7a7a}
+a{color:#ff8a8a}
+.offlineBanner{background:#3a2a08;border:1px solid #d4af37;color:#ffe9a8;border-radius:12px;padding:11px 14px;margin:0 0 14px;font-weight:800;text-align:center}
+.opt{text-align:start}
+.chapterBtn{text-align:start}
+[dir=ltr] .nameCard,[dir=ltr] .boardMini{text-align:left}
+#localStats .masteryRow span{overflow-wrap:anywhere}
