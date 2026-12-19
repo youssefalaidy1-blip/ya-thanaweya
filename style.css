@@ -141,3 +141,5 @@ a{color:#ff8a8a}
 .nameEditBtn:hover{color:#fff;border-color:#5a5a72}
 .nameRowSmall input{padding:9px 12px}
 .nameRowSmall .btn{padding:9px 16px}
+
+.resumeBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.resumeBtns .btn{flex:1;width:auto;margin-top:0}.heartsToggle{display:flex;gap:10px;align-items:center;background:#15151d;border:1px solid #2b2b36;border-radius:14px;padding:13px 16px;margin-top:14px;font-weight:800;cursor:pointer;min-height:44px}.heartsToggle input{width:22px;height:22px;accent-color:#c8102e}

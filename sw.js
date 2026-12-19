@@ -1,4 +1,4 @@
-const C='ya-thanaweya-v19';
+const C='ya-thanaweya-v20';
 const CORE=['./','index.html','style.css','questions.js','app.js','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','questions/arabic.js','questions/english.js','questions/physics.js','questions/chemistry.js','questions/biology.js','questions/math.js','questions/math-applied.js','questions/history.js','questions/geography.js','questions/philosophy.js','questions/psychology.js','questions/geology.js','questions/french.js'];
 /* أنا بنزّل الملفات من الشبكة على طول وقت التثبيت عشان كاش المتصفح القديم ميدخلش النسخة الجديدة */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))))});
