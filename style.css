@@ -164,3 +164,14 @@ a{color:#ff8a8a}
 .updateLater{width:auto!important;margin:0!important;white-space:nowrap}
 @media(max-width:560px){.updateBanner{align-items:stretch}.updateBanner span{flex:1}}
 @media(prefers-reduced-motion:reduce){.feedbackBox{animation:none}}
+
+/* زرار موقع البرمجة في الرئيسية */
+.programmingBtn{display:flex;align-items:center;gap:14px;margin:18px 0;padding:16px 18px;border-radius:18px;border:2px solid #2e9e57;background:linear-gradient(135deg,#0f2a1c,#15151d 58%,#2a1218);color:#fff;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.32);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.programmingBtn:hover,.programmingBtn:focus-visible{transform:translateY(-2px);border-color:#57d98d;box-shadow:0 18px 38px rgba(0,0,0,.42);outline:3px solid rgba(87,217,141,.35);outline-offset:2px}
+.programmingBtn b{display:block;font-size:1.15rem;line-height:1.5}
+.programmingBtn small{display:block;color:#c9e8d5;line-height:1.7;margin-top:2px}
+.programmingIcon{font-size:2rem;line-height:1}
+.programmingArrow{margin-inline-start:auto;font-size:1.45rem;font-weight:900;color:#57d98d}
+@media(max-width:560px){.programmingBtn{padding:15px}.programmingBtn b{font-size:1.05rem}.programmingIcon{font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){.programmingBtn{transition:none}}
+@media print{.programmingBtn{display:none!important}}
