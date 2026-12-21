@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <header>
@@ -52,7 +52,7 @@
 <div id="homeNameWrap"><div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" data-i18n="saveName" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p></div>
 <div id="homeNameSaved" class="nameSaved hidden"><span>👤 <b id="homeSavedName"></b></span><button type="button" class="nameEditBtn" id="homeEditNameBtn" onclick="editName('home')">✏️ تعديل الاسم</button></div>
 <div id="homeNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="homeNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="homeNameEditMsg"><button class="btn" id="homeSaveEditBtn" onclick="saveNameEdit('home')">حفظ</button><button class="btn ghost" id="homeCancelEditBtn" onclick="cancelNameEdit('home')">إلغاء</button></div><p class="nameMsg" id="homeNameEditMsg" role="alert" aria-live="polite"></p></div>
-<p id="pointsLine">⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 نقطة وبيتحسب بنسبة تغطيتك للنقط الأساسية (والمرادفات بتتحسب)، حتى لو تغطية جزئية، من غير مضاعف؛ وقائمة الكلمات لوحدها سقف نقطها 40%</p>
+<p id="pointsLine">⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 نقطة وبيتحسب بنسبة تغطيتك للنقط الأساسية (والمرادفات بتتحسب)، حتى لو تغطية جزئية، من غير مضاعف؛ وقائمة الكلمات لوحدها سقف نقطها 40%. وخلي بالك: التصحيح الآلي بيدور على النقط والكلمات الأساسية ومرادفاتها، مش بيقيس فهم المعنى زي المصحح البشري، فقارن إجابتك بالنموذج وقيّم نفسك بصدق.</p>
 <div class="boardBanner">
 <div class="big" data-i18n="boardBig">🏆 اجمع نقط واطلع الأول على لوحة الشرف!</div>
 <p data-i18n="boardSub">كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.</p>
@@ -88,6 +88,7 @@
 <section id="subjectView" class="hidden">
 <button class="btn ghost" data-i18n="allSubjects" onclick="goHome()" style="width:auto">⬅ كل المواد</button>
 <h1 id="subTitle"></h1><p id="subDesc" style="color:#b9b9c4"></p>
+<div id="resumeBannerSubject" class="nameCard hidden" role="status"></div>
 <div class="nameCard" id="subjectNameCard">
 <div id="subjectNameWrap"><label for="subjectName"><b data-i18n="yourName">👤 اسمك</b></label>
 <div class="nameRow" style="margin-top:8px"><input type="text" id="subjectName" maxlength="30" placeholder="اكتب اسمك قبل ما تبدأ…" aria-describedby="subjectNameMsg"><button class="btn" data-i18n="save" onclick="saveName('subjectName')">حفظ</button></div><p class="nameMsg" id="subjectNameMsg" role="alert" aria-live="polite"></p></div>
@@ -192,7 +193,7 @@
 <h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=24"></script>
-<script src="app.js?v=24"></script>
+<script src="questions.js?v=25"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>
