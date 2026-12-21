@@ -37,7 +37,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v21 · ','Version v21 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v22 · ','Version v22 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -208,7 +208,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v21 · ','Version v21 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v22 · ','Version v22 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -404,8 +404,8 @@ function reportProblem(btn){
   else if(baseCur&&!$('subjectView').classList.contains('hidden'))ctx+='\nالمادة: '+baseCur.name;
  }catch(e){}
  const text='سلام يا يوسف، عندي مشكلة / اقتراح تعديل في موقع YA ثانوية عامة:'+ctx+'\nالمشكلة أو التعديل اللي بقترحه: ';
- window.open('https://t.me/youssef_alaidy','_blank','noopener');
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{if(btn){const old=btn.textContent;btn.textContent='✅ اتنسخ البلاغ — الصقه في تيليجرام وابعت';setTimeout(()=>btn.textContent=old,4500)}}).catch(()=>{})}
+ window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{if(btn){const old=btn.textContent;btn.textContent='✅ البلاغ مكتوب في تيليجرام — دوس إرسال بس';setTimeout(()=>btn.textContent=old,4500)}}).catch(()=>{})}
 }
 
 /* استكمال الجولة: الحالة بتتخزن بعد كل سؤال، ولو عملت reload ترجع لنفس السؤال بالنقط والتقدم */
@@ -542,7 +542,7 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
  function remember(state){try{localStorage.setItem(KEY,JSON.stringify({state:state,at:Date.now()}))}catch(e){}}
  function close(state){modal.classList.add('hidden');if(state)remember(state)}
  function shouldShow(){const v=saved();if(!v||!v.at)return true;const wait=v.state==='sent'?30*DAY:7*DAY;return Date.now()-v.at>wait}
- document.querySelectorAll('[data-feedback-chip]').forEach(b=>b.onclick=()=>{const t=$('feedbackText');if(t&&!t.value.trim())t.value=b.getAttribute('data-feedback-chip');if(t)t.focus()});
+ document.querySelectorAll('[data-feedback-chip]').forEach(b=>b.onclick=()=>{const t=$('feedbackText');if(!t)return;const chip=b.getAttribute('data-feedback-chip');const prefixes=['محتاج مادة أو باب: ','عايز تعديل في: ','عندي اقتراح: '];let rest=t.value;for(const p of prefixes){if(rest.startsWith(p)){rest=rest.slice(p.length);break}}t.value=chip+rest;t.focus()});
  const closeBtn=$('feedbackClose'),laterBtn=$('feedbackLater'),sendBtn=$('feedbackSend');
  if(closeBtn)closeBtn.onclick=()=>close('dismissed');
  if(laterBtn)laterBtn.onclick=()=>close('dismissed');
@@ -555,7 +555,7 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
   const text='سلام يا يوسف، أنا طالب في موقع YA ثانوية عامة وعندي طلب:'+name+'\n'+val;
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(()=>{});
   window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
-  if(msg)msg.textContent='✅ الرسالة جاهزة، الصقها في تيليجرام وابعتها لي.';
+  if(msg)msg.textContent='✅ هتلاقي الرسالة مكتوبة في تيليجرام، دوس إرسال بس.';
   remember('sent');setTimeout(()=>close(),900);
  };
  if(shouldShow())setTimeout(()=>{if(document.visibilityState==='visible')modal.classList.remove('hidden')},1200);
