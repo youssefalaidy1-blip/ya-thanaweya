@@ -6,18 +6,18 @@ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 let LANG='ar';try{localStorage.removeItem('yaThanaweyaLang')}catch(e){}
 function tr(ar,en){return LANG==='en'?en:ar}
 const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['ذاكر تالتة ثانوي وانت بتلعب 🎮','Study 3rd secondary while you play 🎮'],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:['👤 اكتب اسمك واجمع نقط','👤 Write your name and earn points'],saveName:['حفظ الاسم','Save name'],boardBig:['🏆 اجمع نقط واطلع الأول على لوحة الشرف!','🏆 Earn points and top the leaderboard!'],howTitle:['📚 إزاي تذاكر هنا؟','📚 How to study here?'],statsTitle:['📊 إحصائيات على الجهاز ده','📊 Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:['📚 مراجعة كل باب','📚 Review by chapter'],diffTitle:['🎚️ اختار صعوبة الأسئلة','🎚️ Choose difficulty'],summaryTitle:['📝 الملخص السريع','📝 Quick summary'],masteryTitle:['📊 تقدمك في كل باب (على الجهاز ده)','📊 Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:['✨ أنا نزلت تحديث جديد للموقع! حدّث دلوقتي عشان تشوف الجديد.','✨ I released a new site update! Update now to see what is new.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:['🔁 راجع الغلطات بس','🔁 Review mistakes only'],shareBtn:['📤 شارك نتيجتك','📤 Share your result'],
-heroDesc:['أنا جهزت لك 13 مادة للعلمي والأدبي معًا: ملخص سريع + أسئلة بشرح بسيط + امتحان بنمط الوزارة وامتحان سريع، وأسئلة تطبيقية ومقالية بإجابات نموذجية. الفرنساوي هنا لغة تانية اختيارية (البدائل ألماني/إسباني مش موجودة عندي في الموقع دلوقتي). اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء اللي عملته لك.','I prepared 13 subjects for both Science and Literary sections: quick summaries + questions with simple explanations + ministry-style and quick exams, plus applied and essay questions with model answers. French here is an optional second language (German/Spanish are not on the site yet). Earn points, hearts and stars, and try the chemistry lab I made for you.'],
+heroDesc:['13 مادة للعلمي والأدبي: أسئلة بشرح بسيط + امتحانات بنمط الوزارة + مقالي بإجابات نموذجية. اجمع نقط وقلوب ونجوم 🏆','I prepared 13 subjects for both Science and Literary sections: quick summaries + questions with simple explanations + ministry-style and quick exams, plus applied and essay questions with model answers. French here is an optional second language (German/Spanish are not on the site yet). Earn points, hearts and stars, and try the chemistry lab I made for you.'],
 boardSub:['كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.','Every correct answer gets you closer to the top — I made this board so you can challenge yourself and see your progress.'],
 reminderTitle:['🔔 تذكير مذاكرة يومي','🔔 Daily study reminder'],
 reminderDesc:['اختار معاد، وهنفكّرك تراجع باب وتجمع نقط. التفعيل اختياري وتقدر توقفه في أي وقت.','Pick a time and we will remind you to review a chapter and earn points. It is optional and you can stop it anytime.'],
 reminderTime:['المعاد','Time'],
-deviceNote:['📌 تقدمك ونقطك محفوظين على الجهاز ده، فلو فتحت من موبايل تاني هتبدأ من الأول هناك. والأسئلة المعلّمة «📄 بنمط امتحانات سابقة» أنا جهزتها بنفس أسلوب الامتحانات، مش نص رسمي منقول.','📌 Your progress and points are saved on this device, so opening on another phone starts fresh there. Questions marked “📄 past-exam style” follow the exam style; they are not official copied text.'],
+deviceNote:['📌 تقدمك محفوظ على جهازك بس. وأسئلة «📄 بنمط امتحانات سابقة» بأسلوب الامتحانات، مش نص رسمي.','📌 Your progress and points are saved on this device, so opening on another phone starts fresh there. Questions marked “📄 past-exam style” follow the exam style; they are not official copied text.'],
 howSummary:['الطريقة الصح','The right way'],
 how1:['اقرأ ملخص المادة الأول (٥ دقايق).','Read the subject summary first (5 minutes).'],
 how2:['العب الأسئلة، وكل غلطة اقرأ شرحها البسيط.','Play the questions, and read the simple explanation for every mistake.'],
 how3:['خلصت المادة؟ ارجع لها بعد يومين عشان تثبت.','Finished a subject? Come back after two days so it sticks.'],
 how4:['الكيمياء فيها معمل: اختيارك الصح يشغّل التجربة، والغلط يبوّظها.','Chemistry has a lab: a correct choice runs the experiment, a wrong one ruins it.'],
-chapterIntro:['اختار باب واحد تراجع عليه، أو راجع المادة كلها. الوزن اللي جنب كل باب تقريبي مني عشان تعرف تبدأ بإيه، مش وزن رسمي.','Pick one chapter to review, or review the whole subject. The weight beside each chapter is my approximation to help you start, not an official weight.'],
+chapterIntro:['اختار باب أو راجع المادة كلها. وزن الباب تقريبي، مش رسمي.','Pick one chapter to review, or review the whole subject. The weight beside each chapter is my approximation to help you start, not an official weight.'],
 pastNote:['📄 الأسئلة المعلّمة «بنمط امتحانات سابقة» بنفس أسلوب الامتحانات، مش نص رسمي منقول.','📄 Questions marked “past-exam style” follow the exam style; they are not official copied text.'],
 yourName:['👤 اسمك','👤 Your name'],
 save:['حفظ','Save'],
@@ -37,7 +37,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v29 · ','Version v29 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v30 · ','Version v30 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -51,7 +51,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=29';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=30';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>reject(new Error('load failed'));document.head.appendChild(sc)});
@@ -79,7 +79,7 @@ function renderPlayer(){
  if(hn&&document.activeElement!==hn)hn.value=profile.name||'';
  if(sn&&document.activeElement!==sn)sn.value=profile.name||'';
  if($('playerGreeting'))$('playerGreeting').textContent=profile.name?tr('أهلًا يا '+profile.name+' 👋 كمّل جمع النقط واطلع في لوحة الشرف.','Hi '+profile.name+' 👋 Keep earning points and climb the leaderboard.'):tr('اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.','Write your name so your points are saved under it and shown on the leaderboard.');
- const pl=$('pointsLine');if(pl)pl.innerHTML=tr('⭐ مجموع نقطك: <b id="playerTotal">','⭐ Your total points: <b id="playerTotal">')+(profile.totalPoints||0)+tr('</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 نقطة وبيتحسب بنسبة تغطيتك للنقط الأساسية (والمرادفات بتتحسب)، حتى لو تغطية جزئية، من غير مضاعف؛ وقائمة الكلمات لوحدها سقف نقطها 40%. وخلي بالك: التصحيح الآلي بيدور على النقط والكلمات الأساسية ومرادفاتها، مش بيقيس فهم المعنى زي المصحح البشري، فقارن إجابتك بالنموذج وقيّم نفسك بصدق.','</b> points · Easy ×1 · Medium ×1.5 · Hard ×2 · Essay up to 150 points in proportion to key-point coverage (synonyms count), including partial coverage, no multiplier; a keyword list alone is capped at 40%. Note: automatic grading looks for key points, key words and their synonyms; it does not measure understanding like a human grader, so compare your answer with the model and rate yourself honestly.');
+ const pl=$('pointsLine');if(pl)pl.innerHTML=tr('⭐ مجموع نقطك: <b id="playerTotal">','⭐ Your total points: <b id="playerTotal">')+(profile.totalPoints||0)+tr('</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 بنسبة النقط الأساسية اللي غطيتها. التصحيح الآلي بالكلمات ومرادفاتها، مش بيقيس الفهم — قارن بالنموذج وقيّم نفسك بصدق.','</b> points · Easy ×1 · Medium ×1.5 · Hard ×2 · Essay up to 150 by key-point coverage. Auto-grading checks key words/synonyms, not understanding — compare with the model and rate yourself honestly.');
  if($('playerTotal'))$('playerTotal').textContent=profile.totalPoints||0;
  renderNameUI();
  if($('leaderboard'))$('leaderboard').innerHTML=boardHTML(10);
@@ -208,7 +208,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v29 · ','Version v29 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v30 · ','Version v30 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -384,7 +384,7 @@ function essayPoints(rub){return rub?Math.round(150*rub.effectivePct/100):0}
 function showEssay(){if(locked||window._essayShown)return;const box=$('essayBox');if(!box||!essayStats(box.value).ok){essayInput();return}window._essayShown=true;window._essaySnapshot=box.value;box.disabled=true;const sb=$('showEssayBtn');if(sb)sb.disabled=true;roundPhase='essayShown';clearInterval(timer);$('hudTimer').classList.remove('warn');const q=cur.questions[qi];
  const f=$('feedback');f.className='model';
  const rub=essayRubric(q,box.value);const pts=essayPoints(rub);
- f.innerHTML=(rub?('<b>✅ معايير التصحيح:</b> إجابتك غطت '+rub.pct+'% من النقط الأساسية ('+rub.hit.length+' من '+(rub.hit.length+rub.miss.length)+')، والمرادفات بتتحسب مش لازم نفس اللفظ.<br>ℹ️ التصحيح الآلي هنا بيدور على النقط والكلمات الأساسية ومرادفاتها، مش بيقيس فهمك للمعنى زي المصحح البشري — قارن إجابتك بالنموذج وقيّم نفسك بصدق.'+(rub.hit.length?'<br>✔ موجود: '+rub.hit.map(esc).join('، '):'')+(rub.miss.length?'<br>✘ ناقص: '+rub.miss.map(esc).join('، '):'')+'<br>⭐ نقط المقالي بتتحسب بنسبة تغطيتك، حتى لو جزئية: لو قيّمت نفسك «صح» هتاخد <b>'+pts+' من 150 نقطة</b>.'+(rub.listLike?'<br>دي باينة قائمة كلمات مش جملة شارحة، فالنقط اتحسبت بسقف 40% ('+rub.effectivePct+'%) رغم إن تغطيتك الحقيقية '+rub.pct+'%. اكتبها في جملة شارحة المرة الجاية عشان تاخد نقط تغطيتك كاملة.':'')+(rub.pct>=60&&!rub.listLike?'<br>إجابتك قريبة من النموذجية، راجعها وقيّم نفسك بصدق.':rub.pct<60?'<br>لسه ناقصك نقط أساسية، كمّلها من النموذج تحت.':'')+'<br><br>'):('<b>⭐ نقط المقالي:</b> السؤال ده مالوش معايير كلمات عندي، فمفيش نقط آلية للسؤال ده، عشان مفيش تحقق آلي من إجابتك — قارن بالنموذج وقيّم نفسك للمراجعة بس.<br><br>'))+'<b>📝 الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟<div class="gradeRow"><button class="btn" onclick="gradeEssay(true)">✅ إجابتي صح (+'+pts+' نقطة)</button><button class="btn ghost" onclick="gradeEssay(false)">❌ لسه ناقصاني</button></div>';
+ f.innerHTML=(rub?('<b>✅ غطيت '+rub.pct+'% من النقط الأساسية ('+rub.hit.length+' من '+(rub.hit.length+rub.miss.length)+')</b> — المرادفات بتتحسب. التصحيح بالكلمات، مش بيقيس الفهم.'+(rub.hit.length?'<br>✔ موجود: '+rub.hit.map(esc).join('، '):'')+(rub.miss.length?'<br>✘ ناقص: '+rub.miss.map(esc).join('، '):'')+'<br>⭐ لو قيّمت نفسك «صح» هتاخد <b>'+pts+' من 150 نقطة</b>.'+(rub.listLike?'<br>دي قائمة كلمات مش جملة شارحة، فالنقط بسقف 40% رغم تغطيتك '+rub.pct+'%. اكتبها جملة شارحة المرة الجاية.':'')+(rub.pct>=60&&!rub.listLike?'<br>إجابتك قريبة من النموذجية، راجعها وقيّم نفسك بصدق.':rub.pct<60?'<br>لسه ناقصك نقط أساسية، كمّلها من النموذج تحت.':'')+'<br><br>'):('<b>⭐</b> السؤال ده مالوش تصحيح آلي — قارن بالنموذج وقيّم نفسك للمراجعة بس.<br><br>'))+'<b>📝 الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟<div class="gradeRow"><button class="btn" onclick="gradeEssay(true)">✅ إجابتي صح (+'+pts+' نقطة)</button><button class="btn ghost" onclick="gradeEssay(false)">❌ لسه ناقصاني</button></div>';
  $('hintBtn').classList.add('hidden');saveRound();}
 function gradeEssay(ok){if(locked)return;locked=true;answered++;roundPhase='feedback';lastChoice=null;const q=cur.questions[qi];const box=$('essayBox');
  const rub=essayRubric(q,window._essaySnapshot!=null?window._essaySnapshot:(box?box.value:''));const pts=ok?essayPoints(rub):0;
@@ -458,7 +458,7 @@ function reportProblem(btn){
 function qNoun(n){return n===1?'سؤال':n===2?'سؤالين':(n>=3&&n<=10)?'أسئلة':n>=100?'سؤال':'سؤالًا'}
 function countPhrase(n){return n===0?'ولا سؤال':n===1?'سؤال واحد':n===2?'سؤالين':n+' '+qNoun(n)}
 function confirmOverwriteRound(){const st=readRound();if(!st)return true;const sub=DATA.find(s=>s.id===st.subjectId);
- return confirm('⚠️ عندك جولة لسه مخلصتش'+(sub?' في '+sub.name:'')+(st.modeLabel?' ('+st.modeLabel+')':'')+' — واصل لسؤال '+Math.min((st.qi||0)+1,st.qIndices.length)+' / '+st.qIndices.length+' ومعاك ⭐ '+(st.score||0)+' نقطة.\n\nلو بدأت جولة جديدة، الجولة القديمة هتتمسح ونقطها هتضيع.\n\nدوس OK عشان تمسحها وتبدأ جديد، أو Cancel عشان تفضل موجودة وتكملها من البانر.')}
+ return confirm('⚠️ عندك جولة لسه مخلصتش'+(sub?' في '+sub.name:'')+(st.modeLabel?' ('+st.modeLabel+')':'')+' — واصل لسؤال '+Math.min((st.qi||0)+1,st.qIndices.length)+' / '+st.qIndices.length+' ومعاك ⭐ '+(st.score||0)+' نقطة.\n\nلو بدأت جديد، الجولة دي هتتمسح.\nOK = امسح وابدأ · Cancel = خليها وأكملها.')}
 const ROUND_KEY='yaThanaweyaRound';
 function heartsText(){return examMode?'📝 من غير قلوب':heartsLimit?('❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(3-Math.max(0,hearts))):('♾️ من غير حد قلوب · غلطات '+mistakes.length)}
 function updateHud(){if(!cur)return;$('hudScore').textContent=examMode?('✅ جاوبت '+answered+' / '+cur.questions.length):'⭐ '+score;$('hudHearts').textContent=heartsText();$('hudStreak').textContent=streak>1?'🔥 ×'+streak:''}
@@ -613,24 +613,28 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
  setTimeout(window.__maybeFeedback,1200);
 })();
 
-/* تصويت فيديوهات الشرح: عدّاد مجهول بره الجهاز، صوت واحد لكل جهاز، والنتيجة بتتقرأ من عدّادين yes/no */
+/* تصويت فيديوهات الشرح: صوت واحد لكل جهاز، بيتحفظ في Supabase بتوكن مجهول (الهاش بس اللي بيتخزن) والنتيجة عدد الصفوف بالظبط */
 (function(){
- const KEY='yaVideoPollV29',API='https://abacus.jasoncameron.dev/hit/ya-thanaweya-alaidy/videos-';
+ const KEY='yaVideoPollV30',OLD_KEY='yaVideoPollV29',TOK='yaVideoPollTokenV30';
  const card=$('videoPoll');if(!card)return;
  const btns=[...card.querySelectorAll('[data-poll-vote]')],msg=$('videoPollMsg'),thanks=$('videoPollThanks'),wrap=$('videoPollBtns');
- function saved(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+ function saved(){try{return localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY)||''}catch(e){return ''}}
+ function token(){try{let t=localStorage.getItem(TOK);if(t&&/^[0-9a-f]{64}$/.test(t))return t;const a=new Uint8Array(32);crypto.getRandomValues(a);t=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(TOK,t);return t}catch(e){return ''}}
  function showThanks(v){if(wrap)wrap.classList.add('hidden');if(msg)msg.textContent='';if(thanks){thanks.textContent='شكرًا يا بطل ❤️ صوتك اتسجل: '+(v==='yes'?'✅ موافق على فيديوهات الشرح':'❌ مش موافق على فيديوهات الشرح');thanks.classList.remove('hidden')}}
  const prev=saved();if(prev==='yes'||prev==='no'){showThanks(prev);return}
  let busy=false;
  btns.forEach(b=>b.onclick=async()=>{
   if(busy||saved())return;busy=true;
-  const v=b.getAttribute('data-poll-vote');
+  const v=b.getAttribute('data-poll-vote'),t=token();
   btns.forEach(x=>x.disabled=true);if(msg)msg.textContent='⏳ بسجّل صوتك…';
   try{
-   const r=await fetch(API+v,{cache:'no-store'});if(!r.ok)throw 0;
-   const d=await r.json();if(!d||typeof d.value!=='number'||d.value<1)throw 0;
-   try{localStorage.setItem(KEY,v)}catch(e){}
-   showThanks(v);
+   if(!t)throw 0;
+   const r=await fetch(SB_URL+'/rest/v1/rpc/cast_thanaweya_video_vote',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:t,p_choice:v})});
+   if(!r.ok)throw 0;
+   const d=await r.json(),row=Array.isArray(d)?d[0]:d;
+   if(!row||(row.choice!=='yes'&&row.choice!=='no'))throw 0;
+   try{localStorage.setItem(KEY,row.choice)}catch(e){}
+   showThanks(row.choice);
   }catch(e){
    busy=false;btns.forEach(x=>x.disabled=false);
    if(msg)msg.textContent='⚠️ صوتك ما اتسجلش، شكلك أوفلاين — جرّب تاني وانت على النت.';

@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 <header>
@@ -37,7 +37,7 @@
 <section id="home">
 <div class="hero">
 <h1 data-i18n="heroTitle">ذاكر تالتة ثانوي وانت بتلعب 🎮</h1>
-<p data-i18n="heroDesc">أنا جهزت لك 13 مادة للعلمي والأدبي معًا: ملخص سريع + أسئلة بشرح بسيط + امتحان بنمط الوزارة وامتحان سريع، وأسئلة تطبيقية ومقالية بإجابات نموذجية. الفرنساوي هنا لغة تانية اختيارية (البدائل ألماني/إسباني مش موجودة عندي في الموقع دلوقتي). اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء اللي عملته لك.</p>
+<p data-i18n="heroDesc">13 مادة للعلمي والأدبي: أسئلة بشرح بسيط + امتحانات بنمط الوزارة + مقالي بإجابات نموذجية. اجمع نقط وقلوب ونجوم 🏆</p>
 <div class="stats">
 <div class="stat"><b id="stSubjects">0</b><span data-i18n="stSubjects">مادة</span></div>
 <div class="stat"><b id="stQuestions">0</b><span data-i18n="stQuestions">سؤال</span></div>
@@ -54,7 +54,7 @@
 <div class="pollIcon" aria-hidden="true">🎬</div>
 <h2 id="videoPollTitle">رأيك هيفرق معايا يا بطل ❤️</h2>
 <p class="pollQuestion">نزوّد فيديوهات شرح في الموقع ولا لأ؟</p>
-<p class="pollSub">اختار اللي يناسبك، وصوتك هيوصلني على طول عشان أعرف أكمّل في إيه.</p>
+<p class="pollSub">صوتك هيوصلني على طول.</p>
 <div class="pollBtns" id="videoPollBtns">
 <button type="button" class="pollBtn pollYes" data-poll-vote="yes">✅ موافق، زوّد فيديوهات</button>
 <button type="button" class="pollBtn pollNo" data-poll-vote="no">❌ مش موافق</button>
@@ -70,7 +70,7 @@
 <div id="homeNameWrap"><div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" data-i18n="saveName" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p></div>
 <div id="homeNameSaved" class="nameSaved hidden"><span>👤 <b id="homeSavedName"></b></span><button type="button" class="nameEditBtn" id="homeEditNameBtn" onclick="editName('home')">✏️ تعديل الاسم</button></div>
 <div id="homeNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="homeNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="homeNameEditMsg"><button class="btn" id="homeSaveEditBtn" onclick="saveNameEdit('home')">حفظ</button><button class="btn ghost" id="homeCancelEditBtn" onclick="cancelNameEdit('home')">إلغاء</button></div><p class="nameMsg" id="homeNameEditMsg" role="alert" aria-live="polite"></p></div>
-<p id="pointsLine">⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 نقطة وبيتحسب بنسبة تغطيتك للنقط الأساسية (والمرادفات بتتحسب)، حتى لو تغطية جزئية، من غير مضاعف؛ وقائمة الكلمات لوحدها سقف نقطها 40%. وخلي بالك: التصحيح الآلي بيدور على النقط والكلمات الأساسية ومرادفاتها، مش بيقيس فهم المعنى زي المصحح البشري، فقارن إجابتك بالنموذج وقيّم نفسك بصدق.</p>
+<p id="pointsLine">⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 بنسبة النقط الأساسية اللي غطيتها. التصحيح الآلي بالكلمات ومرادفاتها، مش بيقيس الفهم — قارن بالنموذج وقيّم نفسك بصدق.</p>
 <div class="boardBanner">
 <div class="big" data-i18n="boardBig">🏆 اجمع نقط واطلع الأول على لوحة الشرف!</div>
 <p data-i18n="boardSub">كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.</p>
@@ -90,7 +90,7 @@
 </div>
 <p id="reminderStatus"></p>
 </div>
-<p style="color:#b9b9c4;line-height:1.8" data-i18n="deviceNote">📌 تقدمك ونقطك محفوظين على الجهاز ده، فلو فتحت من موبايل تاني هتبدأ من الأول هناك. والأسئلة المعلّمة «📄 بنمط امتحانات سابقة» أنا جهزتها بنفس أسلوب الامتحانات، مش نص رسمي منقول.</p>
+<p style="color:#b9b9c4;line-height:1.8" data-i18n="deviceNote">📌 تقدمك محفوظ على جهازك بس. وأسئلة «📄 بنمط امتحانات سابقة» بأسلوب الامتحانات، مش نص رسمي.</p>
 <div class="filters" id="filters"></div>
 <div class="grid" id="subjects"></div>
 <h2 style="margin-top:34px" data-i18n="howTitle">📚 إزاي تذاكر هنا؟</h2>
@@ -114,7 +114,7 @@
 <div id="subjectNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="subjectNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="subjectNameEditMsg"><button class="btn" id="subjectSaveEditBtn" onclick="saveNameEdit('subject')">حفظ</button><button class="btn ghost" id="subjectCancelEditBtn" onclick="cancelNameEdit('subject')">إلغاء</button></div><p class="nameMsg" id="subjectNameEditMsg" role="alert" aria-live="polite"></p></div>
 </div>
 <h2 data-i18n="chaptersTitle">📚 مراجعة كل باب</h2>
-<p style="color:#b9b9c4" data-i18n="chapterIntro">اختار باب واحد تراجع عليه، أو راجع المادة كلها. الوزن اللي جنب كل باب تقريبي مني عشان تعرف تبدأ بإيه، مش وزن رسمي.</p>
+<p style="color:#b9b9c4" data-i18n="chapterIntro">اختار باب أو راجع المادة كلها. وزن الباب تقريبي، مش رسمي.</p>
 <p style="color:#b9b9c4" data-i18n="pastNote">📄 الأسئلة المعلّمة «بنمط امتحانات سابقة» بنفس أسلوب الامتحانات، مش نص رسمي منقول.</p>
 <div class="chapterGrid" id="chapterGrid"></div>
 <h2 data-i18n="diffTitle">🎚️ اختار صعوبة الأسئلة</h2>
@@ -183,7 +183,7 @@
 <img src="icon-192.png" alt="YA">
 <a href="https://t.me/youssef_alaidy" target="_blank" rel="noopener">@youssef_alaidy على تيليجرام</a>
 <div><button class="reportBtn" onclick="reportProblem(this)">🐞 بلّغ عن مشكلة / اقترح تعديل على تيليجرام</button></div>
-<div class="reportNote">الزرار بيفتح محادثتي على تيليجرام وهتلاقي نص البلاغ مكتوب (ومعه المادة والسؤال لو إنت جوّه سؤال) — دوس إرسال بس وأنا هراجعه.</div>
+<div class="reportNote">هيفتح تيليجرام والنص مكتوب — دوس إرسال بس.</div>
 <div id="appVersion" style="margin-top:10px;color:#b9b9c4;font-size:.85rem"></div>
 <div id="visitsLine" class="hidden" style="margin-top:12px">👁️ زيارات الموقع (النهاردة / الكل):
 <a href="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya/" target="_blank" rel="noopener" title="إحصائيات زيارات الموقع"><img id="visitsImg" src="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=e11d48&amp;labelColor=111827" alt="عدد زيارات موقع YA ثانوية عامة" onerror="document.getElementById('visitsLine').classList.add('hidden')" style="width:auto;height:20px;vertical-align:middle;border-radius:4px"></a>
@@ -194,7 +194,7 @@
 <button type="button" class="feedbackClose" id="feedbackClose" aria-label="اقفل الرسالة">✕</button>
 <div class="feedbackIcon" aria-hidden="true">💬</div>
 <h2 id="feedbackTitle">رأيك هيفرق معايا يا بطل ❤️</h2>
-<p>أنا يوسف، وعايز الموقع يبقى على قد احتياجك بالظبط. محتاج مادة أو باب معين؟ شايف تعديل أو إضافة هتساعدك؟ اكتبهولي هنا وابعت، وأنا هراجعه بنفسي.</p>
+<p>محتاج مادة أو تعديل؟ اكتبه هنا وابعت، وهراجعه بنفسي.</p>
 <div class="feedbackChips" aria-label="اختيارات سريعة">
 <button type="button" data-feedback-chip="محتاج مادة أو باب: ">📚 مادة / باب</button>
 <button type="button" data-feedback-chip="عايز تعديل في: ">✏️ تعديل</button>
@@ -211,7 +211,7 @@
 <h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=29"></script>
-<script src="app.js?v=29"></script>
+<script src="questions.js?v=30"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>
