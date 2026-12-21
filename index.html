@@ -16,12 +16,14 @@
 <title>YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy</title>
 <meta name="theme-color" content="#0b0b0f">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="shortcut icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <header>
@@ -50,7 +52,7 @@
 <div id="homeNameWrap"><div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" data-i18n="saveName" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p></div>
 <div id="homeNameSaved" class="nameSaved hidden"><span>👤 <b id="homeSavedName"></b></span><button type="button" class="nameEditBtn" id="homeEditNameBtn" onclick="editName('home')">✏️ تعديل الاسم</button></div>
 <div id="homeNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="homeNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="homeNameEditMsg"><button class="btn" id="homeSaveEditBtn" onclick="saveNameEdit('home')">حفظ</button><button class="btn ghost" id="homeCancelEditBtn" onclick="cancelNameEdit('home')">إلغاء</button></div><p class="nameMsg" id="homeNameEditMsg" role="alert" aria-live="polite"></p></div>
-<p id="pointsLine">⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 نقطة لو غطيت نص النقط الأساسية على الأقل، وبتتحسب بنسبة تغطيتك (والمرادفات بتتحسب)، من غير مضاعف</p>
+<p id="pointsLine">⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 نقطة وبيتحسب بنسبة تغطيتك للنقط الأساسية (والمرادفات بتتحسب)، حتى لو تغطية جزئية، من غير مضاعف؛ وقائمة الكلمات لوحدها سقف نقطها 40%</p>
 <div class="boardBanner">
 <div class="big" data-i18n="boardBig">🏆 اجمع نقط واطلع الأول على لوحة الشرف!</div>
 <p data-i18n="boardSub">كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.</p>
@@ -105,7 +107,7 @@
 <button class="btn" id="examBtn">📝 امتحان بنمط الوزارة</button>
 <button class="btn ghost" id="quickBtn">⚡ امتحان سريع: 10 أسئلة في 5 دقايق</button>
 <button class="btn ghost" id="review20Btn">🔥 مراجعة قبل الامتحان: أهم 20 سؤال في 5 دقايق</button>
-<button class="btn ghost" id="printBtn">🖨️ اطبع أسئلة + نموذج الإجابة PDF</button>
+<button class="btn ghost" id="printBtn">🖨️ اطبع 20 سؤال من اختيارك + نموذج الإجابة PDF</button>
 <button class="btn ghost" id="challengeBtn">🏆 تحدي صديق: 10 أسئلة، وابعتله اللينك يشوف مين أعلى</button>
 <p id="challengeNote" style="color:#ffb3b3;font-weight:800"></p>
 <h2 data-i18n="masteryTitle">📊 تقدمك في كل باب (على الجهاز ده)</h2>
@@ -190,7 +192,7 @@
 <h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=23"></script>
-<script src="app.js?v=23"></script>
+<script src="questions.js?v=24"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
