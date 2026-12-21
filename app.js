@@ -5,7 +5,7 @@ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 /* الموقع عربي بس. */
 let LANG='ar';try{localStorage.removeItem('yaThanaweyaLang')}catch(e){}
 function tr(ar,en){return LANG==='en'?en:ar}
-const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['ذاكر تالتة ثانوي وانت بتلعب 🎮','Study 3rd secondary while you play 🎮'],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:['👤 اكتب اسمك واجمع نقط','👤 Write your name and earn points'],saveName:['حفظ الاسم','Save name'],boardBig:['🏆 اجمع نقط واطلع الأول على لوحة الشرف!','🏆 Earn points and top the leaderboard!'],howTitle:['📚 إزاي تذاكر هنا؟','📚 How to study here?'],statsTitle:['📊 إحصائيات على الجهاز ده','📊 Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:['📚 مراجعة كل باب','📚 Review by chapter'],diffTitle:['🎚️ اختار صعوبة الأسئلة','🎚️ Choose difficulty'],summaryTitle:['📝 الملخص السريع','📝 Quick summary'],masteryTitle:['📊 تقدمك في كل باب (على الجهاز ده)','📊 Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:['✨ فيه أسئلة جديدة نزلت! حدّث عشان تشوفها.','✨ New questions are out! Update to see them.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:['🔁 راجع الغلطات بس','🔁 Review mistakes only'],shareBtn:['📤 شارك نتيجتك','📤 Share your result'],
+const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['ذاكر تالتة ثانوي وانت بتلعب 🎮','Study 3rd secondary while you play 🎮'],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:['👤 اكتب اسمك واجمع نقط','👤 Write your name and earn points'],saveName:['حفظ الاسم','Save name'],boardBig:['🏆 اجمع نقط واطلع الأول على لوحة الشرف!','🏆 Earn points and top the leaderboard!'],howTitle:['📚 إزاي تذاكر هنا؟','📚 How to study here?'],statsTitle:['📊 إحصائيات على الجهاز ده','📊 Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:['📚 مراجعة كل باب','📚 Review by chapter'],diffTitle:['🎚️ اختار صعوبة الأسئلة','🎚️ Choose difficulty'],summaryTitle:['📝 الملخص السريع','📝 Quick summary'],masteryTitle:['📊 تقدمك في كل باب (على الجهاز ده)','📊 Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:['✨ أنا نزلت تحديث جديد للموقع! حدّث دلوقتي عشان تشوف الجديد.','✨ I released a new site update! Update now to see what is new.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:['🔁 راجع الغلطات بس','🔁 Review mistakes only'],shareBtn:['📤 شارك نتيجتك','📤 Share your result'],
 heroDesc:['أنا جهزت لك 13 مادة للعلمي والأدبي معًا: ملخص سريع + أسئلة بشرح بسيط + امتحان بنمط الوزارة وامتحان سريع، وأسئلة تطبيقية ومقالية بإجابات نموذجية. الفرنساوي هنا لغة تانية اختيارية (البدائل ألماني/إسباني مش موجودة عندي في الموقع دلوقتي). اجمع نقط وقلوب ونجوم، وجرّب معمل الكيمياء اللي عملته لك.','I prepared 13 subjects for both Science and Literary sections: quick summaries + questions with simple explanations + ministry-style and quick exams, plus applied and essay questions with model answers. French here is an optional second language (German/Spanish are not on the site yet). Earn points, hearts and stars, and try the chemistry lab I made for you.'],
 boardSub:['كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.','Every correct answer gets you closer to the top — I made this board so you can challenge yourself and see your progress.'],
 reminderTitle:['🔔 تذكير مذاكرة يومي','🔔 Daily study reminder'],
@@ -37,7 +37,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v20 · ','Version v20 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v21 · ','Version v21 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -51,7 +51,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=20';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=21';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>reject(new Error('load failed'));document.head.appendChild(sc)});
@@ -208,7 +208,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v20 · ','Version v20 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v21 · ','Version v21 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -518,9 +518,9 @@ btn.onclick=async()=>{
  addEventListener('load',checkVisits);
  [1000,3000,8000].forEach(ms=>setTimeout(()=>{if(!visitsOk)checkVisits()},ms))})();
 if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=false;
- function notifyUpdate(){try{if('Notification' in window&&Notification.permission==='granted'&&swReg)swReg.showNotification('✨ فيه أسئلة جديدة في YA ثانوية!',{body:'أنا نزلت تحديث جديد، افتح التطبيق وحدّث عشان تشوف الأسئلة الجديدة.',icon:'icon-192.png',badge:'icon-192.png',tag:'ya-update'})}catch(e){}}
+ function notifyUpdate(){try{if('Notification' in window&&Notification.permission==='granted'&&swReg)swReg.showNotification('✨ فيه تحديث جديد في YA ثانوية!',{body:'أنا نزلت تحديث جديد، افتح الموقع وحدّث عشان تشوف الجديد.',icon:'icon-192.png',badge:'icon-192.png',tag:'ya-update'})}catch(e){}}
  function showUpdate(worker){if(updateShown||!navigator.serviceWorker.controller)return;updateShown=true;const b=$('updateBanner');if(b)b.classList.remove('hidden');notifyUpdate();
-  const btn=$('updateBtn');if(btn)btn.onclick=()=>{btn.disabled=true;btn.textContent='بحدّث…';worker.postMessage({type:'SKIP_WAITING'})}}
+  const later=$('updateLater');if(later)later.onclick=()=>{const bb=$('updateBanner');if(bb)bb.classList.add('hidden');updateShown=false};const btn=$('updateBtn');if(btn)btn.onclick=()=>{btn.disabled=true;btn.textContent='بحدّث…';worker.postMessage({type:'SKIP_WAITING'})}}
  function checkUpdate(){if(swReg&&navigator.onLine)swReg.update().catch(()=>{})}
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{swReg=reg;
@@ -533,3 +533,30 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
  window.addEventListener('online',checkUpdate);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 }
+
+/* رسالة رأي الطلبة: تظهر مرة، ولو اتقفلت أو اتبعتت ما تزعجش الطالب كل مرة */
+(function(){
+ const KEY='yaFeedbackPopupV21',DAY=86400000;
+ const modal=$('feedbackModal');if(!modal)return;
+ function saved(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+ function remember(state){try{localStorage.setItem(KEY,JSON.stringify({state:state,at:Date.now()}))}catch(e){}}
+ function close(state){modal.classList.add('hidden');if(state)remember(state)}
+ function shouldShow(){const v=saved();if(!v||!v.at)return true;const wait=v.state==='sent'?30*DAY:7*DAY;return Date.now()-v.at>wait}
+ document.querySelectorAll('[data-feedback-chip]').forEach(b=>b.onclick=()=>{const t=$('feedbackText');if(t&&!t.value.trim())t.value=b.getAttribute('data-feedback-chip');if(t)t.focus()});
+ const closeBtn=$('feedbackClose'),laterBtn=$('feedbackLater'),sendBtn=$('feedbackSend');
+ if(closeBtn)closeBtn.onclick=()=>close('dismissed');
+ if(laterBtn)laterBtn.onclick=()=>close('dismissed');
+ modal.addEventListener('click',e=>{if(e.target===modal)close('dismissed')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))close('dismissed')});
+ if(sendBtn)sendBtn.onclick=()=>{
+  const t=$('feedbackText'),msg=$('feedbackMsg'),val=t?t.value.trim():'';
+  if(val.length<3){if(msg)msg.textContent='اكتب طلبك الأول يا بطل، حتى لو سطر واحد ❤️';if(t)t.focus();return}
+  let name='';try{if(profile&&profile.name)name='\nاسمي: '+profile.name}catch(e){}
+  const text='سلام يا يوسف، أنا طالب في موقع YA ثانوية عامة وعندي طلب:'+name+'\n'+val;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(()=>{});
+  window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
+  if(msg)msg.textContent='✅ الرسالة جاهزة، الصقها في تيليجرام وابعتها لي.';
+  remember('sent');setTimeout(()=>close(),900);
+ };
+ if(shouldShow())setTimeout(()=>{if(document.visibilityState==='visible')modal.classList.remove('hidden')},1200);
+})();

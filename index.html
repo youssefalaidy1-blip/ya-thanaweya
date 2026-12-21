@@ -21,7 +21,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <header>
@@ -157,7 +157,7 @@
 </div>
 </section>
 </main>
-<div id="updateBanner" class="updateBanner hidden"><span data-i18n="updateText">✨ فيه أسئلة جديدة نزلت! حدّث عشان تشوفها.</span><button class="btn" id="updateBtn" data-i18n="updateBtn">حدّث دلوقتي</button></div>
+<div id="updateBanner" class="updateBanner hidden"><span data-i18n="updateText">✨ أنا نزلت تحديث جديد للموقع! حدّث دلوقتي عشان تشوف الجديد.</span><button class="btn" id="updateBtn" data-i18n="updateBtn">حدّث دلوقتي</button><button class="btn ghost updateLater" id="updateLater">بعدين</button></div>
 <footer>
 <img src="icon-192.png" alt="YA">
 <a href="https://t.me/youssef_alaidy" target="_blank" rel="noopener">@youssef_alaidy على تيليجرام</a>
@@ -168,11 +168,29 @@
 <a href="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya/" target="_blank" rel="noopener" title="إحصائيات زيارات الموقع"><img id="visitsImg" src="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=e11d48&amp;labelColor=111827" alt="عدد زيارات موقع YA ثانوية عامة" onerror="document.getElementById('visitsLine').classList.add('hidden')" style="width:auto;height:20px;vertical-align:middle;border-radius:4px"></a>
 </div>
 </footer>
+<div id="feedbackModal" class="modal feedbackModal hidden" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+<div class="box feedbackBox">
+<button type="button" class="feedbackClose" id="feedbackClose" aria-label="اقفل الرسالة">✕</button>
+<div class="feedbackIcon" aria-hidden="true">💬</div>
+<h2 id="feedbackTitle">رأيك هيفرق معايا يا بطل ❤️</h2>
+<p>أنا يوسف، وعايز الموقع يبقى على قد احتياجك بالظبط. محتاج مادة أو باب معين؟ شايف تعديل أو إضافة هتساعدك؟ اكتبهولي هنا وابعت، وأنا هراجعه بنفسي.</p>
+<div class="feedbackChips" aria-label="اختيارات سريعة">
+<button type="button" data-feedback-chip="محتاج مادة أو باب: ">📚 مادة / باب</button>
+<button type="button" data-feedback-chip="عايز تعديل في: ">✏️ تعديل</button>
+<button type="button" data-feedback-chip="عندي اقتراح: ">💡 اقتراح</button>
+</div>
+<label for="feedbackText"><b>اكتب طلبك هنا</b></label>
+<textarea id="feedbackText" maxlength="600" placeholder="مثال: محتاج أسئلة أكتر في باب… / عايز مادة… / فيه تعديل في…"></textarea>
+<p id="feedbackMsg" class="feedbackMsg" role="alert" aria-live="polite"></p>
+<button type="button" class="btn feedbackSend" id="feedbackSend">ابعتلي على تيليجرام ✈️</button>
+<button type="button" class="btn ghost feedbackLater" id="feedbackLater">بعدين</button>
+<small>الزرار هيفتح محادثتي على تيليجرام والرسالة جاهزة للصق والإرسال.</small>
+</div></div>
 <div id="installModal" class="modal hidden"><div class="box">
 <h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=20"></script>
-<script src="app.js?v=20"></script>
+<script src="questions.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
