@@ -37,7 +37,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v22 · ','Version v22 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v23 · ','Version v23 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -51,7 +51,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=21';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=23';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>reject(new Error('load failed'));document.head.appendChild(sc)});
@@ -79,7 +79,7 @@ function renderPlayer(){
  if(hn&&document.activeElement!==hn)hn.value=profile.name||'';
  if(sn&&document.activeElement!==sn)sn.value=profile.name||'';
  if($('playerGreeting'))$('playerGreeting').textContent=profile.name?tr('أهلًا يا '+profile.name+' 👋 كمّل جمع النقط واطلع في لوحة الشرف.','Hi '+profile.name+' 👋 Keep earning points and climb the leaderboard.'):tr('اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.','Write your name so your points are saved under it and shown on the leaderboard.');
- const pl=$('pointsLine');if(pl)pl.innerHTML=tr('⭐ مجموع نقطك: <b id="playerTotal">','⭐ Your total points: <b id="playerTotal">')+(profile.totalPoints||0)+tr('</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 نقطة حسب نسبة النقط الأساسية في إجابتك (والمرادفات بتتحسب)، من غير مضاعف','</b> points · Easy ×1 · Medium ×1.5 · Hard ×2 · Essay up to 150 points by how many key points your answer covers (synonyms count), no multiplier');
+ const pl=$('pointsLine');if(pl)pl.innerHTML=tr('⭐ مجموع نقطك: <b id="playerTotal">','⭐ Your total points: <b id="playerTotal">')+(profile.totalPoints||0)+tr('</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 نقطة لو غطيت نص النقط الأساسية على الأقل، وبتتحسب بنسبة تغطيتك (والمرادفات بتتحسب)، من غير مضاعف','</b> points · Easy ×1 · Medium ×1.5 · Hard ×2 · Essay up to 150 points by how many key points your answer covers (synonyms count), no multiplier');
  if($('playerTotal'))$('playerTotal').textContent=profile.totalPoints||0;
  renderNameUI();
  if($('leaderboard'))$('leaderboard').innerHTML=boardHTML(10);
@@ -208,7 +208,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v22 · ','Version v22 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v23 · ','Version v23 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -219,7 +219,7 @@ function renderHome(){
   <button class="btn" aria-label="${tr('افتح','Open')} ${subjName(s)}" onclick="openSubject('${s.id}')">${tr('افتح المادة','Open subject')}</button></div>`}).join('');
 }
 function show(id){['home','subjectView','quizView','resultView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
-function goHome(){clearInterval(timer);examMode=false;document.title='YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy';try{history.replaceState(null,'','#')}catch(e){}show('home');renderHome()}
+function goHome(){clearInterval(timer);examMode=false;document.title='YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy';try{history.replaceState(null,'','#')}catch(e){}show('home');renderHome();if(window.__maybeFeedback)setTimeout(window.__maybeFeedback,600)}
 async function openSubject(id,keepSel,skipRecord){clearInterval(timer);baseCur=DATA.find(s=>s.id===id);cur=baseCur;if(!cur)return;if(!keepSel){selectedChapter=-1;selectedDiff='mixed'}try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);if(!skipRecord)recordOpen(id);$('subTitle').textContent=cur.icon+' '+subjName(cur);$('subDesc').textContent=tr('بجهز الأسئلة…','Loading questions…');show('subjectView');try{await loadQuestions(cur)}catch(e){$('subDesc').textContent=tr('مش قادر أحمّل أسئلة المادة، جرّب تاني وانت أونلاين.','Could not load questions, try again online.');return}$('subDesc').textContent=subjDesc(cur)+' ('+cur.questions.length+' '+tr('سؤال','questions')+' · '+cur.chapters.length+' '+tr('أبواب','chapters')+')';
  $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${tr('باب','Chapter')} ${i+1}: ${baseCur.chapters[i]||s[0]}</summary><ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
  document.title='امتحانات تالتة ثانوي '+cur.name+' | YA ثانوية عامة';
@@ -263,7 +263,7 @@ $('printBtn').onclick=()=>{const qs=shuffle(baseCur.questions.filter(q=>q[6]!=='
  w.document.close()};
 function renderQ(){
  qStart=Date.now();
- locked=false;if(!restoringRound){hintUsed=false;roundPhase='open';lastChoice=null}window._essayShown=false;const q=cur.questions[qi];
+ locked=false;if(!restoringRound){hintUsed=false;roundPhase='open';lastChoice=null}window._essayShown=false;window._essaySnapshot=null;const q=cur.questions[qi];
  const hb=$('hintBtn');hb.disabled=false;hb.textContent=tr('💡 تلميح (-10 نقط)','💡 Hint (-10 points)');$('hudTimer').classList.remove('warn');
  $('hudMode').textContent='👤 '+profile.name+' · '+cur.name+' · '+modeLabel;
  $('hudQ').textContent=`سؤال ${qi+1} / ${cur.questions.length} · ${diffLabel(q._diff)}`;
@@ -329,26 +329,33 @@ const ESSAY_RUBRIC=[
 function normText(t){return (t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[إأآ]/g,'ا').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim()}
 function normWords(t){return normText(t).split(' ').filter(Boolean).map(w=>w.replace(/^(وال|فال|بال|كال|ال)/,'').replace(/^(و|ف)/,''))}
 function essayRubric(q,text){const row=ESSAY_RUBRIC.find(r=>q[0].indexOf(r[0])>=0);if(!row)return null;
- const nt=' '+normText(text)+' ',nw=' '+normWords(text).join(' ')+' ';
- const has=alt=>{const a=normText(alt);return nt.indexOf(a)>=0||nw.indexOf(' '+normWords(alt).join(' ')+' ')>=0||nw.indexOf(normWords(alt).join(' '))>=0};
+ const clauses=String(text||'').split(/[.!؟?؛;\n]+/).map(s=>s.trim()).filter(Boolean);
+ const usable=clauses.filter(s=>normWords(s).length>=4);
+ const words=normWords(text),distinct=new Set(words);
+ const nw=' '+normWords(usable.join(' . ')).join(' ')+' ';
+ const has=alt=>{const a=normWords(alt).join(' ');return !!a&&nw.indexOf(' '+a+' ')>=0};
  const hit=[],miss=[];
  row[1].forEach(group=>{const alts=Array.isArray(group)?group:[group];(alts.some(has)?hit:miss).push(alts[0])});
- return {hit:hit,miss:miss,pct:Math.round(hit.length/row[1].length*100)}}
-function essayPoints(rub){return rub?Math.round(150*rub.pct/100):75}
-function showEssay(){if(locked||window._essayShown)return;const box=$('essayBox');if(!box||!essayStats(box.value).ok){essayInput();return}window._essayShown=true;roundPhase='essayShown';clearInterval(timer);$('hudTimer').classList.remove('warn');const q=cur.questions[qi];
+ let pct=Math.round(hit.length/row[1].length*100);
+ const listLike=clauses.length>=3&&clauses.filter(s=>normWords(s).length<4).length>=Math.ceil(clauses.length/2);
+ const qualityOk=words.length>=18&&distinct.size>=12&&usable.length>=2&&!listLike;
+ if(!qualityOk)pct=Math.min(pct,40);
+ return {hit:hit,miss:miss,pct:pct,qualityOk:qualityOk}}
+function essayPoints(rub){return rub&&rub.pct>=50?Math.round(150*rub.pct/100):0}
+function showEssay(){if(locked||window._essayShown)return;const box=$('essayBox');if(!box||!essayStats(box.value).ok){essayInput();return}window._essayShown=true;window._essaySnapshot=box.value;box.disabled=true;const sb=$('showEssayBtn');if(sb)sb.disabled=true;roundPhase='essayShown';clearInterval(timer);$('hudTimer').classList.remove('warn');const q=cur.questions[qi];
  const f=$('feedback');f.className='model';
  const rub=essayRubric(q,box.value);const pts=essayPoints(rub);
- f.innerHTML=(rub?('<b>✅ معايير التصحيح:</b> إجابتك غطت '+rub.pct+'% من النقط الأساسية ('+rub.hit.length+' من '+(rub.hit.length+rub.miss.length)+')، والمرادفات بتتحسب مش لازم نفس اللفظ.'+(rub.hit.length?'<br>✔ موجود: '+rub.hit.map(esc).join('، '):'')+(rub.miss.length?'<br>✘ ناقص: '+rub.miss.map(esc).join('، '):'')+'<br>⭐ نقط المقالي بتتحسب بنسبة النقط الأساسية: لو قيّمت نفسك «صح» هتاخد <b>'+pts+' من 150 نقطة</b>، مش 150 كاملة إلا لو غطيت كل النقط.'+(rub.pct>=60?'<br>إجابتك قريبة من النموذجية، راجعها وقيّم نفسك بصدق.':'<br>لسه ناقصك نقط أساسية، كمّلها من النموذج تحت.')+'<br><br>'):('<b>⭐ نقط المقالي:</b> السؤال ده مالوش معايير كلمات عندي، فلو قيّمت نفسك «صح» هتاخد <b>75 من 150 نقطة</b> بس، عشان مفيش تحقق آلي من إجابتك.<br><br>'))+'<b>📝 الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟';
+ f.innerHTML=(rub?('<b>✅ معايير التصحيح:</b> إجابتك غطت '+rub.pct+'% من النقط الأساسية ('+rub.hit.length+' من '+(rub.hit.length+rub.miss.length)+')، والمرادفات بتتحسب مش لازم نفس اللفظ.'+(rub.hit.length?'<br>✔ موجود: '+rub.hit.map(esc).join('، '):'')+(rub.miss.length?'<br>✘ ناقص: '+rub.miss.map(esc).join('، '):'')+'<br>⭐ نقط المقالي بتتحسب بنسبة النقط الأساسية: لو قيّمت نفسك «صح» وغطيت نص النقط على الأقل هتاخد <b>'+pts+' من 150 نقطة</b>، وأقل من النص مفيش نقط مقالي.'+(rub.qualityOk?'':'<br>اكتب إجابتك في جمل شارحة مش كلمات لوحدها، عشان النقط تتحسب.')+(rub.pct>=60?'<br>إجابتك قريبة من النموذجية، راجعها وقيّم نفسك بصدق.':'<br>لسه ناقصك نقط أساسية، كمّلها من النموذج تحت.')+'<br><br>'):('<b>⭐ نقط المقالي:</b> السؤال ده مالوش معايير كلمات عندي، فمفيش نقط آلية للسؤال ده، عشان مفيش تحقق آلي من إجابتك — قارن بالنموذج وقيّم نفسك للمراجعة بس.<br><br>'))+'<b>📝 الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟';
  $('opts').insertAdjacentHTML('beforeend','<div class="gradeRow"><button class="btn" onclick="gradeEssay(true)">✅ إجابتي صح (+'+pts+' نقطة)</button><button class="btn ghost" onclick="gradeEssay(false)">❌ لسه ناقصاني</button></div>');
  $('hintBtn').classList.add('hidden');saveRound();}
 function gradeEssay(ok){if(locked)return;locked=true;answered++;roundPhase='feedback';lastChoice=null;const q=cur.questions[qi];const box=$('essayBox');
- const rub=essayRubric(q,box?box.value:'');const pts=ok?essayPoints(rub):0;
- const effectiveOk=ok&&(!rub||rub.pct>=50);
+ const rub=essayRubric(q,window._essaySnapshot!=null?window._essaySnapshot:(box?box.value:''));const pts=ok?essayPoints(rub):0;
+ const effectiveOk=ok&&!!rub&&rub.pct>=50;
  recordMastery(q,effectiveOk);qTimes.push((Date.now()-qStart)/1000);
  if(effectiveOk){correctCount++;streak++}else{streak=0;if(heartsLimit)hearts--;mistakes.push({q:q[0],correct:'راجع الإجابة النموذجية تحت',explain:modelText(q),ref:q})}
  score+=pts;
  const f=$('feedback');f.className='feedback '+(effectiveOk?'ok':'no');
- f.innerHTML=(effectiveOk?'✅ عاش! ':'📌 راجعها تاني. ')+'<b>+'+pts+' من 150 نقطة</b>'+(rub?' (غطيت '+rub.pct+'% من النقط الأساسية، والمرادفات اتحسبت)':' (نص النقط عشان مفيش معايير كلمات للسؤال ده)')+(ok&&!effectiveOk?'<br>قيّمت نفسك «صح» بس النقط الأساسية اللي ظهرت أقل من النص، فاتحسبت غلطة للمراجعة.':'')+'<br><b>الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+(heartsLimit?`<br>قلوب باقية: ${hearts}`:'<br>♾️ مفيش حد قلوب في المراجعة دي، كمّل للآخر.');
+ f.innerHTML=(effectiveOk?'✅ عاش! ':'📌 راجعها تاني. ')+'<b>+'+pts+' من 150 نقطة</b>'+(rub?' (غطيت '+rub.pct+'% من النقط الأساسية، والمرادفات اتحسبت)':' (مفيش نقط آلية عشان مفيش معايير كلمات للسؤال ده)')+(ok&&!effectiveOk?'<br>قيّمت نفسك «صح» بس النقط الأساسية اللي ظهرت أقل من النص، فاتحسبت غلطة للمراجعة.':'')+'<br><b>الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+(heartsLimit?`<br>قلوب باقية: ${hearts}`:'<br>♾️ مفيش حد قلوب في المراجعة دي، كمّل للآخر.');
  updateHud();
  $('nextBtn').classList.remove('hidden');
  $('nextBtn').textContent=((heartsLimit&&hearts<=0)||qi>=cur.questions.length-1)?tr('شوف النتيجة 🏁','See result 🏁'):tr('التالي ⬅','Next ⬅');saveRound();}
@@ -404,8 +411,9 @@ function reportProblem(btn){
   else if(baseCur&&!$('subjectView').classList.contains('hidden'))ctx+='\nالمادة: '+baseCur.name;
  }catch(e){}
  const text='سلام يا يوسف، عندي مشكلة / اقتراح تعديل في موقع YA ثانوية عامة:'+ctx+'\nالمشكلة أو التعديل اللي بقترحه: ';
- window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{if(btn){const old=btn.textContent;btn.textContent='✅ البلاغ مكتوب في تيليجرام — دوس إرسال بس';setTimeout(()=>btn.textContent=old,4500)}}).catch(()=>{})}
+ const w=window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
+ const copied=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(()=>true).catch(()=>false):Promise.resolve(false);
+ copied.then(ok=>{if(btn){const old=btn.textContent;btn.textContent=w?'✅ البلاغ مكتوب في تيليجرام — دوس إرسال بس':(ok?'📋 المتصفح منع فتح تيليجرام، بس البلاغ اتنسخ — الصقه في تيليجرام وابعت':'⚠️ المتصفح منع فتح تيليجرام ومقدرناش ننسخ البلاغ');setTimeout(()=>btn.textContent=old,6000)}});
 }
 
 /* استكمال الجولة: الحالة بتتخزن بعد كل سؤال، ولو عملت reload ترجع لنفس السؤال بالنقط والتقدم */
@@ -553,10 +561,12 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
   if(val.length<3){if(msg)msg.textContent='اكتب طلبك الأول يا بطل، حتى لو سطر واحد ❤️';if(t)t.focus();return}
   let name='';try{if(profile&&profile.name)name='\nاسمي: '+profile.name}catch(e){}
   const text='سلام يا يوسف، أنا طالب في موقع YA ثانوية عامة وعندي طلب:'+name+'\n'+val;
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(()=>{});
-  window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
+  const copied=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(()=>true).catch(()=>false):Promise.resolve(false);
+  const w=window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
+  if(!w){copied.then(ok=>{if(msg)msg.textContent=ok?'📋 المتصفح منع فتح تيليجرام، بس رسالتك اتنسخت — افتح تيليجرام والصقها وابعتها لي.':'⚠️ المتصفح منع فتح تيليجرام ومقدرناش ننسخ الرسالة، انسخها بنفسك وابعتها لي.'});return}
   if(msg)msg.textContent='✅ هتلاقي الرسالة مكتوبة في تيليجرام، دوس إرسال بس.';
   remember('sent');setTimeout(()=>close(),900);
  };
- if(shouldShow())setTimeout(()=>{if(document.visibilityState==='visible')modal.classList.remove('hidden')},1200);
+ window.__maybeFeedback=()=>{const home=$('home');if(shouldShow()&&document.visibilityState==='visible'&&home&&!home.classList.contains('hidden'))modal.classList.remove('hidden')};
+ setTimeout(window.__maybeFeedback,1200);
 })();
