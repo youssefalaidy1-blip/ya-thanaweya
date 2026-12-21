@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 </head>
 <body>
 <header>
@@ -50,6 +50,19 @@
 <span><b>جرّب موقع البرمجة بتاعي</b><small>اتعلم C++ والعب أسئلة وتحديات برمجة خطوة بخطوة</small></span>
 <span class="programmingArrow" aria-hidden="true">⬅</span>
 </a>
+<section class="pollCard" id="videoPoll" aria-labelledby="videoPollTitle">
+<div class="pollIcon" aria-hidden="true">🎬</div>
+<h2 id="videoPollTitle">رأيك هيفرق معايا يا بطل ❤️</h2>
+<p class="pollQuestion">نزوّد فيديوهات شرح في الموقع ولا لأ؟</p>
+<p class="pollSub">اختار اللي يناسبك، وصوتك هيوصلني على طول عشان أعرف أكمّل في إيه.</p>
+<div class="pollBtns" id="videoPollBtns">
+<button type="button" class="pollBtn pollYes" data-poll-vote="yes">✅ موافق، زوّد فيديوهات</button>
+<button type="button" class="pollBtn pollNo" data-poll-vote="no">❌ مش موافق</button>
+</div>
+<p class="pollMsg" id="videoPollMsg" role="status" aria-live="polite"></p>
+<p class="pollThanks hidden" id="videoPollThanks"></p>
+<small>صوت واحد لكل جهاز، من غير اسم ولا تسجيل.</small>
+</section>
 <div id="resumeBanner" class="nameCard hidden" role="status"></div>
 <div class="nameCard">
 <h2 style="margin-top:0" id="homeNameTitle" data-i18n="nameTitle">👤 اكتب اسمك واجمع نقط</h2>
@@ -198,7 +211,7 @@
 <h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=28"></script>
-<script src="app.js?v=28"></script>
+<script src="questions.js?v=29"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>

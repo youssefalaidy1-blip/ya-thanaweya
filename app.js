@@ -37,7 +37,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v28 · ','Version v28 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v29 · ','Version v29 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -51,7 +51,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=28';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=29';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>reject(new Error('load failed'));document.head.appendChild(sc)});
@@ -208,7 +208,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v28 · ','Version v28 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v29 · ','Version v29 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -611,4 +611,29 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
  };
  window.__maybeFeedback=()=>{const home=$('home');if(shouldShow()&&document.visibilityState==='visible'&&home&&!home.classList.contains('hidden'))modal.classList.remove('hidden')};
  setTimeout(window.__maybeFeedback,1200);
+})();
+
+/* تصويت فيديوهات الشرح: عدّاد مجهول بره الجهاز، صوت واحد لكل جهاز، والنتيجة بتتقرأ من عدّادين yes/no */
+(function(){
+ const KEY='yaVideoPollV29',API='https://abacus.jasoncameron.dev/hit/ya-thanaweya-alaidy/videos-';
+ const card=$('videoPoll');if(!card)return;
+ const btns=[...card.querySelectorAll('[data-poll-vote]')],msg=$('videoPollMsg'),thanks=$('videoPollThanks'),wrap=$('videoPollBtns');
+ function saved(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+ function showThanks(v){if(wrap)wrap.classList.add('hidden');if(msg)msg.textContent='';if(thanks){thanks.textContent='شكرًا يا بطل ❤️ صوتك اتسجل: '+(v==='yes'?'✅ موافق على فيديوهات الشرح':'❌ مش موافق على فيديوهات الشرح');thanks.classList.remove('hidden')}}
+ const prev=saved();if(prev==='yes'||prev==='no'){showThanks(prev);return}
+ let busy=false;
+ btns.forEach(b=>b.onclick=async()=>{
+  if(busy||saved())return;busy=true;
+  const v=b.getAttribute('data-poll-vote');
+  btns.forEach(x=>x.disabled=true);if(msg)msg.textContent='⏳ بسجّل صوتك…';
+  try{
+   const r=await fetch(API+v,{cache:'no-store'});if(!r.ok)throw 0;
+   const d=await r.json();if(!d||typeof d.value!=='number'||d.value<1)throw 0;
+   try{localStorage.setItem(KEY,v)}catch(e){}
+   showThanks(v);
+  }catch(e){
+   busy=false;btns.forEach(x=>x.disabled=false);
+   if(msg)msg.textContent='⚠️ صوتك ما اتسجلش، شكلك أوفلاين — جرّب تاني وانت على النت.';
+  }
+ });
 })();
