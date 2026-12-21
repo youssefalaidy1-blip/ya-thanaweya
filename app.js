@@ -37,7 +37,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v30 · ','Version v30 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v31 · ','Version v31 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -51,7 +51,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=30';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=31';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>reject(new Error('load failed'));document.head.appendChild(sc)});
@@ -208,7 +208,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v30 · ','Version v30 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v31 · ','Version v31 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -627,17 +627,18 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
   if(busy||saved())return;busy=true;
   const v=b.getAttribute('data-poll-vote'),t=token();
   btns.forEach(x=>x.disabled=true);if(msg)msg.textContent='⏳ بسجّل صوتك…';
+  let serverErr=false;
   try{
    if(!t)throw 0;
    const r=await fetch(SB_URL+'/rest/v1/rpc/cast_thanaweya_video_vote',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:t,p_choice:v})});
-   if(!r.ok)throw 0;
-   const d=await r.json(),row=Array.isArray(d)?d[0]:d;
-   if(!row||(row.choice!=='yes'&&row.choice!=='no'))throw 0;
-   try{localStorage.setItem(KEY,row.choice)}catch(e){}
-   showThanks(row.choice);
+   if(!r.ok){serverErr=true;throw 0}
+   const d=await r.json(),row=Array.isArray(d)?d[0]:d,voted=row&&(row.voted_choice||row.choice);
+   if(voted!=='yes'&&voted!=='no'){serverErr=true;throw 0}
+   try{localStorage.setItem(KEY,voted)}catch(e){}
+   showThanks(voted);
   }catch(e){
    busy=false;btns.forEach(x=>x.disabled=false);
-   if(msg)msg.textContent='⚠️ صوتك ما اتسجلش، شكلك أوفلاين — جرّب تاني وانت على النت.';
+   if(msg)msg.textContent=(!serverErr&&!navigator.onLine)?'⚠️ صوتك ما اتسجلش، شكلك أوفلاين — جرّب تاني وانت على النت.':'⚠️ صوتك ما اتسجلش، حصلت مشكلة — جرّب تاني.';
   }
  });
 })();
