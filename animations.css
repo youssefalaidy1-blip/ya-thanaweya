@@ -1,0 +1,19 @@
+/* أنيميشن خفيفة — transform/opacity بس عشان الأداء */
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes floaty{50%{transform:translateY(-6px) rotate(-1deg)}}
+.hero,.programmingBtn,.pollCard{animation:riseIn .55s ease both}
+.programmingBtn{animation-delay:.08s}.pollCard{animation-delay:.16s}
+.grid .card{animation:riseIn .5s ease both}
+.grid .card:nth-child(2){animation-delay:.05s}.grid .card:nth-child(3){animation-delay:.1s}
+.grid .card:nth-child(4){animation-delay:.15s}.grid .card:nth-child(5){animation-delay:.2s}
+.grid .card:nth-child(6){animation-delay:.25s}
+.lionMascot{width:104px;height:104px;display:block;margin:4px auto 2px;animation:floaty 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+.btn,.opt{transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.btn:active,.opt:active{transform:scale(.985)}
+.progress i{transition:width .45s ease}
+@media(prefers-reduced-motion:reduce){
+ .hero,.programmingBtn,.pollCard,.grid .card,.lionMascot{animation:none!important}
+ .btn,.opt,.progress i{transition:none!important}
+ html{scroll-behavior:auto}
+}
+@media print{.lionMascot{display:none!important}}
