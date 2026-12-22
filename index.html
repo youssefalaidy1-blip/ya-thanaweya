@@ -23,8 +23,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=32">
-<link rel="stylesheet" href="animations.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="animations.css?v=33">
+<link rel="preload" as="image" href="lion-hero.webp?v=33" fetchpriority="high">
 </head>
 <body>
 <header>
@@ -37,7 +38,12 @@
 <div id="offlineBanner" class="offlineBanner hidden" role="status" aria-live="polite">📴 انت أوفلاين، نقطك محفوظة على جهازك</div>
 <section id="home">
 <div class="hero">
-<div class="lionStage" aria-hidden="false"><span class="lionHalo" aria-hidden="true"></span><span class="lionRing" aria-hidden="true"></span><span class="lionRing2" aria-hidden="true"></span><img class="lionMascot" src="lion.svg?v=32" alt="أسد YA" width="124" height="124"><span class="lionSpark s1" aria-hidden="true">✦</span><span class="lionSpark s2" aria-hidden="true">✦</span><span class="lionSpark s3" aria-hidden="true">✦</span><span class="lionSpark s4" aria-hidden="true">✦</span></div>
+<div class="lionTilt" aria-hidden="true"><img class="lionBg" src="lion-hero.webp?v=33" alt="" fetchpriority="high"></div>
+<div class="heroShade" aria-hidden="true"></div>
+<div class="heroGlow" aria-hidden="true"></div>
+<div class="heroFog" aria-hidden="true"></div>
+<div class="heroFog2" aria-hidden="true"></div>
+<div class="heroContent">
 <h1 data-i18n="heroTitle">ذاكر تالتة ثانوي وانت بتلعب 🎮</h1>
 <p data-i18n="heroDesc">13 مادة للعلمي والأدبي: أسئلة بشرح بسيط + امتحانات بنمط الوزارة + مقالي بإجابات نموذجية. اجمع نقط وقلوب ونجوم 🏆</p>
 <div class="stats">
@@ -46,6 +52,8 @@
 <div class="stat"><b id="stDone">0</b><span data-i18n="stDone">مادة خلصتها</span></div>
 <div class="stat"><b id="stBest">0</b><span data-i18n="stBest">أفضل نقط</span></div>
 </div>
+</div>
+<button type="button" class="scrollCue" aria-label="انزل ابدأ المذاكرة"><small>ابدأ من هنا</small>⌄</button>
 </div>
 <a class="programmingBtn" href="https://youssefalaidy1-blip.github.io/ya-loops-game/" aria-label="روح لموقع البرمجة بتاعي">
 <span class="programmingIcon" aria-hidden="true">💻</span>
@@ -213,8 +221,8 @@
 <h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=32"></script>
-<script src="app.js?v=32"></script>
-<script src="animations.js?v=32" defer></script>
+<script src="questions.js?v=33"></script>
+<script src="app.js?v=33"></script>
+<script src="animations.js?v=33" defer></script>
 </body>
 </html>

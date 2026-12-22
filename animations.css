@@ -1,44 +1,49 @@
-/* أنيميشن YA — هيرو سينمائي + جسيمات متوهجة، transform/opacity بس عشان الأداء */
-@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes floaty{50%{transform:translateY(-7px) rotate(-1deg)}}
-@keyframes lionIn{from{opacity:0;transform:translateY(22px) scale(.82)}60%{opacity:1}to{opacity:1;transform:none}}
-@keyframes ringSpin{to{transform:rotate(360deg)}}
-@keyframes ringSpinRev{to{transform:rotate(-360deg)}}
-@keyframes glowPulse{50%{opacity:.95;transform:scale(1.12)}}
-@keyframes shineSweep{0%{transform:translateX(130%) skewX(-18deg)}55%,100%{transform:translateX(-230%) skewX(-18deg)}}
-@keyframes sparkleTwinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(35deg)}}
+/* أنيميشن YA v33 — هيرو أسد يملأ الشاشة: Ken Burns + بارالاكس/ميلان + جمر وضباب وتوهج */
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes kenBurns{from{transform:scale(1.06) translateY(1.2%)}to{transform:scale(1.24) translateY(-2.4%)}}
+@keyframes glowPulse{50%{opacity:.95;transform:scale(1.14)}}
+@keyframes fogDrift{from{transform:translateX(6%) }to{transform:translateX(-6%)}}
+@keyframes fogDrift2{from{transform:translateX(-8%) translateY(0)}to{transform:translateX(8%) translateY(-14px)}}
+@keyframes cueBounce{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(9px);opacity:.55}}
+@keyframes eyeGlow{0%,100%{opacity:.25}50%{opacity:.75}}
 
-.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;animation:riseIn .6s ease both}
-.hero::before{content:"";position:absolute;inset:-45% -20%;z-index:-2;pointer-events:none;
- background:radial-gradient(circle at 50% 34%,rgba(255,183,71,.34),rgba(225,29,72,.16) 34%,transparent 62%);
+body{overflow-x:clip}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;
+ width:100vw;margin-inline:calc(50% - 50vw);margin-top:-18px;
+ min-height:calc(100svh - 60px);display:flex;align-items:flex-end;justify-content:center;
+ padding:0;border-radius:0;background:#05070d;perspective:1100px}
+.lionTilt{position:absolute;inset:-4%;z-index:0;transform-style:preserve-3d;will-change:transform;
+ transform:translate3d(var(--px,0),var(--py,0),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.lionBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;
+ animation:kenBurns 20s ease-in-out infinite alternate;will-change:transform;user-select:none;-webkit-user-drag:none}
+.heroShade{position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(3,5,12,.42) 0%,transparent 26%,transparent 44%,rgba(5,6,12,.55) 72%,#0b0b0f 100%),
+ radial-gradient(ellipse at 50% 42%,transparent 42%,rgba(0,0,0,.5) 100%)}
+.heroGlow{position:absolute;inset:-25% -10%;z-index:1;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(circle at 50% 36%,rgba(255,176,66,.34),rgba(225,29,72,.12) 36%,transparent 62%);
  animation:glowPulse 5.5s ease-in-out infinite}
-.hero::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;width:38%;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);
- animation:shineSweep 6.5s ease-in-out 1.2s infinite}
-.heroGlowCanvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
-.hero h1,.hero p,.hero .stats{position:relative;z-index:2}
-.hero h1{animation:riseIn .65s .18s ease both}
-.hero p{animation:riseIn .65s .3s ease both}
-.hero .stats{animation:riseIn .65s .42s ease both}
-
-.lionStage{position:relative;width:168px;height:168px;margin:2px auto 0;z-index:2;
- transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .25s ease-out;will-change:transform}
-.lionRing,.lionRing2{position:absolute;inset:4px;border-radius:50%;pointer-events:none}
-.lionRing{border:2px dashed rgba(255,215,94,.55);animation:ringSpin 26s linear infinite}
-.lionRing2{inset:16px;border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,183,71,.85);animation:ringSpinRev 14s linear infinite}
-.lionHalo{position:absolute;inset:24px;border-radius:50%;pointer-events:none;
- background:radial-gradient(circle,rgba(255,190,70,.5),rgba(255,120,40,.16) 55%,transparent 72%);
- filter:blur(6px);animation:glowPulse 3.6s ease-in-out infinite}
-.lionMascot{position:absolute;inset:22px;width:124px;height:124px;display:block;
- animation:lionIn .9s cubic-bezier(.2,.9,.25,1.15) both,floaty 3.4s ease-in-out 1s infinite;
- filter:drop-shadow(0 16px 22px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(255,170,50,.35))}
-.lionSpark{position:absolute;color:#ffd75e;font-size:15px;pointer-events:none;text-shadow:0 0 10px rgba(255,190,70,.9);animation:sparkleTwinkle 2.6s ease-in-out infinite}
-.lionSpark.s1{top:12px;inset-inline-start:16px}.lionSpark.s2{top:34px;inset-inline-end:8px;animation-delay:.7s;font-size:11px}
-.lionSpark.s3{bottom:18px;inset-inline-start:6px;animation-delay:1.3s;font-size:12px}
-.lionSpark.s4{bottom:8px;inset-inline-end:24px;animation-delay:1.9s}
+.heroFog,.heroFog2{position:absolute;left:-25%;width:150%;height:34%;bottom:-6%;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at 30% 60%,rgba(220,225,240,.20),transparent 60%),
+ radial-gradient(ellipse at 70% 50%,rgba(255,205,150,.14),transparent 62%);
+ filter:blur(18px);animation:fogDrift 11s ease-in-out infinite alternate}
+.heroFog2{bottom:2%;height:26%;opacity:.7;animation:fogDrift2 15s ease-in-out infinite alternate}
+.heroGlowCanvas{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+.heroContent{position:relative;z-index:4;width:min(920px,94vw);padding:24px 14px 58px;
+ transform:translate3d(calc(var(--px,0px)*-.35),calc(var(--py,0px)*-.35),60px)}
+.heroContent h1{font-size:clamp(2rem,7.5vw,4rem);line-height:1.15;margin:.1em 0 .25em;color:#fff;
+ text-shadow:0 4px 30px rgba(0,0,0,.85),0 0 42px rgba(255,160,50,.35);animation:riseIn .8s .25s ease both}
+.heroContent p{color:#f3e9d8;font-size:clamp(.98rem,2.6vw,1.15rem);line-height:1.9;max-width:680px;margin:0 auto;
+ text-shadow:0 2px 16px rgba(0,0,0,.9);animation:riseIn .8s .45s ease both}
+.heroContent .stats{animation:riseIn .8s .65s ease both}
+.heroContent .stat{background:rgba(10,10,18,.52);border:1px solid rgba(255,205,120,.28);
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.scrollCue{position:absolute;bottom:12px;left:50%;translate:-50% 0;z-index:5;background:none;border:0;cursor:pointer;
+ color:#ffd98a;font-size:1.7rem;line-height:1;padding:6px 14px;text-shadow:0 0 18px rgba(255,170,50,.8);
+ animation:cueBounce 1.9s ease-in-out infinite}
+.scrollCue small{display:block;font-size:.72rem;font-weight:800;color:#ffe9bd;margin-bottom:2px}
 
 .programmingBtn,.pollCard{animation:riseIn .55s ease both}
-.programmingBtn{animation-delay:.1s}.pollCard{animation-delay:.18s}
+.programmingBtn{animation-delay:.1s;margin-top:22px}.pollCard{animation-delay:.18s}
 .grid .card{animation:riseIn .5s ease both}
 .grid .card:nth-child(2){animation-delay:.05s}.grid .card:nth-child(3){animation-delay:.1s}
 .grid .card:nth-child(4){animation-delay:.15s}.grid .card:nth-child(5){animation-delay:.2s}
@@ -46,12 +51,14 @@
 .btn,.opt{transition:transform .15s ease,border-color .15s ease,background .15s ease}
 .btn:active,.opt:active{transform:scale(.985)}
 .progress i{transition:width .45s ease}
-@media(max-width:560px){.lionStage{width:148px;height:148px}.lionMascot{inset:20px;width:108px;height:108px}}
+@media(max-width:560px){.hero{min-height:calc(100svh - 56px)}.lionBg{object-position:50% 26%}
+ .heroContent{padding-bottom:64px}}
 @media(prefers-reduced-motion:reduce){
- .hero,.hero::before,.hero::after,.hero h1,.hero p,.hero .stats,.programmingBtn,.pollCard,.grid .card,
- .lionStage,.lionRing,.lionRing2,.lionHalo,.lionMascot,.lionSpark{animation:none!important;transition:none!important}
+ .heroContent h1,.heroContent p,.heroContent .stats,.programmingBtn,.pollCard,.grid .card,
+ .lionBg,.heroGlow,.heroFog,.heroFog2,.scrollCue{animation:none!important;transition:none!important}
+ .lionTilt,.heroContent{transform:none!important}
  .heroGlowCanvas{display:none!important}
  .btn,.opt,.progress i{transition:none!important}
  html{scroll-behavior:auto}
 }
-@media print{.lionStage,.heroGlowCanvas{display:none!important}.hero::before,.hero::after{display:none!important}}
+@media print{.hero{min-height:auto}.lionTilt,.heroGlowCanvas,.heroFog,.heroFog2,.scrollCue{display:none!important}}
