@@ -26,7 +26,7 @@ installTitle:['📲 تثبيت التطبيق','📲 Install the app'],
 ok:['تمام','OK'],
 brandName:['YA ثانوية عامة','YA Thanaweya']};
 const SUBJECT_EN={arabic:'Arabic',english:'English',physics:'Physics',chemistry:'Chemistry',biology:'Biology',math:'Pure Mathematics','math-applied':'Applied Mathematics',history:'History',geography:'Geography',philosophy:'Philosophy & Logic',psychology:'Psychology & Sociology',geology:'Geology & Environment',french:'Second Language (French)'};
-const SUBJECT_DESC_EN={arabic:'I prepared literature, reading, grammar and spelling for you — the base of your total.',english:'I prepared grammar, vocabulary, reading and The Count of Monte Cristo for you.',physics:'I prepared electricity, magnetism, AC, semiconductors and modern physics, with step-by-step solved problems.',chemistry:'I prepared 5 chapters: transition elements, analysis, equilibrium, electrochemistry and organic + an interactive lab your choice runs.',biology:'I prepared 4 chapters: support & movement, hormonal coordination, reproduction, and molecular biology.',math:'I prepared binomial theorem, complex numbers, spatial geometry and calculus — on its own.',"math-applied":'I prepared statics, dynamics and projectiles — on its own.',history:'I prepared modern Egyptian history and the Arab world.',geography:'I prepared political and economic geography: the state, borders, blocs and alliances.',philosophy:'I prepared applied & environmental philosophy, bioethics, and inductive & symbolic logic.',psychology:'I prepared psychology & sociology: learning, intelligence, personality and socialization.',geology:'I prepared rocks, minerals, earthquakes, environment and resources.',french:'I prepared French as an optional second language: Grammaire et vocabulaire.'};
+const SUBJECT_DESC_EN={arabic:'I prepared literature, reading, grammar and spelling for you — the base of your total.',english:'I prepared grammar, vocabulary, reading and The Count of Monte Cristo for you.',physics:'I prepared electricity, magnetism, AC, semiconductors and modern physics, with step-by-step solved problems.',chemistry:'I prepared 5 chapters: transition elements, analysis, equilibrium, electrochemistry and organic + an interactive lab your choice runs.',biology:'I prepared 5 chapters: support & movement, hormonal coordination, reproduction, immunity, and molecular biology.',math:'I prepared binomial theorem, complex numbers, spatial geometry and calculus — on its own.',"math-applied":'I prepared statics, dynamics and projectiles — on its own.',history:'I prepared modern Egyptian history and the Arab world.',geography:'I prepared political and economic geography: the state, borders, blocs and alliances.',philosophy:'I prepared applied & environmental philosophy, bioethics, and inductive & symbolic logic.',psychology:'I prepared psychology & sociology: learning, intelligence, personality and socialization.',geology:'I prepared rocks, minerals, earthquakes, environment and resources.',french:'I prepared French as an optional second language: Grammaire et vocabulaire.'};
 function subjDesc(s){return LANG==='en'?(SUBJECT_DESC_EN[s.id]||s.desc):s.desc}
 function branchName(b){return LANG==='en'?({'مشترك':'Common','علمي':'Science','أدبي':'Literary'}[b]||b):b}
 function subjName(s){return LANG==='en'?(SUBJECT_EN[s.id]||s.name):s.name}
@@ -36,7 +36,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v37 · ','Version v37 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v38 · ','Version v38 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -146,7 +146,7 @@ function ensureName(){
 function addPoints(points){const e=boardEntry(profile.name);e.points+=points;e.plays++;e.correct+=correctCount;e.answered+=answered;profile.totalPoints=e.points;saveProfile();renderPlayer();return e}
 const DIFFS=[['mixed','🎲 مختلط'],['easy','🟢 سهل ×1'],['medium','🟡 متوسط ×1.5'],['hard','🔴 صعب ×2']];
 function diffName(d){return LANG==='en'?{mixed:'🎲 Mixed',easy:'🟢 Easy ×1',medium:'🟡 Medium ×1.5',hard:'🔴 Hard ×2'}[d]:DIFFS.find(x=>x[0]===d)[1]}
-const CHAPTER_WEIGHTS={arabic:[30,30,40],english:[30,25,20,15,10],physics:[25,20,20,15,20],chemistry:[20,25,15,15,25],biology:[25,25,25,25],math:[20,25,25,30],'math-applied':[40,40,20],history:[65,35],geography:[30,25,25,20],philosophy:[35,20,25,20],psychology:[55,45],geology:[45,55],french:[60,40]};
+const CHAPTER_WEIGHTS={arabic:[30,30,40],english:[30,25,20,15,10],physics:[25,20,20,15,20],chemistry:[20,25,15,15,25],biology:[14.7,16.7,49,6.9,12.7],math:[20,25,25,30],'math-applied':[40,40,20],history:[65,35],geography:[30,25,25,20],philosophy:[35,20,25,20],psychology:[55,45],geology:[45,55],french:[60,40]};
 const EXAM_SPECS={arabic:[50,180],english:[37,180],physics:[46,180],chemistry:[46,180],biology:[46,180],math:[20,120],'math-applied':[20,120],history:[46,180],geography:[46,180],philosophy:[46,180],psychology:[46,180],geology:[46,180],french:[37,120]};
 let mastery={};try{mastery=JSON.parse(localStorage.getItem('yaThanaweyaMastery')||'{}')}catch(e){}
 function recordMastery(q,ok){try{const sid=baseCur.id,ci=(q._chapter==null?0:q._chapter);mastery[sid]=mastery[sid]||{};const m=mastery[sid][ci]=mastery[sid][ci]||{a:0,c:0};m.a++;if(ok)m.c++;localStorage.setItem('yaThanaweyaMastery',JSON.stringify(mastery))}catch(e){}}
@@ -189,7 +189,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v37 · ','Version v37 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v38 · ','Version v38 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -290,7 +290,7 @@ $('hintBtn').onclick=()=>{if(hintUsed||locked)return;hintUsed=true;const hb=$('h
 const ESSAY_RUBRIC=[
  ['دور الهرمونات في تنظيم الدورة الشهرية',[['FSH'],['حويصلة','حويصله'],['الإستروجين','الاستروجين'],['بطانة الرحم','بطانه الرحم'],['LH'],['التبويض'],['الجسم الأصفر','الجسم الاصفر'],['البروجسترون']]],
  ['تكوين الحيوانات المنوية وتكوين البويضات',[['الأنابيب المنوية','الانابيب المنوية'],['الخصية','الخصيه'],['أربع','اربع'],['المبيض'],['بويضة ناضجة واحدة','بويضه واحده'],['أجسام قطبية','اجسام قطبية'],['السيتوبلازم'],['أحادية','احاديه','الميوزي']]],
- ['الإخصاب المزدوج',[['حبة اللقاح','أنبوبة اللقاح','انبوبة اللقاح'],['نواتين ذكريتين','نواة ذكرية'],['البويضة'],['زيجوت','جنين'],['النواتين القطبيتين','النواه القطبيه'],['إندوسبرم','اندوسبرم'],['ثلاثي'],['بذرة'],['ثمرة','جدار المبيض']]],
+ ['الإخصاب المزدوج',[['حبة اللقاح','أنبوبة اللقاح','انبوبة اللقاح'],['نواتين ذكريتين','نواة ذكرية'],['البويضة'],['زيجوت','جنين'],['النواتين القطبيتين','النواه القطبيه'],['إندوسبرم','اندوسبرم'],['ثلاثي'],['بذرة','لبذرة','للبذرة'],['ثمرة','جدار المبيض']]],
  ['قارن بين التكاثر الجنسي واللاجنسي',[['مشيجين','أمشاج','امشاج'],['أبوين','ابوين'],['تنوع وراثي','تنوع'],['فرد واحد'],['دون إخصاب','بدون إخصاب','لا إخصاب','دون أمشاج','أو إخصاب'],['يشبه الأم','يشبه الام','مطابق'],['سريع','سرعة'],['تكيف','تغير الظروف']]],
  ['أعرب',[['إن','ان'],['اسم إن','اسمها'],['منصوب','نصب'],['نعت','صفة','صفه'],['خبر إن','خبرها'],['مرفوع','رفع']]],
  ['الفرق بين كان وإن',[['كان','كان واخواتها'],['ترفع الاسم','اسمها مرفوع','الاسم مرفوع'],['تنصب الخبر','خبرها منصوب','الخبر منصوب'],['إن','ان'],['تنصب الاسم','اسمها منصوب','الاسم منصوب'],['ترفع الخبر','خبرها مرفوع','الخبر مرفوع']]],
