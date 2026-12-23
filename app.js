@@ -33,10 +33,10 @@ function subjName(s){return LANG==='en'?(SUBJECT_EN[s.id]||s.name):s.name}
 function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';document.documentElement.dir=LANG==='en'?'ltr':'rtl';
  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=I18N[el.dataset.i18n];if(v)el.textContent=LANG==='en'?v[1]:v[0]});
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr('📲 ثبّت التطبيق','📲 Install app');
- const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
+ const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v36 · ','Version v36 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v37 · ','Version v37 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -66,18 +66,14 @@ function deviceId(){let d='';try{d=localStorage.getItem('yaThanaweyaDevice')||''
 function saveProfile(){try{localStorage.setItem('yaThanaweyaProfile',JSON.stringify(profile));localStorage.setItem('yaThanaweyaBoard',JSON.stringify(board))}catch(e){}}
 function boardEntry(name){let e=board.find(x=>x.name===name);if(!e){e={name:name,points:0,plays:0,correct:0,answered:0};board.push(e)}return e}
 function renderPlayer(){
- const hn=$('homeName'),sn=$('subjectName');
- if(hn&&document.activeElement!==hn)hn.value=profile.name||'';
+ const sn=$('subjectName');
  if(sn&&document.activeElement!==sn)sn.value=profile.name||'';
- if($('playerGreeting'))$('playerGreeting').textContent=profile.name?tr('أهلًا يا '+profile.name+' 👋 كمّل مذاكرة واجمع نقط.','Hi '+profile.name+' 👋 Keep studying and earning points.'):tr('اكتب اسمك عشان نقطك وتقدمك يتحفظوا باسمك على جهازك.','Write your name so your points and progress are saved on this device.');
- const pl=$('pointsLine');if(pl)pl.innerHTML=tr('⭐ مجموع نقطك: <b id="playerTotal">','⭐ Your total points: <b id="playerTotal">')+(profile.totalPoints||0)+tr('</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 بنسبة النقط الأساسية اللي غطيتها. التصحيح الآلي بالكلمات ومرادفاتها، مش بيقيس الفهم — قارن بالنموذج وقيّم نفسك بصدق.','</b> points · Easy ×1 · Medium ×1.5 · Hard ×2 · Essay up to 150 by key-point coverage. Auto-grading checks key words/synonyms, not understanding — compare with the model and rate yourself honestly.');
- if($('playerTotal'))$('playerTotal').textContent=profile.totalPoints||0;
  renderNameUI();
 }
 /* الاسم بيتكتب مرة واحدة ويتحفظ، وبعدها الخانة بتختفي خالص ويفضل زرار تعديل صغير */
 function renderNameUI(){
  const saved=!!(profile.name&&profile.name.trim().length>=2);
- [['home','homeName'],['subject','subjectName']].forEach(([where,inputId])=>{
+ [['subject','subjectName']].forEach(([where,inputId])=>{
   const wrap=$(where+'NameWrap'),savedBox=$(where+'NameSaved'),editBox=$(where+'NameEdit');
   const editing=editBox&&!editBox.classList.contains('hidden');
   if(wrap)wrap.classList.toggle('hidden',saved);
@@ -88,7 +84,6 @@ function renderNameUI(){
   const saveBtn=$(where+'SaveEditBtn');if(saveBtn)saveBtn.textContent=tr('حفظ','Save');
   const cancelBtn=$(where+'CancelEditBtn');if(cancelBtn)cancelBtn.textContent=tr('إلغاء','Cancel');
  });
- const title=$('homeNameTitle');if(title)title.classList.toggle('hidden',saved);
 }
 function editName(where){
  const editBox=$(where+'NameEdit'),savedBox=$(where+'NameSaved'),input=$(where+'NameEditInput'),msg=$(where+'NameEditMsg');
@@ -136,8 +131,8 @@ function askName(inputId){const el=$(inputId),msg=$(inputId+'Msg');
  return false}
 function clearNameMsg(inputId){const el=$(inputId),msg=$(inputId+'Msg');
  if(msg)msg.textContent='';if(el){el.classList.remove('nameError');el.removeAttribute('aria-invalid')}}
-['homeName','subjectName'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',()=>clearNameMsg(id));el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveName(id)}})}});
-['home','subject'].forEach(where=>{const el=$(where+'NameEditInput');if(el){el.addEventListener('input',()=>{const m=$(where+'NameEditMsg');if(m)m.textContent='';el.classList.remove('nameError');el.removeAttribute('aria-invalid')});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveNameEdit(where)}else if(e.key==='Escape')cancelNameEdit(where)})}});
+['subjectName'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',()=>clearNameMsg(id));el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveName(id)}})}});
+['subject'].forEach(where=>{const el=$(where+'NameEditInput');if(el){el.addEventListener('input',()=>{const m=$(where+'NameEditMsg');if(m)m.textContent='';el.classList.remove('nameError');el.removeAttribute('aria-invalid')});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveNameEdit(where)}else if(e.key==='Escape')cancelNameEdit(where)})}});
 function saveName(inputId){const el=$(inputId);const name=(el?el.value:'').trim().slice(0,30);
  if(name.length<2)return askName(inputId);
  clearNameMsg(inputId);
@@ -194,7 +189,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v36 · ','Version v36 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v37 · ','Version v37 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -296,47 +291,47 @@ const ESSAY_RUBRIC=[
  ['دور الهرمونات في تنظيم الدورة الشهرية',[['FSH'],['حويصلة','حويصله'],['الإستروجين','الاستروجين'],['بطانة الرحم','بطانه الرحم'],['LH'],['التبويض'],['الجسم الأصفر','الجسم الاصفر'],['البروجسترون']]],
  ['تكوين الحيوانات المنوية وتكوين البويضات',[['الأنابيب المنوية','الانابيب المنوية'],['الخصية','الخصيه'],['أربع','اربع'],['المبيض'],['بويضة ناضجة واحدة','بويضه واحده'],['أجسام قطبية','اجسام قطبية'],['السيتوبلازم'],['أحادية','احاديه','الميوزي']]],
  ['الإخصاب المزدوج',[['حبة اللقاح','أنبوبة اللقاح','انبوبة اللقاح'],['نواتين ذكريتين','نواة ذكرية'],['البويضة'],['زيجوت','جنين'],['النواتين القطبيتين','النواه القطبيه'],['إندوسبرم','اندوسبرم'],['ثلاثي'],['بذرة'],['ثمرة','جدار المبيض']]],
- ['قارن بين التكاثر الجنسي واللاجنسي',[['مشيجين','أمشاج','امشاج'],['أبوين','ابوين'],['تنوع وراثي','تنوع'],['فرد واحد'],['دون إخصاب','بدون إخصاب','لا إخصاب'],['يشبه الأم','يشبه الام','مطابق'],['سريع','سرعة'],['تكيف','تغير الظروف']]],
+ ['قارن بين التكاثر الجنسي واللاجنسي',[['مشيجين','أمشاج','امشاج'],['أبوين','ابوين'],['تنوع وراثي','تنوع'],['فرد واحد'],['دون إخصاب','بدون إخصاب','لا إخصاب','دون أمشاج','أو إخصاب'],['يشبه الأم','يشبه الام','مطابق'],['سريع','سرعة'],['تكيف','تغير الظروف']]],
  ['أعرب',[['إن','ان'],['اسم إن','اسمها'],['منصوب','نصب'],['نعت','صفة','صفه'],['خبر إن','خبرها'],['مرفوع','رفع']]],
  ['الفرق بين كان وإن',[['كان','كان واخواتها'],['ترفع الاسم','اسمها مرفوع','الاسم مرفوع'],['تنصب الخبر','خبرها منصوب','الخبر منصوب'],['إن','ان'],['تنصب الاسم','اسمها منصوب','الاسم منصوب'],['ترفع الخبر','خبرها مرفوع','الخبر مرفوع']]],
- ['الفكرة الرئيسية',[['فقرة','النص','القطعة'],['جملة مفتاحية','الجملة الأساسية','العنوان الفرعي'],['يلخص','تلخيص','ألخص','اختصر'],['فكرة','موضوع','عن ماذا','بيتكلم عن']]],
+ ['الفكرة الرئيسية',[['فقرة','النص','القطعة'],['جملة مفتاحية','الجملة الأساسية','العنوان الفرعي'],['يلخص','تلخيص','ألخص','اختصر','لخّص','لخص'],['فكرة','موضوع','عن ماذا','بيتكلم عن']]],
  ['الإحياء والبعث',[['البارودي','شوقي','حافظ'],['محاكاة القدماء','تقليد القدماء','إحياء التراث','التراث'],['الديوان','العقاد','شكري','المازني'],['التجديد','الصدق','الوجدان','الذاتية'],['وحدة القصيدة','الوحدة العضوية','القصيدة العضوية']]],
  ['معنى كلمة',[['السياق','الجملة'],['قبلها','بعدها','حولها'],['بديل','بديلا','مرادف','مرادفا','استبدل'],['المعنى العام','يناسب','يلائم']]],
  ['عناصر القصة القصيرة',[['شخصيات','شخصية'],['حدث','أحداث','حبكة'],['زمان','مكان'],['صراع','عقدة'],['نهاية','حل']]],
  ['همزة الوصل',[['الوصل','وصل'],['تنطق في البدء','أول الكلام','بدء الكلام'],['تسقط','لا تنطق'],['القطع','قطع'],['تنطق دائما','دائما','في البدء والوصل']]],
- ['الممنوع من الصرف',[['لا ينون','من غير تنوين','بدون تنوين'],['يجر بالفتحة','الجر بالفتحة'],['مساجد','مفاعل','صيغة منتهى الجموع'],['أل','الاضافة','الإضافة','يضاف']]],
+ ['الممنوع من الصرف',[['لا ينون','من غير تنوين','بدون تنوين'],['يجر بالفتحة','الجر بالفتحة'],['مساجد','مفاعل','صيغة منتهى الجموع'],['أل','الاضافة','الإضافة','يضاف','عُرّف','عرف','أُضيف','اضيف']]],
  ['technology wisely',[['technology','phone','internet','apps'],['plan','schedule','organize','time'],['social media','distraction','notifications'],['timer','breaks','limit']]],
  ['present perfect and past simple',[['past simple','past'],['present perfect','have','has'],['finished','specific time','yesterday'],['experience','result','just','already']]],
  ['inviting',[['dear','hello','hi'],['study together','revise together','study with me'],['friday','tomorrow','weekend'],['looking forward','see you','reply']]],
  ['Reading is the key',[['reading','books'],['vocabulary','words','language'],['memory','focus','knowledge'],['success','achieve','future']]],
- ['التوازي لا على التوالي',[['التوازي','متوازية','بالتوازي'],['نفس الجهد','جهد واحد','220'],['مسار مستقل','دائرة مستقلة','كل جهاز لوحده','منفصل'],['التوالي','متسلسلة','بالتوالي']]],
+ ['التوازي لا على التوالي',[['التوازي','متوازية','بالتوازي'],['نفس الجهد','جهد واحد','220'],['مسار مستقل','دائرة مستقلة','كل جهاز لوحده','منفصل','مسارًا مستقلًا','مستقلًا'],['التوالي','متسلسلة','بالتوالي']]],
  ['المحرك الكهربي والدينامو',[['المحرك','موتور'],['ميكانيكية','حركة','دوران'],['الدينامو','مولد'],['الحث','كهرومغناطيسي','مجال مغناطيسي'],['فلمنج','اليد اليسرى','اليد اليمنى']]],
  ['تردده أقل من التردد الحرج',[['طاقة الفوتون','طاقة الضوء','الفوتون'],['التردد','تردد'],['دالة الشغل','طاقة الربط','اللازمة للخروج'],['الشدة','عدد الفوتونات','السطوع']]],
  ['قدرة سخان',[['التيار','أمبير','5'],['القدرة','واط','1100'],['الطاقة','2.2','كيلووات']]],
  ['تميز عمليًا بين محلول كبريتات',[['كلوريد الباريوم','باريوم'],['راسب أبيض','راسب ابيض'],['كبريتات الباريوم','baso4'],['نترات الفضة','فضة'],['كلوريد الفضة','agcl']]],
  ['الخلية الجلفانية وخلية التحليل',[['جلفانية','جلفاني'],['تلقائي','من نفسه'],['تحليلية','تحليل كهربي','مصدر خارجي'],['أنود','القطب السالب','القطب الموجب'],['أكسدة','اكسدة'],['كاثود'],['اختزال']]],
- ['يزيل الإيثين لون ماء البروم',[['رابطة ثنائية','رابطه مزدوجة','مزدوجة'],['إضافة','اضافة','يضاف'],['بروم','ماء البروم'],['إيثان','ايثان'],['مشبع','مشبعة']]],
+ ['يزيل الإيثين لون ماء البروم',[['رابطة ثنائية','رابطه مزدوجة','مزدوجة'],['إضافة','اضافة','يضاف','يضيف'],['بروم','ماء البروم'],['إيثان','ايثان'],['مشبع','مشبعة']]],
  ['زيادة الضغط على اتزان',[['مولات','عدد المولات'],['الأقل','اقل'],['أمونيا','نشادر'],['لوشاتيليه','لو شاتيليه']]],
  ['المناعة النشطة والمناعة السلبية',[['نشطة','نشطه'],['أجسام مضادة','اجسام مضاده'],['ذاكرة','خلايا ذاكرة'],['لقاح','تطعيم'],['سلبية','سلبيه'],['مصل','جاهزة']]],
  ['رحلة جين',[['نسخ','استنساخ'],['mrna','رنا مرسال','المرسال'],['ريبوسوم','ريبوسومات'],['ترجمة','ترجمه'],['أحماض أمينية','احماض امينية'],['بروتين','سلسلة']]],
  ['الانقسام الميتوزي والميوزي',[['ميتوزي','متساوي'],['خليتين','2'],['46','كامل العدد'],['ميوزي','اختزالي','منصف'],['أربع','4'],['23','نصف العدد'],['مشيج','جاميت','حيوان منوي','بويضة']]],
- ['الحد العام في مفكوك ذات الحدين',[['الحد العام','ح ر'],['توافيق','اختيار'],['الأس','اس'],['التباديل','ترتيب'],['دون ترتيب','من غير ترتيب','لا يهم الترتيب']]],
- ['الصورة المثلثية للعدد المركب',[['المقياس','طول','ل'],['الزاوية','السعة','ثيتا'],['جتا','cos'],['جا','sin'],['ديموافر','القوى','الجذور']]],
+ ['الحد العام في مفكوك ذات الحدين',[['الحد العام','ح ر'],['توافيق','اختيار'],['الأس','اس','معامل'],['التباديل','ترتيب'],['دون ترتيب','من غير ترتيب','لا يهم الترتيب']]],
+ ['الصورة المثلثية للعدد المركب',[['المقياس','طول','ل'],['الزاوية','السعة','ثيتا'],['جتا','cos','جتاθ'],['جا','sin','جاθ'],['ديموافر','القوى','الجذور']]],
  ['المشتقة الأولى والقيم العظمى',[['المشتقة الأولى','المشتقه الاولى'],['نقطة حرجة','نقطه حرجه','تساوي صفر'],['عظمى','صغرى'],['إشارة المشتقة','اشاره المشتقه','تغير الإشارة'],['التكامل المحدود','المساحة تحت المنحنى','مساحه']]],
- ['شروط اتزان جسم',[['محصلة القوى','مجموع القوى'],['صفر'],['العزوم','مجموع العزوم'],['المركبات','س وص'],['الاحتكاك','معامل الاحتكاك']]],
+ ['شروط اتزان جسم',[['محصلة القوى','مجموع القوى'],['صفر','صفرًا','صفرا'],['العزوم','مجموع العزوم'],['المركبات','س وص'],['الاحتكاك','معامل الاحتكاك']]],
  ['قانون نيوتن الثاني',[['نيوتن الثاني','قانون نيوتن'],['الكتلة','كتله'],['العجلة','عجله'],['كمية الحركة','كميه الحركه'],['الدفع','التغير في كمية الحركة']]],
- ['حركة المقذوفات',[['أفقية','افقيه'],['سرعة ثابتة','سرعه ثابته'],['رأسية','راسيه'],['الجاذبية','عجلة الجاذبية'],['45','المدى الأقصى','اقصى مدى']]],
+ ['حركة المقذوفات',[['أفقية','افقيه'],['سرعة ثابتة','سرعه ثابته','بسرعة ثابتة'],['رأسية','راسيه'],['الجاذبية','عجلة الجاذبية'],['45','المدى الأقصى','اقصى مدى']]],
  ['بناء محمد علي للدولة الحديثة',[['محمد علي'],['الجيش','الأسطول'],['التعليم','المدارس','البعثات'],['الزراعة','الصناعة'],['معاهدة لندن','1840'],['الشام','التوسع']]],
  ['ثورة 1919 وأهدافها',[['سعد زغلول','الوفد'],['الاستقلال','جلاء','الاحتلال'],['نفي','اعتقال'],['تصريح 28 فبراير','1922'],['دستور 1923','1923']]],
  ['سايكس بيكو ووعد بلفور',[['سايكس بيكو'],['تقسيم','المشرق العربي'],['وعد بلفور','بلفور'],['1917'],['فلسطين'],['وطن قومي','اليهود']]],
  ['مقومات قيام الدولة',[['إقليم','اقليم'],['شعب','سكان'],['حكومة','حكومه'],['سيادة','سياده'],['مقومات طبيعية','الموقع','الموارد'],['مقومات بشرية','الاقتصاد']]],
- ['أنواع الحدود السياسية',[['طبيعية','طبيعيه'],['صناعية','صناعيه'],['هندسية','هندسيه'],['الترسيم','عدم وضوح'],['نزاعات','مشكلات الحدود']]],
+ ['أنواع الحدود السياسية',[['طبيعية','طبيعيه'],['صناعية','صناعيه'],['هندسية','هندسيه'],['الترسيم','عدم وضوح'],['نزاعات','مشكلات الحدود','مشكلات']]],
  ['التكتلات الاقتصادية والأحلاف',[['تكتلات اقتصادية','تكتل اقتصادي'],['الاتحاد الأوروبي','آسيان','الكوميسا'],['التجارة','السوق','التكامل الاقتصادي'],['أحلاف عسكرية','حلف عسكري'],['الناتو','الدفاع المشترك']]],
- ['أخلاق البيئة ومسؤولية الإنسان',[['أخلاق البيئة','اخلاق البيئه'],['مسؤولية','مسئولية'],['الطبيعة','البيئة'],['الأجيال القادمة','الاجيال القادمه'],['التلوث','الموارد']]],
+ ['أخلاق البيئة ومسؤولية الإنسان',[['أخلاق البيئة','اخلاق البيئه'],['مسؤولية','مسئولية','مسؤول'],['الطبيعة','البيئة'],['الأجيال القادمة','الاجيال القادمه'],['التلوث','الموارد']]],
  ['أوهام بيكون الأربعة',[['القبيلة','القبيله'],['الكهف'],['السوق'],['المسرح'],['التفكير العلمي','الملاحظة']]],
  ['الاتفاق والاختلاف عند مل',[['الاتفاق'],['الاختلاف'],['العلة','السبب'],['الظاهرة','الظاهره'],['حالات','مقارنة']]],
  ['نظريات التعلم عند بافلوف',[['بافلوف','شرطي'],['ثورندايك','محاولة وخطأ'],['سكنر','إجرائي','التعزيز'],['باندورا','الملاحظة','النموذج'],['الخبرة','الممارسة']]],
- ['مفهوم الذكاء',[['الذكاء'],['التكيف','حل المشكلات'],['العامل العام','سبيرمان'],['ذكاءات متعددة','جاردنر'],['قياس','اختبارات']]],
+ ['مفهوم الذكاء',[['الذكاء'],['التكيف','حل المشكلات'],['العامل العام','سبيرمان'],['ذكاءات متعددة','جاردنر'],['قياس','اختبارات','يقاس','باختبارات']]],
  ['التنشئة الاجتماعية والضبط الاجتماعي',[['التنشئة الاجتماعية','التنشئه الاجتماعيه'],['الأسرة','الاسره'],['المدرسة','الإعلام'],['الضبط الاجتماعي'],['القانون','العادات']]],
  ['أنواع الصخور',[['نارية','ناريه'],['الصهارة','الماجما'],['رسوبية','رسوبيه'],['الترسيب','الرواسب'],['متحولة','متحوله'],['الحرارة والضغط']]],
  ['حركة الصفائح التكتونية',[['الصفائح التكتونية','الصفائح'],['تيارات الحمل'],['الزلازل'],['البراكين'],['الجبال','التصادم','الانزلاق']]],
@@ -346,7 +341,7 @@ const ESSAY_RUBRIC=[
  ['journée à l’école',[['école','ecole'],['matin'],['cours','classe'],['amis','professeur'],['apprendre','étudier','etudier']]]
 ];
 function normText(t){return (t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[إأآ]/g,'ا').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim()}
-function normWords(t){return normText(t).split(' ').filter(Boolean).map(w=>w.replace(/^(وال|فال|بال|كال|ال)/,'').replace(/^(و|ف)/,''))}
+function normWords(t){return normText(t).split(' ').filter(Boolean).map(w=>{w=w.replace(/^(وال|فال|بال|كال|ال)/,'').replace(/^(و|ف)/,'');/* لام الجر: لبذرة/لثمرة/لجنين تتحسب بذرة/ثمرة/جنين، وبشرط طول الكلمة عشان كلمات زي لقاح وليدج ما تتكسرش */if(/^لل.{3,}/.test(w))w=w.slice(2);else if(/^ل.{4,}/.test(w))w=w.slice(1);return w})}
 function essayRubric(q,text){const row=ESSAY_RUBRIC.find(r=>q[0].indexOf(r[0])>=0);if(!row)return null;
  const raw=String(text||'');
  const words=normWords(raw),distinct=new Set(words);
@@ -600,34 +595,4 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
  };
  window.__maybeFeedback=()=>{const home=$('home');if(shouldShow()&&document.visibilityState==='visible'&&home&&!home.classList.contains('hidden'))modal.classList.remove('hidden')};
  setTimeout(window.__maybeFeedback,1200);
-})();
-
-/* تصويت فيديوهات الشرح: صوت واحد لكل جهاز، بيتحفظ في Supabase بتوكن مجهول (الهاش بس اللي بيتخزن) والنتيجة عدد الصفوف بالظبط */
-(function(){
- const KEY='yaVideoPollV30',OLD_KEY='yaVideoPollV29',TOK='yaVideoPollTokenV30';
- const card=$('videoPoll');if(!card)return;
- const btns=[...card.querySelectorAll('[data-poll-vote]')],msg=$('videoPollMsg'),thanks=$('videoPollThanks'),wrap=$('videoPollBtns');
- function saved(){try{return localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY)||''}catch(e){return ''}}
- function token(){try{let t=localStorage.getItem(TOK);if(t&&/^[0-9a-f]{64}$/.test(t))return t;const a=new Uint8Array(32);crypto.getRandomValues(a);t=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(TOK,t);return t}catch(e){return ''}}
- function showThanks(v){if(wrap)wrap.classList.add('hidden');if(msg)msg.textContent='';if(thanks){thanks.textContent='شكرًا يا بطل ❤️ صوتك اتسجل: '+(v==='yes'?'✅ موافق على فيديوهات الشرح':'❌ مش موافق على فيديوهات الشرح');thanks.classList.remove('hidden')}}
- const prev=saved();if(prev==='yes'||prev==='no'){showThanks(prev);return}
- let busy=false;
- btns.forEach(b=>b.onclick=async()=>{
-  if(busy||saved())return;busy=true;
-  const v=b.getAttribute('data-poll-vote'),t=token();
-  btns.forEach(x=>x.disabled=true);if(msg)msg.textContent='⏳ بسجّل صوتك…';
-  let serverErr=false;
-  try{
-   if(!t)throw 0;
-   const r=await fetch(SB_URL+'/rest/v1/rpc/cast_thanaweya_video_vote',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:t,p_choice:v})});
-   if(!r.ok){serverErr=true;throw 0}
-   const d=await r.json(),row=Array.isArray(d)?d[0]:d,voted=row&&(row.voted_choice||row.choice);
-   if(voted!=='yes'&&voted!=='no'){serverErr=true;throw 0}
-   try{localStorage.setItem(KEY,voted)}catch(e){}
-   showThanks(voted);
-  }catch(e){
-   busy=false;btns.forEach(x=>x.disabled=false);
-   if(msg)msg.textContent=(!serverErr&&!navigator.onLine)?'⚠️ صوتك ما اتسجلش، شكلك أوفلاين — جرّب تاني وانت على النت.':'⚠️ صوتك ما اتسجلش، حصلت مشكلة — جرّب تاني.';
-  }
- });
 })();

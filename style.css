@@ -170,22 +170,3 @@ a{color:#ff8a8a}
 @media(max-width:560px){.programmingBtn{padding:15px}.programmingBtn b{font-size:1.05rem}.programmingIcon{font-size:1.7rem}}
 @media(prefers-reduced-motion:reduce){.programmingBtn{transition:none}}
 @media print{.programmingBtn{display:none!important}}
-
-/* تصويت فيديوهات الشرح في الرئيسية */
-.pollCard{margin:18px 0;padding:22px 18px;border-radius:20px;border:2px solid #ffd75e;background:linear-gradient(150deg,#2a2110,#15151d 55%,#2a1218);text-align:center;box-shadow:0 16px 36px rgba(0,0,0,.35)}
-.pollIcon{font-size:2.6rem;line-height:1.2}
-.pollCard h2{margin:6px 0 4px;color:#ffd75e}
-.pollQuestion{font-size:1.3rem;font-weight:900;line-height:1.7;margin:6px 0}
-.pollSub{color:#d8d8e2;line-height:1.8;margin:4px 0 14px}
-.pollBtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.pollBtn{flex:1 1 200px;min-height:56px;border-radius:16px;border:2px solid transparent;font-family:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;color:#fff;transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease}
-.pollYes{background:linear-gradient(135deg,#1d7a43,#2e9e57)}
-.pollNo{background:#26262f;border-color:#4a4a5c}
-.pollBtn:hover:not(:disabled),.pollBtn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.4);outline:3px solid rgba(255,215,94,.4);outline-offset:2px}
-.pollBtn:disabled{opacity:.55;cursor:wait}
-.pollMsg{min-height:1.6em;font-weight:800;color:#ffb3b3;margin:10px 0 0}
-.pollThanks{font-size:1.1rem;font-weight:900;color:#7ee2a8;line-height:1.8;margin:8px 0}
-.pollCard small{display:block;color:#b9b9c4;margin-top:8px}
-@media(max-width:560px){.pollCard{padding:18px 14px}.pollQuestion{font-size:1.15rem}.pollBtn{flex-basis:100%}}
-@media(prefers-reduced-motion:reduce){.pollBtn{transition:none}}
-@media print{.pollCard{display:none!important}}

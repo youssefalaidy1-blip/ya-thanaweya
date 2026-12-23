@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 <header>
@@ -52,28 +52,7 @@
 <span><b>جرّب موقع البرمجة بتاعي</b><small>اتعلم C++ والعب أسئلة وتحديات برمجة خطوة بخطوة</small></span>
 <span class="programmingArrow" aria-hidden="true">⬅</span>
 </a>
-<section class="pollCard" id="videoPoll" aria-labelledby="videoPollTitle">
-<div class="pollIcon" aria-hidden="true">🎬</div>
-<h2 id="videoPollTitle">رأيك هيفرق معايا يا بطل ❤️</h2>
-<p class="pollQuestion">نزوّد فيديوهات شرح في الموقع ولا لأ؟</p>
-<p class="pollSub">صوتك هيوصلني على طول.</p>
-<div class="pollBtns" id="videoPollBtns">
-<button type="button" class="pollBtn pollYes" data-poll-vote="yes">✅ موافق، زوّد فيديوهات</button>
-<button type="button" class="pollBtn pollNo" data-poll-vote="no">❌ مش موافق</button>
-</div>
-<p class="pollMsg" id="videoPollMsg" role="status" aria-live="polite"></p>
-<p class="pollThanks hidden" id="videoPollThanks"></p>
-<small>صوت واحد لكل جهاز، من غير اسم ولا تسجيل.</small>
-</section>
 <div id="resumeBanner" class="nameCard hidden" role="status"></div>
-<div class="nameCard">
-<h2 style="margin-top:0" id="homeNameTitle" data-i18n="nameTitle">👤 اكتب اسمك واجمع نقط</h2>
-<p id="playerGreeting" style="color:#c9c9d4">اكتب اسمك عشان نقطك وتقدمك يتحفظوا باسمك على جهازك.</p>
-<div id="homeNameWrap"><div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" data-i18n="saveName" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p></div>
-<div id="homeNameSaved" class="nameSaved hidden"><span>👤 <b id="homeSavedName"></b></span><button type="button" class="nameEditBtn" id="homeEditNameBtn" onclick="editName('home')">✏️ تعديل الاسم</button></div>
-<div id="homeNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="homeNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="homeNameEditMsg"><button class="btn" id="homeSaveEditBtn" onclick="saveNameEdit('home')">حفظ</button><button class="btn ghost" id="homeCancelEditBtn" onclick="cancelNameEdit('home')">إلغاء</button></div><p class="nameMsg" id="homeNameEditMsg" role="alert" aria-live="polite"></p></div>
-<p id="pointsLine">⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 بنسبة النقط الأساسية اللي غطيتها. التصحيح الآلي بالكلمات ومرادفاتها، مش بيقيس الفهم — قارن بالنموذج وقيّم نفسك بصدق.</p>
-</div>
 <div class="reminderCard">
 <h2 style="margin-top:0" data-i18n="reminderTitle">🔔 تذكير مذاكرة يومي</h2>
 <p style="color:#c9c9d4;line-height:1.8" data-i18n="reminderDesc">اختار معاد، وهنفكّرك تراجع باب وتجمع نقط. التفعيل اختياري وتقدر توقفه في أي وقت.</p>
@@ -206,7 +185,7 @@
 <h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=36"></script>
-<script src="app.js?v=36"></script>
+<script src="questions.js?v=37"></script>
+<script src="app.js?v=37"></script>
 </body>
 </html>
