@@ -36,7 +36,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v42 · ','Version v42 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v43 · ','Version v43 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -189,7 +189,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v42 · ','Version v42 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v43 · ','Version v43 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -432,7 +432,7 @@ function reportProblem(btn){
   if(cur&&!$('quizView').classList.contains('hidden')&&cur.questions[qi])ctx+='\nالمادة: '+cur.name+'\nالسؤال: '+cur.questions[qi][0];
   else if(baseCur&&!$('subjectView').classList.contains('hidden'))ctx+='\nالمادة: '+baseCur.name;
  }catch(e){}
- const text='سلام يا يوسف، عندي مشكلة / اقتراح تعديل في موقع YA ثانوية عامة:'+ctx+'\nالمشكلة أو التعديل اللي بقترحه: ';
+ const text='السلام عليكم ورحمة الله وبركاته يا يوسف، عندي مشكلة / اقتراح تعديل في موقع YA ثانوية عامة:'+ctx+'\nالمشكلة أو التعديل اللي بقترحه: ';
  const w=window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
  const copied=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(()=>true).catch(()=>false):Promise.resolve(false);
  copied.then(ok=>{if(btn){const old=btn.textContent;btn.textContent=w?'✅ البلاغ مكتوب في تيليجرام — دوس إرسال بس':(ok?'📋 المتصفح منع فتح تيليجرام، بس البلاغ اتنسخ — الصقه في تيليجرام وابعت':'⚠️ المتصفح منع فتح تيليجرام ومقدرناش ننسخ البلاغ');setTimeout(()=>btn.textContent=old,6000)}});
@@ -586,7 +586,7 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
   const t=$('feedbackText'),msg=$('feedbackMsg'),val=t?t.value.trim():'';
   if(val.length<3){if(msg)msg.textContent='اكتب طلبك الأول يا بطل، حتى لو سطر واحد ❤️';if(t)t.focus();return}
   let name='';try{if(profile&&profile.name)name='\nاسمي: '+profile.name}catch(e){}
-  const text='سلام يا يوسف، أنا طالب في موقع YA ثانوية عامة وعندي طلب:'+name+'\n'+val;
+  const text='السلام عليكم ورحمة الله وبركاته يا يوسف، أنا طالب في موقع YA ثانوية عامة وعندي طلب:'+name+'\n'+val;
   const copied=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(()=>true).catch(()=>false):Promise.resolve(false);
   const w=window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
   if(!w){copied.then(ok=>{if(msg)msg.textContent=ok?'📋 المتصفح منع فتح تيليجرام، بس رسالتك اتنسخت — افتح تيليجرام والصقها وابعتها لي.':'⚠️ المتصفح منع فتح تيليجرام ومقدرناش ننسخ الرسالة، انسخها بنفسك وابعتها لي.'});return}
