@@ -5,9 +5,8 @@ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 /* الموقع عربي بس. */
 let LANG='ar';try{localStorage.removeItem('yaThanaweyaLang')}catch(e){}
 function tr(ar,en){return LANG==='en'?en:ar}
-const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['ذاكر تالتة ثانوي وانت بتلعب 🎮','Study 3rd secondary while you play 🎮'],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:['👤 اكتب اسمك واجمع نقط','👤 Write your name and earn points'],saveName:['حفظ الاسم','Save name'],boardBig:['🏆 اجمع نقط واطلع الأول على لوحة الشرف!','🏆 Earn points and top the leaderboard!'],howTitle:['📚 إزاي تذاكر هنا؟','📚 How to study here?'],statsTitle:['📊 إحصائيات على الجهاز ده','📊 Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:['📚 مراجعة كل باب','📚 Review by chapter'],diffTitle:['🎚️ اختار صعوبة الأسئلة','🎚️ Choose difficulty'],summaryTitle:['📝 الملخص السريع','📝 Quick summary'],masteryTitle:['📊 تقدمك في كل باب (على الجهاز ده)','📊 Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:['✨ أنا نزلت تحديث جديد للموقع! حدّث دلوقتي عشان تشوف الجديد.','✨ I released a new site update! Update now to see what is new.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:['🔁 راجع الغلطات بس','🔁 Review mistakes only'],shareBtn:['📤 شارك نتيجتك','📤 Share your result'],
+const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['ذاكر تالتة ثانوي وانت بتلعب 🎮','Study 3rd secondary while you play 🎮'],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:['👤 اكتب اسمك واجمع نقط','👤 Write your name and earn points'],saveName:['حفظ الاسم','Save name'],howTitle:['📚 إزاي تذاكر هنا؟','📚 How to study here?'],statsTitle:['📊 إحصائيات على الجهاز ده','📊 Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:['📚 مراجعة كل باب','📚 Review by chapter'],diffTitle:['🎚️ اختار صعوبة الأسئلة','🎚️ Choose difficulty'],summaryTitle:['📝 الملخص السريع','📝 Quick summary'],masteryTitle:['📊 تقدمك في كل باب (على الجهاز ده)','📊 Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:['✨ أنا نزلت تحديث جديد للموقع! حدّث دلوقتي عشان تشوف الجديد.','✨ I released a new site update! Update now to see what is new.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:['🔁 راجع الغلطات بس','🔁 Review mistakes only'],shareBtn:['📤 شارك نتيجتك','📤 Share your result'],
 heroDesc:['13 مادة للعلمي والأدبي: أسئلة بشرح بسيط + امتحانات بنمط الوزارة + مقالي بإجابات نموذجية. اجمع نقط وقلوب ونجوم 🏆','I prepared 13 subjects for both Science and Literary sections: quick summaries + questions with simple explanations + ministry-style and quick exams, plus applied and essay questions with model answers. French here is an optional second language (German/Spanish are not on the site yet). Earn points, hearts and stars, and try the chemistry lab I made for you.'],
-boardSub:['كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.','Every correct answer gets you closer to the top — I made this board so you can challenge yourself and see your progress.'],
 reminderTitle:['🔔 تذكير مذاكرة يومي','🔔 Daily study reminder'],
 reminderDesc:['اختار معاد، وهنفكّرك تراجع باب وتجمع نقط. التفعيل اختياري وتقدر توقفه في أي وقت.','Pick a time and we will remind you to review a chapter and earn points. It is optional and you can stop it anytime.'],
 reminderTime:['المعاد','Time'],
@@ -37,7 +36,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const hn=$('homeName'),sn=$('subjectName');if(hn)hn.placeholder=tr('اسمك هنا…','Your name…');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v35 · ','Version v35 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v36 · ','Version v36 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -62,31 +61,18 @@ let progress={};try{progress=JSON.parse(localStorage.getItem('yaThanaweya')||'{}
 function save(){localStorage.setItem('yaThanaweya',JSON.stringify(progress))}
 let profile={name:'',totalPoints:0};try{profile=Object.assign(profile,JSON.parse(localStorage.getItem('yaThanaweyaProfile')||'{}'))}catch(e){}
 let board=[];try{board=JSON.parse(localStorage.getItem('yaThanaweyaBoard')||'[]')}catch(e){}
-let globalBoard=null,boardOnline=false;
-/* أنا قافل اللوحة العامة دلوقتي لحد ما أعمل جدولها، فمفيش طلبات شبكة — اللوحة على الجهاز بس. لما أفعّلها هخلي BOARD_ONLINE=true. */
-const BOARD_ONLINE=false;
 const SB_URL='https://jlfhxmxspjxlrzelkbzy.supabase.co',SB_KEY='sb_publishable_nwHSAW73cF4LWdI16Y591A_2mUrUUPh';
 function deviceId(){let d='';try{d=localStorage.getItem('yaThanaweyaDevice')||'';if(!d){d=(crypto.randomUUID?crypto.randomUUID():'d'+Date.now()+Math.random().toString(36).slice(2));localStorage.setItem('yaThanaweyaDevice',d)}}catch(e){d='anon'}return d}
-async function loadGlobalBoard(){if(!BOARD_ONLINE){boardOnline=false;renderPlayer();return false}try{const r=await fetch(SB_URL+'/rest/v1/thanaweya_leaderboard?select=name,points,plays,correct,answered&order=points.desc,updated_at.asc&limit=20',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(!r.ok)throw 0;globalBoard=await r.json();boardOnline=true}catch(e){boardOnline=false}renderPlayer();return boardOnline}
-async function submitGlobalScore(points){if(!BOARD_ONLINE)return false;try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_thanaweya_score',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_device_id:deviceId(),p_name:profile.name,p_points:Math.max(0,Math.round(points)),p_correct:correctCount,p_answered:answered})});if(!r.ok)throw 0;const rows=await r.json();if(rows&&rows[0])profile.totalPoints=rows[0].points;saveProfile();await loadGlobalBoard();const bm=$('boardMini');if(bm)bm.innerHTML='<h3>'+(boardOnline?'🏆 لوحة الشرف العامة':'🏆 لوحة الشرف')+'</h3>'+boardHTML(5);const rp=$('resPoints');if(rp&&!isRetry)rp.textContent='🏆 +'+score+' نقطة اتحفظت أونلاين باسم '+profile.name+' · مجموع نقطك '+(profile.totalPoints||0);return true}catch(e){boardOnline=false;renderPlayer();return false}}
 function saveProfile(){try{localStorage.setItem('yaThanaweyaProfile',JSON.stringify(profile));localStorage.setItem('yaThanaweyaBoard',JSON.stringify(board))}catch(e){}}
 function boardEntry(name){let e=board.find(x=>x.name===name);if(!e){e={name:name,points:0,plays:0,correct:0,answered:0};board.push(e)}return e}
-function boardHTML(limit){const src=(boardOnline&&globalBoard)?globalBoard:board;const rows=src.slice().sort((a,b)=>b.points-a.points).slice(0,limit||10);
- if(!rows.length)return '<p style="color:#b9b9c4">'+(profile.name?tr('لسه مفيش نقط — العب أول مراجعة 🏁','No points yet — play your first review 🏁'):tr('لسه مفيش نقط — اكتب اسمك والعب أول مراجعة 🏁','No points yet — write your name and play your first review 🏁'))+'</p>';
- return rows.map((e,i)=>`<div class="boardRow ${e.name===profile.name?'me':''}"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'}</span><b>${esc(e.name)}</b><span style="color:#b9b9c4">${e.plays} ${tr('لعبة','games')} · ${e.answered?Math.round(e.correct/e.answered*100):0}% ${tr('صح','correct')}</span><span class="pts">⭐ ${e.points}</span></div>`).join('')}
 function renderPlayer(){
  const hn=$('homeName'),sn=$('subjectName');
  if(hn&&document.activeElement!==hn)hn.value=profile.name||'';
  if(sn&&document.activeElement!==sn)sn.value=profile.name||'';
- if($('playerGreeting'))$('playerGreeting').textContent=profile.name?tr('أهلًا يا '+profile.name+' 👋 كمّل جمع النقط واطلع في لوحة الشرف.','Hi '+profile.name+' 👋 Keep earning points and climb the leaderboard.'):tr('اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.','Write your name so your points are saved under it and shown on the leaderboard.');
+ if($('playerGreeting'))$('playerGreeting').textContent=profile.name?tr('أهلًا يا '+profile.name+' 👋 كمّل مذاكرة واجمع نقط.','Hi '+profile.name+' 👋 Keep studying and earning points.'):tr('اكتب اسمك عشان نقطك وتقدمك يتحفظوا باسمك على جهازك.','Write your name so your points and progress are saved on this device.');
  const pl=$('pointsLine');if(pl)pl.innerHTML=tr('⭐ مجموع نقطك: <b id="playerTotal">','⭐ Your total points: <b id="playerTotal">')+(profile.totalPoints||0)+tr('</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 بنسبة النقط الأساسية اللي غطيتها. التصحيح الآلي بالكلمات ومرادفاتها، مش بيقيس الفهم — قارن بالنموذج وقيّم نفسك بصدق.','</b> points · Easy ×1 · Medium ×1.5 · Hard ×2 · Essay up to 150 by key-point coverage. Auto-grading checks key words/synonyms, not understanding — compare with the model and rate yourself honestly.');
  if($('playerTotal'))$('playerTotal').textContent=profile.totalPoints||0;
  renderNameUI();
- if($('leaderboard'))$('leaderboard').innerHTML=boardHTML(10);
- const src=(boardOnline&&globalBoard)?globalBoard:board;const top=src.slice().sort((a,b)=>b.points-a.points)[0];
- if($('boardTitle'))$('boardTitle').textContent=boardOnline?tr('🏆 لوحة الشرف العامة (كل الطلبة أونلاين)','🏆 Global leaderboard (all students online)'):tr('🏆 لوحة الشرف','🏆 Leaderboard');
- if($('boardStatus'))$('boardStatus').textContent=boardOnline?tr('🌐 الترتيب العام محدّث أونلاين — كل الطلبة في لوحة واحدة.','🌐 Global ranking updated online.'):tr('دي لوحة نقطك على الجهاز ده، اجمع نقط واطلع الأول 🏆','Your points board on this device. Earn points and top it 🏆');
- if($('boardLeader'))$('boardLeader').textContent=top&&top.points>0?tr('👑 المتصدر دلوقتي: '+top.name+' بـ '+top.points+' نقطة — تقدر تعديه؟','👑 Current leader: '+top.name+' with '+top.points+' points — can you beat them?'):tr('👑 لسه مفيش متصدر — كن أول واحد يجمع نقط!','👑 No leader yet — be the first to earn points!');
 }
 /* الاسم بيتكتب مرة واحدة ويتحفظ، وبعدها الخانة بتختفي خالص ويفضل زرار تعديل صغير */
 function renderNameUI(){
@@ -162,7 +148,7 @@ function ensureName(){
  if(profile.name&&profile.name.trim().length>=2)return true;
  const sn=$('subjectName');if(sn&&sn.value.trim())return saveName('subjectName');
  return askName('subjectName')}
-function addPoints(points){const e=boardEntry(profile.name);e.points+=points;e.plays++;e.correct+=correctCount;e.answered+=answered;profile.totalPoints=e.points;saveProfile();renderPlayer();submitGlobalScore(points);return e}
+function addPoints(points){const e=boardEntry(profile.name);e.points+=points;e.plays++;e.correct+=correctCount;e.answered+=answered;profile.totalPoints=e.points;saveProfile();renderPlayer();return e}
 const DIFFS=[['mixed','🎲 مختلط'],['easy','🟢 سهل ×1'],['medium','🟡 متوسط ×1.5'],['hard','🔴 صعب ×2']];
 function diffName(d){return LANG==='en'?{mixed:'🎲 Mixed',easy:'🟢 Easy ×1',medium:'🟡 Medium ×1.5',hard:'🔴 Hard ×2'}[d]:DIFFS.find(x=>x[0]===d)[1]}
 const CHAPTER_WEIGHTS={arabic:[30,30,40],english:[30,25,20,15,10],physics:[25,20,20,15,20],chemistry:[20,25,15,15,25],biology:[25,25,25,25],math:[20,25,25,30],'math-applied':[40,40,20],history:[65,35],geography:[30,25,25,20],philosophy:[35,20,25,20],psychology:[55,45],geology:[45,55],french:[60,40]};
@@ -208,7 +194,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v35 · ','Version v35 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v36 · ','Version v36 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -436,7 +422,6 @@ function finish(){
  if(challenge){const link=location.origin+location.pathname+'?c='+encodeChallenge({s:baseCur.id,seed:challenge.seed,score:correctCount,name:profile.name});$('challengeLink').value=link;clb.classList.remove('hidden')}else clb.classList.add('hidden');
  if(!isRetry&&!sessionPointsAdded){sessionPointsAdded=true;addPoints(score)}
  $('resPoints').textContent=isRetry?'🔁 دي مراجعة غلطات للتدريب، نقطها مش بتتضاف لرصيدك.':('🏆 +'+score+' نقطة اتضافت باسم '+profile.name+' · مجموع نقطك دلوقتي '+(profile.totalPoints||0));
- $('boardMini').innerHTML='<h3>'+(boardOnline?'🏆 لوحة الشرف العامة':'🏆 لوحة الشرف')+'</h3>'+boardHTML(5);
  $('mistakes').innerHTML=mistakes.length?'<h3>📌 مراجعة الغلطات ('+mistakes.length+')</h3>'+mistakes.map(m=>`<div class="mistakeCard"><div>${esc(m.q)}</div><div>✅ الصح: <b>${esc(m.correct)}</b></div><div style="color:#d8d8e0">الفكرة بسيطة: ${esc(m.explain).replace(/\n/g,'<br>')}</div></div>`).join(''):'<p>مفيش أخطاء، عاش! 🔥</p>';
  $('retryBtn').classList.toggle('hidden',!mistakes.length);
  if(!isRetry){const p=progress[baseCur.id]||{};p.best=Math.max(p.best||0,score);p.modes=p.modes||{};const mk=selectedChapter+'_'+selectedDiff;p.modes[mk]=Math.max(p.modes[mk]||0,score);if(!examMode&&selectedChapter<0&&selectedDiff==='mixed'&&doneAll&&(!heartsLimit||hearts>0))p.done=true;progress[baseCur.id]=p;save()}
@@ -507,7 +492,7 @@ function cancelRound(){clearInterval(timer);clearRound();examMode=false;challeng
  if(baseCur&&DATA.some(s=>s.id===baseCur.id))openSubject(baseCur.id,true,true);else goHome()}
 function exitQuiz(){clearInterval(timer);saveRound();show('home');renderHome();renderResumeBanner()}
 
-applyLang();renderHome();loadGlobalBoard();
+applyLang();renderHome();
 (function(){const c=new URLSearchParams(location.search).get('c');const ch=c?decodeChallenge(c):null;
  if(ch&&DATA.some(s=>s.id===ch.s)){openSubject(ch.s);challenge={seed:ch.seed,oppName:ch.name,oppScore:ch.score};
   const n=$('challengeNote');if(n)n.textContent='🏆 '+(ch.name||'صاحبك')+' جاب '+ch.score+' من 10 في '+baseCur.name+' وبيتحداك في نفس الأسئلة. '+(profile.name?'دوس «تحدي صديق» عشان تلعب.':'اكتب اسمك ودوس «تحدي صديق» عشان تلعب.');return}

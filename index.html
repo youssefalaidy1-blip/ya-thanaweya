@@ -23,9 +23,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=33">
-<link rel="stylesheet" href="animations.css?v=33">
-<link rel="preload" as="image" href="lion-hero.webp?v=33" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
 <header>
@@ -38,11 +36,6 @@
 <div id="offlineBanner" class="offlineBanner hidden" role="status" aria-live="polite">📴 انت أوفلاين، نقطك محفوظة على جهازك</div>
 <section id="home">
 <div class="hero">
-<div class="lionTilt" aria-hidden="true"><img class="lionBg" src="lion-hero.webp?v=33" alt="" fetchpriority="high"></div>
-<div class="heroShade" aria-hidden="true"></div>
-<div class="heroGlow" aria-hidden="true"></div>
-<div class="heroFog" aria-hidden="true"></div>
-<div class="heroFog2" aria-hidden="true"></div>
 <div class="heroContent">
 <h1 data-i18n="heroTitle">ذاكر تالتة ثانوي وانت بتلعب 🎮</h1>
 <p data-i18n="heroDesc">13 مادة للعلمي والأدبي: أسئلة بشرح بسيط + امتحانات بنمط الوزارة + مقالي بإجابات نموذجية. اجمع نقط وقلوب ونجوم 🏆</p>
@@ -53,7 +46,6 @@
 <div class="stat"><b id="stBest">0</b><span data-i18n="stBest">أفضل نقط</span></div>
 </div>
 </div>
-<button type="button" class="scrollCue" aria-label="انزل ابدأ المذاكرة"><small>ابدأ من هنا</small>⌄</button>
 </div>
 <a class="programmingBtn" href="https://youssefalaidy1-blip.github.io/ya-loops-game/" aria-label="روح لموقع البرمجة بتاعي">
 <span class="programmingIcon" aria-hidden="true">💻</span>
@@ -76,18 +68,11 @@
 <div id="resumeBanner" class="nameCard hidden" role="status"></div>
 <div class="nameCard">
 <h2 style="margin-top:0" id="homeNameTitle" data-i18n="nameTitle">👤 اكتب اسمك واجمع نقط</h2>
-<p id="playerGreeting" style="color:#c9c9d4">اكتب اسمك عشان نقطك تتحفظ باسمك وتظهر في لوحة الشرف.</p>
+<p id="playerGreeting" style="color:#c9c9d4">اكتب اسمك عشان نقطك وتقدمك يتحفظوا باسمك على جهازك.</p>
 <div id="homeNameWrap"><div class="nameRow"><input type="text" id="homeName" maxlength="30" placeholder="اسمك هنا…" aria-describedby="homeNameMsg"><button class="btn" data-i18n="saveName" onclick="saveName('homeName')">حفظ الاسم</button></div><p class="nameMsg" id="homeNameMsg" role="alert" aria-live="polite"></p></div>
 <div id="homeNameSaved" class="nameSaved hidden"><span>👤 <b id="homeSavedName"></b></span><button type="button" class="nameEditBtn" id="homeEditNameBtn" onclick="editName('home')">✏️ تعديل الاسم</button></div>
 <div id="homeNameEdit" class="nameEdit hidden"><div class="nameRow nameRowSmall"><input type="text" id="homeNameEditInput" maxlength="30" aria-label="تعديل الاسم" aria-describedby="homeNameEditMsg"><button class="btn" id="homeSaveEditBtn" onclick="saveNameEdit('home')">حفظ</button><button class="btn ghost" id="homeCancelEditBtn" onclick="cancelNameEdit('home')">إلغاء</button></div><p class="nameMsg" id="homeNameEditMsg" role="alert" aria-live="polite"></p></div>
 <p id="pointsLine">⭐ مجموع نقطك: <b id="playerTotal">0</b> نقطة · السهل ×1 · المتوسط ×1.5 · الصعب ×2 · المقالي لحد 150 بنسبة النقط الأساسية اللي غطيتها. التصحيح الآلي بالكلمات ومرادفاتها، مش بيقيس الفهم — قارن بالنموذج وقيّم نفسك بصدق.</p>
-<div class="boardBanner">
-<div class="big" data-i18n="boardBig">🏆 اجمع نقط واطلع الأول على لوحة الشرف!</div>
-<p data-i18n="boardSub">كل سؤال صح بيقرّبك من القمة — أنا جهزت لك اللوحة عشان تتحدى نفسك وتشوف تقدمك.</p>
-<p id="boardLeader" style="font-weight:800"></p>
-</div>
-<h3 id="boardTitle">🏆 لوحة الشرف</h3><p id="boardStatus" style="color:#b9b9c4">دي لوحة نقطك على الجهاز ده، اجمع نقط واطلع الأول 🏆</p>
-<div class="board" id="leaderboard"></div>
 </div>
 <div class="reminderCard">
 <h2 style="margin-top:0" data-i18n="reminderTitle">🔔 تذكير مذاكرة يومي</h2>
@@ -179,7 +164,7 @@
 <section id="resultView" class="hidden">
 <div class="q" style="text-align:center">
 <h1 id="resTitle"></h1><div id="resStars" style="font-size:2rem"></div>
-<p id="resText"></p><p id="resPoints" style="font-weight:900;color:#ff5a5a"></p><div class="board" id="boardMini" style="text-align:start"></div>
+<p id="resText"></p><p id="resPoints" style="font-weight:900;color:#ff5a5a"></p>
 <div id="mistakes" style="text-align:right"></div>
 <button class="btn hidden" id="retryBtn" data-i18n="retryBtn">🔁 راجع الغلطات بس</button>
 <button class="btn" data-i18n="allSubjectsPlain" onclick="goHome()">كل المواد</button>
@@ -221,8 +206,7 @@
 <h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=33"></script>
-<script src="app.js?v=33"></script>
-<script src="animations.js?v=33" defer></script>
+<script src="questions.js?v=36"></script>
+<script src="app.js?v=36"></script>
 </body>
 </html>
