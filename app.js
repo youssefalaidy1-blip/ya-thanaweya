@@ -36,7 +36,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v43 · ','Version v43 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v44 · ','Version v44 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -189,7 +189,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v43 · ','Version v43 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v44 · ','Version v44 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -202,7 +202,7 @@ function renderHome(){
 function show(id){['home','subjectView','quizView','resultView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 function goHome(){clearInterval(timer);examMode=false;document.title='YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy';try{history.replaceState(null,'','#')}catch(e){}show('home');renderHome();if(window.__maybeFeedback)setTimeout(window.__maybeFeedback,600)}
 async function openSubject(id,keepSel,skipRecord){clearInterval(timer);baseCur=DATA.find(s=>s.id===id);cur=baseCur;if(!cur)return;if(!keepSel){selectedChapter=-1;selectedDiff='mixed'}try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);if(!skipRecord)recordOpen(id);$('subTitle').textContent=cur.icon+' '+subjName(cur);$('subDesc').textContent=tr('بجهز الأسئلة…','Loading questions…');show('subjectView');renderResumeBanner();try{await loadQuestions(cur)}catch(e){$('subDesc').textContent=tr('مش قادر أحمّل أسئلة المادة، جرّب تاني وانت أونلاين.','Could not load questions, try again online.');return}$('subDesc').textContent=subjDesc(cur)+' ('+cur.questions.length+' '+tr('سؤال','questions')+' · '+cur.chapters.length+' '+tr('أبواب','chapters')+')';
- $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${tr('باب','Chapter')} ${i+1}: ${baseCur.chapters[i]||s[0]}</summary><ul>${s[1].map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
+ $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${tr('باب','Chapter')} ${i+1}: ${baseCur.chapters[i]||s[0]}</summary><ul>${s[1].map(p=>`<li>${p.indexOf('<')>=0?p:fmtMath(esc(p))}</li>`).join('')}</ul></details>`).join('');
  document.title='امتحانات تالتة ثانوي '+cur.name+' | YA ثانوية عامة';
  const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content','أنا جهزت لك امتحانات تالتة ثانوي '+cur.name+' وملخصات وأسئلة بشرح بسيط وامتحان بنمط الوزارة ومراجعة أخطاء.');
  renderSubjectControls()}
@@ -244,7 +244,7 @@ $('printBtn').onclick=()=>{const pool=filteredQuestions();if(!pool.length){alert
  const body=qs.map((q,i)=>q[6]==='essay'
   ?'<div class="q"><b>'+(i+1)+'. '+esc(q[0])+'</b><div class="lines"><span></span><span></span><span></span><span></span></div></div>'
   :'<div class="q"><b>'+(i+1)+'. '+esc(q[0])+'</b>'+q[1].map((o,pos)=>'<div class="opt">'+'أبجد'[pos]+'. '+esc(o)+'</div>').join('')+'</div>').join('');
- const key=qs.map((q,i)=>'<div class="q"><b>'+(i+1)+'.</b> '+(q[6]==='essay'?esc(modelText(q)).replace(/\n/g,'<br>'):esc(q[1][q[2]])+' — '+esc(q[3]))+'</div>').join('');
+ const key=qs.map((q,i)=>'<div class="q"><b>'+(i+1)+'.</b> '+(q[6]==='essay'?fmtMath(esc(modelText(q))):esc(q[1][q[2]])+' — '+esc(q[3]))+'</div>').join('');
  w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسئلة '+esc(baseCur.name)+' — YA ثانوية عامة</title><style>body{font-family:sans-serif;line-height:1.9;padding:24px;color:#111}h1{font-size:20px}.sub{color:#444}.q{margin:14px 0;break-inside:avoid;page-break-inside:avoid}.opt{margin-inline-start:18px}.lines span{display:block;border-bottom:1px solid #999;height:30px}.key{break-before:page;page-break-before:always}button{font-size:16px;padding:10px 18px}@media print{button{display:none}body{padding:0}}@page{margin:16mm}</style></head><body><h1>أنا جهزت لك أسئلة '+esc(baseCur.name)+' — تالتة ثانوي</h1><p class="sub">'+esc(sel)+'</p>'+body+'<div class="key"><h1>نموذج الإجابة</h1>'+key+'</div><button onclick="window.print()">اطبع / احفظ PDF</button></body></html>');
  w.document.close();try{w.focus()}catch(e){}};
 function renderQ(){
@@ -255,12 +255,12 @@ function renderQ(){
  $('hudQ').textContent=`سؤال ${qi+1} / ${cur.questions.length} · ${diffLabel(q._diff)}`;
  updateHud();
  $('qProg').style.width=(qi/cur.questions.length*100)+'%';const pw=$('qProgWrap');if(pw)pw.setAttribute('aria-valuenow',Math.round(qi/cur.questions.length*100));
- $('qText').textContent=(q[8]==='past'?'📄 بنمط امتحانات سابقة: ':'')+q[0];
+ $('qText').innerHTML=fmtMath(esc((q[8]==='past'?'📄 بنمط امتحانات سابقة: ':'')+q[0]));
  const isLab=!!q[5];$('labBox').className=isLab?'lab':'lab hidden';
  if(isLab)resetLab(q);
  $('labMsg').textContent='التجربة مستنية اختيارك…';$('labEq').classList.add('hidden');
  if(q[6]==='essay'){$('opts').innerHTML='<textarea id="essayBox" oninput="essayInput()" placeholder="اكتب إجابتك هنا بكلماتك… (30 حرف و8 كلمات مختلفة على الأقل)"></textarea><div id="essayCount" style="color:#b9b9c4;margin-top:6px">0 / 30 حرف · 0 / 8 كلمات مختلفة — اكتب إجابتك الأول</div><button class="btn" id="showEssayBtn" disabled onclick="showEssay()">شوف الإجابة النموذجية 📝</button>'}
- else{const order=shuffle(q[1].map((o,i)=>i));$('opts').innerHTML=order.map((orig,pos)=>`<button class="opt" aria-label="${tr('اختيار','Option')} ${pos+1}: ${esc(q[1][orig])}" data-orig="${orig}" onclick="answer(${orig})">${'أبجد'[pos]}. ${q[1][orig]}</button>`).join('')}
+ else{const order=shuffle(q[1].map((o,i)=>i));$('opts').innerHTML=order.map((orig,pos)=>`<button class="opt" aria-label="${tr('اختيار','Option')} ${pos+1}: ${esc(q[1][orig])}" data-orig="${orig}" onclick="answer(${orig})">${'أبجد'[pos]}. ${fmtMath(esc(q[1][orig]))}</button>`).join('')}
  $('feedback').className='feedback hidden';$('hint').className='feedback hidden';$('nextBtn').classList.add('hidden');$('hintBtn').classList.toggle('hidden',examMode);
  clearInterval(timer);
  if(examMode){const tick=()=>{timeLeft=Math.max(0,Math.round((examEnd-Date.now())/1000));const mm=String(Math.floor(timeLeft/60)).padStart(2,'0'),ss=String(timeLeft%60).padStart(2,'0');const el=$('hudTimer');el.textContent='⏱ '+mm+':'+ss;el.classList.toggle('warn',timeLeft<=60);if(timeLeft<=0){clearInterval(timer);finish()}};tick();timer=setInterval(tick,1000)}
@@ -284,7 +284,7 @@ function resetLab(q){const lab=$('labBox'),c=labColors(q);lab.style.setProperty(
  lab.addEventListener('pointermove',tilt);lab.addEventListener('pointerleave',()=>{lab.style.setProperty('--rx','0deg');lab.style.setProperty('--ry','0deg')})})();
 function essayStats(v){const t=(v||'').trim();const words=t.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];const distinct=new Set(words.filter(w=>w.length>=2));return{chars:t.length,distinct:distinct.size,ok:t.length>=30&&distinct.size>=8}}
 function essayInput(){const box=$('essayBox');if(!box)return;const st=essayStats(box.value);const c=$('essayCount');if(c)c.textContent=st.chars+' / 30 حرف · '+st.distinct+' / 8 كلمات مختلفة'+(st.ok?' ✅ تقدر تشوف الإجابة النموذجية':' — كمّل كتابة بكلمات مختلفة');const b=$('showEssayBtn');if(b)b.disabled=!st.ok;if(roundPhase==='open')saveRound()}
-$('hintBtn').onclick=()=>{if(hintUsed||locked)return;hintUsed=true;const hb=$('hintBtn');hb.disabled=true;hb.textContent='💡 استخدمت التلميح';const q=cur.questions[qi];$('hint').textContent='💡 '+(q[4]||'فكر في الفكرة الأساسية.');$('hint').classList.remove('hidden');score=Math.max(0,score-10);updateHud();saveRound()};
+$('hintBtn').onclick=()=>{if(hintUsed||locked)return;hintUsed=true;const hb=$('hintBtn');hb.disabled=true;hb.textContent='💡 استخدمت التلميح';const q=cur.questions[qi];$('hint').innerHTML=fmtMath(esc('💡 '+(q[4]||'فكر في الفكرة الأساسية.')));$('hint').classList.remove('hidden');score=Math.max(0,score-10);updateHud();saveRound()};
 
 /* كل نقطة أساسية ليها مرادفات، عشان الإجابة الصح بصياغة تانية تتحسب */
 const ESSAY_RUBRIC=[
@@ -369,7 +369,7 @@ function essayPoints(rub){return rub?Math.round(150*rub.effectivePct/100):0}
 function showEssay(){if(locked||window._essayShown)return;const box=$('essayBox');if(!box||!essayStats(box.value).ok){essayInput();return}window._essayShown=true;window._essaySnapshot=box.value;box.disabled=true;const sb=$('showEssayBtn');if(sb)sb.disabled=true;roundPhase='essayShown';clearInterval(timer);$('hudTimer').classList.remove('warn');const q=cur.questions[qi];
  const f=$('feedback');f.className='model';
  const rub=essayRubric(q,box.value);const pts=essayPoints(rub);
- f.innerHTML=(rub?('<b>✅ غطيت '+rub.pct+'% من النقط الأساسية ('+rub.hit.length+' من '+(rub.hit.length+rub.miss.length)+')</b> — المرادفات بتتحسب. التصحيح بالكلمات، مش بيقيس الفهم.'+(rub.hit.length?'<br>✔ موجود: '+rub.hit.map(esc).join('، '):'')+(rub.miss.length?'<br>✘ ناقص: '+rub.miss.map(esc).join('، '):'')+'<br>⭐ لو قيّمت نفسك «صح» هتاخد <b>'+pts+' من 150 نقطة</b>.'+(rub.listLike?'<br>دي قائمة كلمات مش جملة شارحة، فالنقط بسقف 40% رغم تغطيتك '+rub.pct+'%. اكتبها جملة شارحة المرة الجاية.':'')+(rub.pct>=60&&!rub.listLike?'<br>إجابتك قريبة من النموذجية، راجعها وقيّم نفسك بصدق.':rub.pct<60?'<br>لسه ناقصك نقط أساسية، كمّلها من النموذج تحت.':'')+'<br><br>'):('<b>⭐</b> السؤال ده مالوش تصحيح آلي — قارن بالنموذج وقيّم نفسك للمراجعة بس.<br><br>'))+'<b>📝 الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟<div class="gradeRow"><button class="btn" onclick="gradeEssay(true)">✅ إجابتي صح (+'+pts+' نقطة)</button><button class="btn ghost" onclick="gradeEssay(false)">❌ لسه ناقصاني</button></div>';
+ f.innerHTML=(rub?('<b>✅ غطيت '+rub.pct+'% من النقط الأساسية ('+rub.hit.length+' من '+(rub.hit.length+rub.miss.length)+')</b> — المرادفات بتتحسب. التصحيح بالكلمات، مش بيقيس الفهم.'+(rub.hit.length?'<br>✔ موجود: '+rub.hit.map(esc).join('، '):'')+(rub.miss.length?'<br>✘ ناقص: '+rub.miss.map(esc).join('، '):'')+'<br>⭐ لو قيّمت نفسك «صح» هتاخد <b>'+pts+' من 150 نقطة</b>.'+(rub.listLike?'<br>دي قائمة كلمات مش جملة شارحة، فالنقط بسقف 40% رغم تغطيتك '+rub.pct+'%. اكتبها جملة شارحة المرة الجاية.':'')+(rub.pct>=60&&!rub.listLike?'<br>إجابتك قريبة من النموذجية، راجعها وقيّم نفسك بصدق.':rub.pct<60?'<br>لسه ناقصك نقط أساسية، كمّلها من النموذج تحت.':'')+'<br><br>'):('<b>⭐</b> السؤال ده مالوش تصحيح آلي — قارن بالنموذج وقيّم نفسك للمراجعة بس.<br><br>'))+'<b>📝 الإجابة النموذجية:</b><br>'+fmtMath(esc(modelText(q)))+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟<div class="gradeRow"><button class="btn" onclick="gradeEssay(true)">✅ إجابتي صح (+'+pts+' نقطة)</button><button class="btn ghost" onclick="gradeEssay(false)">❌ لسه ناقصاني</button></div>';
  $('hintBtn').classList.add('hidden');saveRound();}
 function gradeEssay(ok){if(locked)return;locked=true;answered++;roundPhase='feedback';lastChoice=null;const q=cur.questions[qi];const box=$('essayBox');
  const rub=essayRubric(q,window._essaySnapshot!=null?window._essaySnapshot:(box?box.value:''));const pts=ok?essayPoints(rub):0;
@@ -378,7 +378,7 @@ function gradeEssay(ok){if(locked)return;locked=true;answered++;roundPhase='feed
  if(effectiveOk){correctCount++;streak++}else{streak=0;if(heartsLimit)hearts--;mistakes.push({q:q[0],correct:'راجع الإجابة النموذجية تحت',explain:modelText(q),ref:q})}
  score+=pts;
  const f=$('feedback');f.className='feedback '+(effectiveOk?'ok':'no');
- f.innerHTML=(effectiveOk?'✅ عاش! ':'📌 راجعها تاني. ')+'<b>+'+pts+' من 150 نقطة</b>'+(rub?' (غطيت '+rub.pct+'% من النقط الأساسية، والمرادفات اتحسبت'+(rub.listLike?'، والنقط بسقف 40% عشان دي قائمة كلمات':'')+')':' (مفيش نقط آلية عشان مفيش معايير كلمات للسؤال ده)')+(ok&&!effectiveOk?'<br>خدت نقط جزئية على قد تغطيتك، بس السؤال اتحسب للمراجعة عشان '+(rub&&rub.listLike?'الإجابة قائمة كلمات مش جملة شارحة.':'النقط الأساسية اللي ظهرت أقل من النص.'):'')+'<br><b>الإجابة النموذجية:</b><br>'+esc(modelText(q)).replace(/\n/g,'<br>')+(heartsLimit?`<br>قلوب باقية: ${hearts}`:'<br>♾️ مفيش حد قلوب في المراجعة دي، كمّل للآخر.');
+ f.innerHTML=(effectiveOk?'✅ عاش! ':'📌 راجعها تاني. ')+'<b>+'+pts+' من 150 نقطة</b>'+(rub?' (غطيت '+rub.pct+'% من النقط الأساسية، والمرادفات اتحسبت'+(rub.listLike?'، والنقط بسقف 40% عشان دي قائمة كلمات':'')+')':' (مفيش نقط آلية عشان مفيش معايير كلمات للسؤال ده)')+(ok&&!effectiveOk?'<br>خدت نقط جزئية على قد تغطيتك، بس السؤال اتحسب للمراجعة عشان '+(rub&&rub.listLike?'الإجابة قائمة كلمات مش جملة شارحة.':'النقط الأساسية اللي ظهرت أقل من النص.'):'')+'<br><b>الإجابة النموذجية:</b><br>'+fmtMath(esc(modelText(q)))+(heartsLimit?`<br>قلوب باقية: ${hearts}`:'<br>♾️ مفيش حد قلوب في المراجعة دي، كمّل للآخر.');
  updateHud();
  $('nextBtn').classList.remove('hidden');
  $('nextBtn').textContent=((heartsLimit&&hearts<=0)||qi>=cur.questions.length-1)?tr('شوف النتيجة 🏁','See result 🏁'):tr('التالي ⬅','Next ⬅');saveRound();}
@@ -394,11 +394,11 @@ function answer(i){
  if(ok){correctCount++;streak++;score+=Math.round((100+Math.min(10,Math.max(0,Math.ceil(timeLeft/6))))*diffMult(q))}else{if(heartsLimit)hearts--;streak=0;mistakes.push({q:q[0],correct:q[1][q[2]],explain:q[3],ref:q})}
  if(q[5]){const lab=$('labBox');lab.classList.add(ok?'success':'fail');
   $('labMsg').innerHTML=ok?'✅ التجربة نجحت! شوف الناتج:':'💨 التجربة باظت! الاختيار ده غلط، والناتج الصح:';
-  $('labEq').textContent=q[5];$('labEq').classList.remove('hidden');
+  $('labEq').innerHTML=fmtMath(esc(q[5]));$('labEq').classList.remove('hidden');
   makeBubbles(ok?26:4,ok)}
  const f=$('feedback');f.className='feedback '+(ok?'ok':'no');
  const others=q[1].filter((o,idx)=>idx!==q[2]);
- f.innerHTML=(ok?'✅ إجابة صح! ':'❌ غلط. ')+'<b>الإجابة الصح:</b> '+esc(q[1][q[2]])+'<br><b>ليه دي صح؟</b> '+esc(q[3])+'<br><b>ليه الباقي غلط؟</b> لأن ('+others.map(esc).join(' / ')+') لا تحقق شرط السؤال ولا تتفق مع الشرح اللي فوق.'+(heartsLimit?`<br>قلوب باقية: ${hearts}`:'<br>♾️ مفيش حد قلوب في المراجعة دي، كمّل للآخر.');
+ f.innerHTML=(ok?'✅ إجابة صح! ':'❌ غلط. ')+'<b>الإجابة الصح:</b> '+fmtMath(esc(q[1][q[2]]))+'<br><b>ليه دي صح؟</b> '+fmtMath(esc(q[3]))+'<br><b>ليه الباقي غلط؟</b> لأن ('+others.map(o=>fmtMath(esc(o))).join(' / ')+') لا تحقق شرط السؤال ولا تتفق مع الشرح اللي فوق.'+(heartsLimit?`<br>قلوب باقية: ${hearts}`:'<br>♾️ مفيش حد قلوب في المراجعة دي، كمّل للآخر.');
  updateHud();
  $('hintBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');
  $('nextBtn').textContent=((heartsLimit&&hearts<=0)||qi>=cur.questions.length-1)?tr('شوف النتيجة 🏁','See result 🏁'):tr('التالي ⬅','Next ⬅');
@@ -417,7 +417,7 @@ function finish(){
  if(challenge){const link=location.origin+location.pathname+'?c='+encodeChallenge({s:baseCur.id,seed:challenge.seed,score:correctCount,name:profile.name});$('challengeLink').value=link;clb.classList.remove('hidden')}else clb.classList.add('hidden');
  if(!isRetry&&!sessionPointsAdded){sessionPointsAdded=true;addPoints(score)}
  $('resPoints').textContent=isRetry?'🔁 دي مراجعة غلطات للتدريب، نقطها مش بتتضاف لرصيدك.':('🏆 +'+score+' نقطة اتضافت باسم '+profile.name+' · مجموع نقطك دلوقتي '+(profile.totalPoints||0));
- $('mistakes').innerHTML=mistakes.length?'<h3>📌 مراجعة الغلطات ('+mistakes.length+')</h3>'+mistakes.map(m=>`<div class="mistakeCard"><div>${esc(m.q)}</div><div>✅ الصح: <b>${esc(m.correct)}</b></div><div style="color:#d8d8e0">الفكرة بسيطة: ${esc(m.explain).replace(/\n/g,'<br>')}</div></div>`).join(''):'<p>مفيش أخطاء، عاش! 🔥</p>';
+ $('mistakes').innerHTML=mistakes.length?'<h3>📌 مراجعة الغلطات ('+mistakes.length+')</h3>'+mistakes.map(m=>`<div class="mistakeCard"><div>${fmtMath(esc(m.q))}</div><div>✅ الصح: <b>${fmtMath(esc(m.correct))}</b></div><div style="color:#d8d8e0">الفكرة بسيطة: ${fmtMath(esc(m.explain))}</div></div>`).join(''):'<p>مفيش أخطاء، عاش! 🔥</p>';
  $('retryBtn').classList.toggle('hidden',!mistakes.length);
  if(!isRetry){const p=progress[baseCur.id]||{};p.best=Math.max(p.best||0,score);p.modes=p.modes||{};const mk=selectedChapter+'_'+selectedDiff;p.modes[mk]=Math.max(p.modes[mk]||0,score);if(!examMode&&selectedChapter<0&&selectedDiff==='mixed'&&doneAll&&(!heartsLimit||hearts>0))p.done=true;progress[baseCur.id]=p;save()}
  show('resultView');

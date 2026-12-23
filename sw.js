@@ -1,5 +1,5 @@
-const C='ya-thanaweya-v43';
-const CORE=['./','index.html','style.css','questions.js','app.js','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','questions/arabic.js','questions/english.js','questions/physics.js','questions/chemistry.js','questions/biology.js','questions/math.js','questions/math-applied.js','questions/history.js','questions/geography.js','questions/philosophy.js','questions/psychology.js','questions/geology.js','questions/french.js'];
+const C='ya-thanaweya-v44';
+const CORE=['./','index.html','style.css','math-format.css','math-format.js','questions.js','app.js','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','questions/arabic.js','questions/english.js','questions/physics.js','questions/chemistry.js','questions/biology.js','questions/math.js','questions/math-applied.js','questions/history.js','questions/geography.js','questions/philosophy.js','questions/psychology.js','questions/geology.js','questions/french.js'];
 /* أنا بنزّل الملفات من الشبكة على طول وقت التثبيت عشان كاش المتصفح القديم ميدخلش النسخة الجديدة */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
