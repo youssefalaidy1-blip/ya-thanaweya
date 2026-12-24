@@ -26,7 +26,8 @@ async function loadGlobal(){
   if(row)globalSummary={average:+row.average_stars||0,count:+row.total_count||0};paint();
  }catch(e){/* التقييم العام لسه مش متفعل: بنعرض تقييم الجهاز بس من غير أرقام وهمية */}
 }
-async function submit(){
+var submitting=false;async function submit(){if(submitting)return;var stars=selected;submitting=true;var btn=$('ratingSend');if(btn)btn.disabled=true;try{await submitInner(stars)}finally{submitting=false;if(btn)btn.disabled=false}}
+async function submitInner(selected){
  var msg=$('ratingMsg'),comment=($('ratingComment').value||'').trim().slice(0,500);
  if(!selected){msg.textContent='اختار عدد النجوم الأول ⭐';return}
  var rating={stars:selected,comment:comment,at:new Date().toISOString()};var tgWin=window.open('about:blank','_blank');
