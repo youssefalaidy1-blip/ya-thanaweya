@@ -36,7 +36,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v52 · ','Version v52 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v53 · ','Version v53 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -50,7 +50,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=52';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=53';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>reject(new Error('load failed'));document.head.appendChild(sc)});
@@ -146,7 +146,7 @@ function ensureName(){
 function addPoints(points){const e=boardEntry(profile.name);e.points+=points;e.plays++;e.correct+=correctCount;e.answered+=answered;profile.totalPoints=e.points;saveProfile();renderPlayer();return e}
 const DIFFS=[['mixed','🎲 مختلط'],['easy','🟢 سهل ×1'],['medium','🟡 متوسط ×1.5'],['hard','🔴 صعب ×2']];
 function diffName(d){return LANG==='en'?{mixed:'🎲 Mixed',easy:'🟢 Easy ×1',medium:'🟡 Medium ×1.5',hard:'🔴 Hard ×2'}[d]:DIFFS.find(x=>x[0]===d)[1]}
-const CHAPTER_WEIGHTS={"arabic":[24,29,24,23],"english":[26,27,20,22,5],"physics":[22,17,16,13,20,12],"chemistry":[13,20,20,23,24],"biology":[13,15,44,6,11,11],"math":[22,22,21,35],"math-applied":[34,43,23],"history":[64,36],"geography":[26,25,26,23],"philosophy":[32,21,28,19],"psychology":[38,37,18,7],"geology":[31,37,14,8,10],"french":[60,40]};
+const CHAPTER_WEIGHTS={"arabic":[24,28,25,23],"english":[24,25,20,21,10],"physics":[21,17,16,14,19,13],"chemistry":[15,20,20,22,23],"biology":[13,15,40,9,11,12],"math":[23,23,22,32],"math-applied":[33,41,26],"history":[62,38],"geography":[26,25,25,24],"geology":[29,35,15,10,11],"philosophy":[29,22,27,22],"psychology":[36,36,18,10],"french":[58,42]};
 const EXAM_SPECS={arabic:[50,180],english:[37,180],physics:[46,180],chemistry:[46,180],biology:[46,180],math:[20,120],'math-applied':[20,120],history:[46,180],geography:[46,180],philosophy:[46,180],psychology:[46,180],geology:[46,180],french:[37,120]};
 let mastery={};try{mastery=JSON.parse(localStorage.getItem('yaThanaweyaMastery')||'{}')}catch(e){}
 function recordMastery(q,ok){try{const sid=baseCur.id,ci=(q._chapter==null?0:q._chapter);mastery[sid]=mastery[sid]||{};const m=mastery[sid][ci]=mastery[sid][ci]||{a:0,c:0};m.a++;if(ok)m.c++;localStorage.setItem('yaThanaweyaMastery',JSON.stringify(mastery))}catch(e){}}
@@ -189,7 +189,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v52 · ','Version v52 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v53 · ','Version v53 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
