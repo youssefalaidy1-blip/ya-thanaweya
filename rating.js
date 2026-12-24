@@ -29,16 +29,16 @@ async function loadGlobal(){
 async function submit(){
  var msg=$('ratingMsg'),comment=($('ratingComment').value||'').trim().slice(0,500);
  if(!selected){msg.textContent='اختار عدد النجوم الأول ⭐';return}
- var rating={stars:selected,comment:comment,at:new Date().toISOString()};
+ var rating={stars:selected,comment:comment,at:new Date().toISOString()};var tgWin=window.open('about:blank','_blank');
  try{localStorage.setItem('yaThanaweyaRating',JSON.stringify(rating))}catch(e){}
  var savedGlobal=false;
  try{var t=await token();if(t){var rows=await rpc('submit_thanaweya_rating',{p_token:t,p_stars:selected,p_comment:comment});var row=Array.isArray(rows)?rows[0]:rows;
   if(row){globalSummary={average:+row.average_stars||0,count:+row.total_count||0};savedGlobal=true}}}catch(e){}
  paint();
  var text='السلام عليكم ورحمة الله وبركاته يا يوسف، أنا طالب في موقع YA ثانوية عامة وبقيّم الموقع: '+'⭐'.repeat(selected)+' ('+selected+' من 5)'+(comment?'\nتعليقي: '+comment:'');
- try{if(navigator.clipboard)navigator.clipboard.writeText(text)}catch(e){}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(function(){})}catch(e){}
  msg.textContent=savedGlobal?'شكرًا يا بطل ❤️ تقييمك اتسجل، وهيفتح تيليجرام تبعتهولي كمان.':'شكرًا يا بطل ❤️ تقييمك اتحفظ على جهازك، وهيفتح تيليجرام — دوس إرسال عشان يوصلني.';
- window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank','noopener');
+ var tgUrl='https://t.me/youssef_alaidy?text='+encodeURIComponent(text);if(tgWin){tgWin.opener=null;tgWin.location.href=tgUrl}else{msg.textContent+=' دوس هنا عشان تبعته: '+tgUrl}
 }
 document.addEventListener('DOMContentLoaded',function(){
  var box=$('ratingStars');if(!box)return;
