@@ -34,10 +34,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=62">
-<link rel="stylesheet" href="vendor/katex/katex.min.css?v=62">
-<link rel="stylesheet" href="math-format.css?v=62">
-<link rel="stylesheet" href="rating.css?v=62">
+<link rel="stylesheet" href="style.css?v=63">
+<link rel="stylesheet" href="vendor/katex/katex.min.css?v=63">
+<link rel="stylesheet" href="math-format.css?v=63">
+<link rel="stylesheet" href="rating.css?v=63">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -219,7 +219,7 @@
 <section id="quizView" class="hidden">
 <button class="btn ghost" data-i18n="exit" onclick="exitQuiz()" style="width:auto">⬅ خروج</button>
 <button class="btn ghost" onclick="cancelRound()" style="width:auto">✖ إلغاء الجولة وابدأ جديد</button>
-<div class="hud" aria-live="polite"><span id="hudMode"></span><span id="hudQ"></span><span id="hudScore"></span><span id="hudHearts"></span><span id="hudStreak"></span><span id="hudTimer" style="margin-inline-start:auto"></span></div>
+<div class="hud" aria-live="polite"><span id="hudMode"></span><span id="hudQ"></span><span id="hudScore"></span><span id="hudHearts"></span><span id="hudStreak"></span><span id="hudTimer" aria-live="off" style="margin-inline-start:auto"></span></div>
 <div class="progress" role="progressbar" aria-label="تقدم الأسئلة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgWrap"><i id="qProg"></i></div>
 <div class="q">
 <div id="labBox" class="lab hidden">
@@ -295,10 +295,10 @@
 <h3 data-i18n="installTitle">📲 تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=62"></script>
-<script src="vendor/katex/katex.min.js?v=62"></script>
-<script src="math-format.js?v=62"></script>
-<script src="app.js?v=62"></script>
-<script src="rating.js?v=62"></script>
+<script src="questions.js?v=63"></script>
+<script src="vendor/katex/katex.min.js?v=63"></script>
+<script src="math-format.js?v=63"></script>
+<script src="app.js?v=63"></script>
+<script src="rating.js?v=63"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v62 · ','Version v62 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v63 · ','Version v63 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -50,7 +50,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=62';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=63';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){delete _qLoading[sub.id];reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>{delete _qLoading[sub.id];reject(new Error('load failed'))};document.head.appendChild(sc)});
@@ -165,7 +165,7 @@ function renderMastery(){const el=$('masteryBoard');if(!el||!baseCur)return;
 function diffLabel(d){return d==='hard'?'🔴 صعب':'🟡 متوسط'}
 function diffMult(q){return q._diff==='hard'?2:1.5}
 function filteredQuestions(){if(!baseCur)return[];const d=(selectedDiff==='hard'&&hardUnlocked(baseCur))?'hard':'medium';return baseCur.questions.filter(q=>(selectedChapter<0||q._chapter===selectedChapter)&&q._diff===d)}
-function renderSubjectControls(){if(!baseCur)return;renderPlayer();renderResumeBanner();
+function renderSubjectControls(){if(!baseCur)return;['examBtn','quickBtn','review20Btn','printBtn','challengeBtn'].forEach(x=>{const el=$(x);if(el)el.disabled=false});renderPlayer();renderResumeBanner();
  if(selectedDiff==='hard'&&!hardUnlocked(baseCur))selectedDiff='medium';const allCount=baseCur.questions.filter(q=>q._diff===selectedDiff).length;
  let html=`<button aria-pressed="${selectedChapter<0}" class="chapterBtn ${selectedChapter<0?'on':''}" onclick="selectChapter(-1)"><b>📖 ${tr('المادة كلها','Whole subject')}</b><span>${allCount} ${tr('سؤال بالصعوبة المختارة','questions at this difficulty')}</span></button>`;
  html+=baseCur.chapters.map((name,i)=>{const n=baseCur.questions.filter(q=>q._chapter===i&&q._diff===selectedDiff).length;
@@ -197,7 +197,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v62 · ','Version v62 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v63 · ','Version v63 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -209,7 +209,7 @@ function renderHome(){
 }
 function show(id){['home','subjectView','quizView','resultView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 function goHome(){clearInterval(timer);examMode=false;document.title='YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy';try{history.replaceState(null,'','#')}catch(e){}show('home');renderHome();if(window.__maybeFeedback)setTimeout(window.__maybeFeedback,600)}
-let _openReq=0;async function openSubject(id,keepSel,skipRecord){const _req=++_openReq;clearInterval(timer);baseCur=DATA.find(s=>s.id===id);cur=baseCur;if(!cur)return;if(!keepSel){selectedChapter=-1;selectedDiff='medium'}try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);if(!skipRecord)recordOpen(id);$('subTitle').textContent=cur.icon+' '+subjName(cur);$('subDesc').textContent=tr('بجهز الأسئلة…','Loading questions…');if(challenge&&challenge.subjectId!==id){challenge=null;const cn=$('challengeNote');if(cn)cn.textContent=''}['chapterGrid','diffRow','summaries'].forEach(x=>{const el=$(x);if(el)el.innerHTML=''});show('subjectView');renderResumeBanner();try{await loadQuestions(cur)}catch(e){if(_req!==_openReq)return;$('subDesc').textContent=tr('مش قادر أحمّل أسئلة المادة، جرّب تاني وانت أونلاين.','Could not load questions, try again online.');return}if(_req!==_openReq)return;$('subDesc').textContent=subjDesc(cur)+' ('+cur.questions.length+' '+tr('سؤال','questions')+' · '+cur.chapters.length+' '+tr('أبواب','chapters')+')';
+let _openReq=0;async function openSubject(id,keepSel,skipRecord){const _req=++_openReq;clearInterval(timer);baseCur=DATA.find(s=>s.id===id);cur=baseCur;if(!cur)return;if(!keepSel){selectedChapter=-1;selectedDiff='medium'}try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);if(!skipRecord)recordOpen(id);$('subTitle').textContent=cur.icon+' '+subjName(cur);$('subDesc').textContent=tr('بجهز الأسئلة…','Loading questions…');if(challenge&&challenge.subjectId!==id){challenge=null;const cn=$('challengeNote');if(cn)cn.textContent=''}['chapterGrid','diffRow','summaries','diffNote','heartsNote','masteryBoard'].forEach(x=>{const el=$(x);if(el)el.innerHTML=''});['startBtn','examBtn','quickBtn','review20Btn','printBtn','challengeBtn'].forEach(x=>{const el=$(x);if(el)el.disabled=true});const ht=$('heartsToggle');if(ht)ht.checked=false;show('subjectView');renderResumeBanner();try{await loadQuestions(cur)}catch(e){if(_req!==_openReq)return;$('subDesc').textContent=tr('مش قادر أحمّل أسئلة المادة، جرّب تاني وانت أونلاين.','Could not load questions, try again online.');return}if(_req!==_openReq)return;$('subDesc').textContent=subjDesc(cur)+' ('+cur.questions.length+' '+tr('سؤال','questions')+' · '+cur.chapters.length+' '+tr('أبواب','chapters')+')';
  $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${tr('باب','Chapter')} ${i+1}: ${baseCur.chapters[i]||s[0]}</summary><ul>${s[1].map(p=>`<li>${fmtMath(esc(p))}</li>`).join('')}</ul></details>`).join('');
  document.title='امتحانات تالتة ثانوي '+cur.name+' | YA ثانوية عامة';
  const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content','أنا جهزت لك امتحانات تالتة ثانوي '+cur.name+' وملخصات وأسئلة بشرح بسيط وامتحان بنمط الوزارة ومراجعة أخطاء.');
@@ -433,7 +433,7 @@ function finish(){
 }
 $('retryBtn').onclick=()=>{if(!mistakes.length)return;clearRound();examMode=false;heartsLimit=false;challenge=null;const qs=mistakes.map(m=>m.ref);cur=Object.assign({},baseCur,{questions:qs});modeLabel='🔁 مراجعة الغلطات';isRetry=true;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];roundPhase='open';lastChoice=null;show('quizView');renderQ()};
 $('shareBtn').onclick=async()=>{const cl=$('challengeLink');const t=challenge&&cl&&cl.value?`${profile.name} جاب ${correctCount} من ${cur.questions.length} في تحدي ${cur.name} 🏆 تقدر تعديه؟ العب نفس الـ10 أسئلة: ${cl.value}`:`${profile.name} جاوب ${countPhrase(answered)} من أصل ${countPhrase(cur.questions.length)} في ${cur.name}، الصح ${correctCount} (${modeLabel}) وجمع ${score} نقطة على YA ثانوية عامة 🎮 ${location.href}`;
- if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{await navigator.clipboard.writeText(t);alert('اتنسخت النتيجة، ابعتها لصحابك')}};
+ if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(t);alert('اتنسخت النتيجة، ابعتها لصحابك')}catch(e){prompt('انسخ النتيجة دي وابعتها لصحابك:',t)}}else prompt('انسخ النتيجة دي وابعتها لصحابك:',t)};
 function reportProblem(btn){
  let ctx='';
  try{
@@ -470,11 +470,11 @@ function renderResumeBanner(st){if(st===undefined)st=readRound();
  const els=[$('resumeBanner'),$('resumeBannerSubject')].filter(Boolean);if(!els.length)return;
  if(!st){els.forEach(el=>{el.classList.add('hidden');el.innerHTML=''});return}
  const sub=DATA.find(s=>s.id===st.subjectId);
- const html='<b>▶️ عندك جولة لسه مخلصتش — كمّلها من مكانك</b><br>'+esc(sub?sub.name:'')+' · '+esc(st.modeLabel||'')+' · سؤال '+Math.min((st.qi||0)+1,st.qIndices.length)+' / '+st.qIndices.length+' · ⭐ '+(st.score||0)+' نقطة<div class="resumeBtns"><button class="btn" onclick="resumeRound()">▶️ كمّل الجولة</button><button class="btn ghost" onclick="cancelRound()">✖ إلغاء الجولة وابدأ جديد</button></div>';
+ const html='<b>▶️ عندك جولة لسه مخلصتش — كمّلها من مكانك</b><br>'+esc(sub?sub.name:'')+' · '+esc(st.modeLabel||'')+' · سؤال '+Math.min((st.qi||0)+1,st.qIndices.length)+' / '+st.qIndices.length+' · ⭐ '+(st.score||0)+' نقطة<div class="resumeBtns"><button class="btn" onclick="resumeRound()">▶️ كمّل الجولة</button><button class="btn ghost" onclick="cancelRound(true)">✖ إلغاء الجولة وابدأ جديد</button></div>';
  els.forEach(el=>{el.classList.remove('hidden');el.innerHTML=html})}
 async function resumeRound(){const st=readRound();if(!st){renderResumeBanner(null);return false}
  baseCur=DATA.find(s=>s.id===st.subjectId);
- try{await loadQuestions(baseCur)}catch(e){return false}
+ try{await loadQuestions(baseCur)}catch(e){alert('مش قادر أحمّل أسئلة الجولة، جرّب تاني وانت أونلاين.');return false}
  if(st.qIndices.some(i=>i<0||i>=baseCur.questions.length)){clearRound();return false}
  cur=Object.assign({},baseCur,{questions:st.qIndices.map(i=>baseCur.questions[i])});
  qi=Math.min(Math.max(0,st.qi||0),cur.questions.length-1);score=st.score||0;hearts=st.hearts==null?3:st.hearts;heartsLimit=!!st.heartsLimit;streak=st.streak||0;answered=st.answered||0;correctCount=st.correctCount||0;
@@ -482,17 +482,19 @@ async function resumeRound(){const st=readRound();if(!st){renderResumeBanner(nul
  modeLabel=st.modeLabel||'';examMode=!!st.examMode;examEnd=st.examEnd||0;examTotalSec=st.examTotalSec||0;challenge=st.challenge||null;isRetry=!!st.isRetry;
  selectedChapter=st.selectedChapter==null?-1:st.selectedChapter;selectedDiff=st.selectedDiff==='hard'?'hard':'medium';qTimes=st.qTimes||[];sessionPointsAdded=!!st.sessionPointsAdded;
  roundPhase=st.phase||'open';lastChoice=st.lastChoice;hintUsed=!!st.hintUsed;
- restoringRound=true;show('quizView');if(examMode&&examEnd&&Date.now()>=examEnd){finish();return true}renderQ();restoringRound=false;
+ restoringRound=true;show('quizView');if(examMode&&examEnd&&Date.now()>=examEnd){restoringRound=false;finish();return true}renderQ();restoringRound=false;
  {const box=$('essayBox');if(box&&st.essayText){box.value=st.essayText;essayInput()}}
  if(roundPhase==='essayShown'){window._essayShown=false;showEssay()}
  else if(roundPhase==='feedback'){locked=true;clearInterval(timer);
   document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const orig=+b.dataset.orig;const q=cur.questions[qi];if(orig===q[2])b.classList.add('correct');if(orig===lastChoice&&lastChoice!==q[2])b.classList.add('wrong')});
   const f=$('feedback');if(st.feedbackHTML){f.innerHTML=st.feedbackHTML;f.className=st.feedbackClass||'feedback'}
+  {const q=cur.questions[qi];if(q[5]){const ok=lastChoice===q[2];$('labBox').classList.add(ok?'success':'fail');$('labMsg').innerHTML=ok?'✅ التجربة نجحت! شوف الناتج:':'💨 التجربة باظت! الاختيار ده غلط، والناتج الصح:';const le=$('labEq');if(q[5]){le.innerHTML=fmtMath(esc(q[5]));le.classList.remove('hidden')}}}
   $('hintBtn').classList.add('hidden');const nb=$('nextBtn');nb.classList.remove('hidden');
   nb.textContent=((heartsLimit&&hearts<=0)||qi>=cur.questions.length-1)?'شوف النتيجة 🏁':'التالي ⬅';updateHud()}
- else if(hintUsed){const q=cur.questions[qi];$('hint').textContent='💡 '+(q[4]||'فكر في الفكرة الأساسية.');$('hint').classList.remove('hidden');const hb=$('hintBtn');hb.disabled=true;hb.textContent='💡 استخدمت التلميح'}
+ else if(hintUsed){const q=cur.questions[qi];$('hint').innerHTML='💡 '+fmtMath(esc(q[4]||'فكر في الفكرة الأساسية.'));$('hint').classList.remove('hidden');const hb=$('hintBtn');hb.disabled=true;hb.textContent='💡 استخدمت التلميح'}
  saveRound();return true}
-function cancelRound(){clearInterval(timer);clearRound();examMode=false;challenge=null;roundPhase='open';lastChoice=null;
+function cancelRound(fromBanner){clearInterval(timer);clearRound();examMode=false;challenge=null;roundPhase='open';lastChoice=null;
+ if(fromBanner){renderResumeBanner(null);return}
  if(baseCur&&DATA.some(s=>s.id===baseCur.id))openSubject(baseCur.id,true,true);else goHome()}
 function exitQuiz(){clearInterval(timer);saveRound();show('home');renderHome();renderResumeBanner()}
 
@@ -531,8 +533,8 @@ async function toggleReminder(){const st=reminderState();
  try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync)await reg.periodicSync.register('ya-study-reminder',{minInterval:24*60*60*1000})}catch(e){}
  sendStudyReminder(true)}
 function checkReminder(){const st=reminderState();if(!st.enabled||!st.time)return;
- const now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),today=now.toISOString().slice(0,10);
- if(hh===st.time&&st.last!==today){st.last=today;saveReminder(st);sendStudyReminder(false)}}
+ const now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+ if(hh>=st.time&&st.last!==today){st.last=today;saveReminder(st);sendStudyReminder(false)}}
 document.addEventListener('DOMContentLoaded',()=>{const t=$('reminderTime');if(t)t.addEventListener('change',()=>{const st=reminderState();st.time=t.value;st.last='';saveReminder(st);renderReminder()});renderReminder();checkReminder();setInterval(checkReminder,30000)});
 
 /* PWA install */

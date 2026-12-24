@@ -18,7 +18,8 @@ async function token(){
  return Array.from(new Uint8Array(buf)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
 }
 async function rpc(name,body){
- var r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+ var ctl=('AbortController' in window)?new AbortController():null;var to=ctl?setTimeout(function(){ctl.abort()},8000):null;
+ try{var r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:ctl?ctl.signal:undefined})}finally{if(to)clearTimeout(to)}
  if(!r.ok)throw new Error('rpc '+r.status);return r.json();
 }
 async function loadGlobal(){
@@ -39,7 +40,7 @@ async function submitInner(selected){
  var text='السلام عليكم ورحمة الله وبركاته يا يوسف، أنا طالب في موقع YA ثانوية عامة وبقيّم الموقع: '+'⭐'.repeat(selected)+' ('+selected+' من 5)'+(comment?'\nتعليقي: '+comment:'');
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(function(){})}catch(e){}
  msg.textContent=savedGlobal?'شكرًا يا بطل ❤️ تقييمك اتسجل، وهيفتح تيليجرام تبعتهولي كمان.':'شكرًا يا بطل ❤️ تقييمك اتحفظ على جهازك، وهيفتح تيليجرام — دوس إرسال عشان يوصلني.';
- var tgUrl='https://t.me/youssef_alaidy?text='+encodeURIComponent(text);if(tgWin){tgWin.opener=null;tgWin.location.href=tgUrl}else{msg.textContent+=' دوس هنا عشان تبعته: '+tgUrl}
+ var tgUrl='https://t.me/youssef_alaidy?text='+encodeURIComponent(text);if(tgWin){tgWin.opener=null;tgWin.location.href=tgUrl}else{msg.innerHTML+=' <a href="'+tgUrl+'" target="_blank" rel="noopener">دوس هنا عشان تبعته على تيليجرام</a>'}
 }
 document.addEventListener('DOMContentLoaded',function(){
  var box=$('ratingStars');if(!box)return;
