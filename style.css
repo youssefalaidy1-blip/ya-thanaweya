@@ -176,3 +176,5 @@ a{color:#ff8a8a}
 .summaryTable th{background:#26263a;color:#ffd166}
 .summaryTable tbody tr:nth-child(even){background:#171724}
 @media(max-width:560px){.summaryTable{min-width:460px;font-size:.9em}.summaryTable th,.summaryTable td{padding:7px 8px}}
+
+#diffRow button:disabled{opacity:.55;cursor:not-allowed}
