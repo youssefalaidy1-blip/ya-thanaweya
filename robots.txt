@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://youssefalaidy1-blip.github.io/ya-thanaweya/sitemap.xml
