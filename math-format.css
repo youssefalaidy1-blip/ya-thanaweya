@@ -1,4 +1,7 @@
-/* تنسيق الرياضيات: القسمة كسر مكدّس بسطر أفقي، بسط فوق ومقام تحت، محاذاة في نص السطر */
+/* تنسيق الرياضيات: KaTeX محلي بيرسم المسائل زي الكتاب، والقديم احتياطي */
+.math-tex{display:inline-block;vertical-align:middle;margin:0 .18em;unicode-bidi:isolate;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.12em 0}
+.math-tex .katex{font-size:1.12em;line-height:1.5}
+.math-tex .katex .text{font-family:inherit}
 .frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 .22em;line-height:1.25;font-size:.95em;unicode-bidi:isolate;text-align:center}
 .frac-n{display:block;padding:0 .38em .06em;border-bottom:1.6px solid currentColor;min-width:.9em}
 .frac-d{display:block;padding:.06em .38em 0;min-width:.9em}
@@ -8,3 +11,5 @@
 #qText,.opt,.feedback,.model,.mistakeCard,#summaries li,#labEq{overflow-wrap:break-word;line-height:1.9}
 #qText sup,.opt sup,.feedback sup,.model sup,.mistakeCard sup,#summaries sup{font-size:.68em;line-height:0}
 #qText sub,.opt sub,.feedback sub,.model sub,.mistakeCard sub,#summaries sub{font-size:.68em;line-height:0}
+.math-tex .katex{direction:ltr;unicode-bidi:isolate}
+.math-tex .katex .text{direction:rtl;unicode-bidi:isolate}

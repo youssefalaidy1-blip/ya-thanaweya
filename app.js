@@ -36,7 +36,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
  document.title=tr('YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy','YA Thanaweya | 3rd Secondary Summaries & Questions — Youssef Alaidy');
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v45 · ','Version v45 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v46 · ','Version v46 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr('📴 انت أوفلاين، نقطك محفوظة على جهازك','📴 You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -189,7 +189,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v45 · ','Version v45 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v46 · ','Version v46 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -202,7 +202,7 @@ function renderHome(){
 function show(id){['home','subjectView','quizView','resultView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 function goHome(){clearInterval(timer);examMode=false;document.title='YA ثانوية عامة | ملخصات وأسئلة تالتة ثانوي — Youssef Alaidy';try{history.replaceState(null,'','#')}catch(e){}show('home');renderHome();if(window.__maybeFeedback)setTimeout(window.__maybeFeedback,600)}
 async function openSubject(id,keepSel,skipRecord){clearInterval(timer);baseCur=DATA.find(s=>s.id===id);cur=baseCur;if(!cur)return;if(!keepSel){selectedChapter=-1;selectedDiff='mixed'}try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);if(!skipRecord)recordOpen(id);$('subTitle').textContent=cur.icon+' '+subjName(cur);$('subDesc').textContent=tr('بجهز الأسئلة…','Loading questions…');show('subjectView');renderResumeBanner();try{await loadQuestions(cur)}catch(e){$('subDesc').textContent=tr('مش قادر أحمّل أسئلة المادة، جرّب تاني وانت أونلاين.','Could not load questions, try again online.');return}$('subDesc').textContent=subjDesc(cur)+' ('+cur.questions.length+' '+tr('سؤال','questions')+' · '+cur.chapters.length+' '+tr('أبواب','chapters')+')';
- $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${tr('باب','Chapter')} ${i+1}: ${baseCur.chapters[i]||s[0]}</summary><ul>${s[1].map(p=>`<li>${p.indexOf('<')>=0?p:fmtMath(esc(p))}</li>`).join('')}</ul></details>`).join('');
+ $('summaries').innerHTML=cur.summaries.map((s,i)=>`<details ${i===0?'open':''}><summary>${tr('باب','Chapter')} ${i+1}: ${baseCur.chapters[i]||s[0]}</summary><ul>${s[1].map(p=>`<li>${fmtMath(esc(p))}</li>`).join('')}</ul></details>`).join('');
  document.title='امتحانات تالتة ثانوي '+cur.name+' | YA ثانوية عامة';
  const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content','أنا جهزت لك امتحانات تالتة ثانوي '+cur.name+' وملخصات وأسئلة بشرح بسيط وامتحان بنمط الوزارة ومراجعة أخطاء.');
  renderSubjectControls()}
@@ -242,10 +242,10 @@ $('printBtn').onclick=()=>{const pool=filteredQuestions();if(!pool.length){alert
  const chapterName=selectedChapter<0?'المادة كلها':'باب '+(selectedChapter+1)+': '+baseCur.chapters[selectedChapter];
  const sel=chapterName+' · '+diffName(selectedDiff)+' · '+qs.length+' سؤال';
  const body=qs.map((q,i)=>q[6]==='essay'
-  ?'<div class="q"><b>'+(i+1)+'. '+esc(q[0])+'</b><div class="lines"><span></span><span></span><span></span><span></span></div></div>'
-  :'<div class="q"><b>'+(i+1)+'. '+esc(q[0])+'</b>'+q[1].map((o,pos)=>'<div class="opt">'+'أبجد'[pos]+'. '+esc(o)+'</div>').join('')+'</div>').join('');
- const key=qs.map((q,i)=>'<div class="q"><b>'+(i+1)+'.</b> '+(q[6]==='essay'?fmtMath(esc(modelText(q))):esc(q[1][q[2]])+' — '+esc(q[3]))+'</div>').join('');
- w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسئلة '+esc(baseCur.name)+' — YA ثانوية عامة</title><style>body{font-family:sans-serif;line-height:1.9;padding:24px;color:#111}h1{font-size:20px}.sub{color:#444}.q{margin:14px 0;break-inside:avoid;page-break-inside:avoid}.opt{margin-inline-start:18px}.lines span{display:block;border-bottom:1px solid #999;height:30px}.key{break-before:page;page-break-before:always}button{font-size:16px;padding:10px 18px}@media print{button{display:none}body{padding:0}}@page{margin:16mm}</style></head><body><h1>أنا جهزت لك أسئلة '+esc(baseCur.name)+' — تالتة ثانوي</h1><p class="sub">'+esc(sel)+'</p>'+body+'<div class="key"><h1>نموذج الإجابة</h1>'+key+'</div><button onclick="window.print()">اطبع / احفظ PDF</button></body></html>');
+  ?'<div class="q"><b>'+(i+1)+'. '+fmtMath(esc(q[0]))+'</b><div class="lines"><span></span><span></span><span></span><span></span></div></div>'
+  :'<div class="q"><b>'+(i+1)+'. '+fmtMath(esc(q[0]))+'</b>'+q[1].map((o,pos)=>'<div class="opt">'+'أبجد'[pos]+'. '+fmtMath(esc(o))+'</div>').join('')+'</div>').join('');
+ const key=qs.map((q,i)=>'<div class="q"><b>'+(i+1)+'.</b> '+(q[6]==='essay'?fmtMath(esc(modelText(q))):fmtMath(esc(q[1][q[2]]))+' — '+fmtMath(esc(q[3])))+'</div>').join('');
+ w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسئلة '+esc(baseCur.name)+' — YA ثانوية عامة</title><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'vendor/katex/katex.min.css"><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'math-format.css"><style>body{font-family:sans-serif;line-height:1.9;padding:24px;color:#111}h1{font-size:20px}.sub{color:#444}.q{margin:14px 0;break-inside:avoid;page-break-inside:avoid}.opt{margin-inline-start:18px}.lines span{display:block;border-bottom:1px solid #999;height:30px}.key{break-before:page;page-break-before:always}button{font-size:16px;padding:10px 18px}@media print{button{display:none}body{padding:0}}@page{margin:16mm}</style></head><body><h1>أنا جهزت لك أسئلة '+esc(baseCur.name)+' — تالتة ثانوي</h1><p class="sub">'+esc(sel)+'</p>'+body+'<div class="key"><h1>نموذج الإجابة</h1>'+key+'</div><button onclick="window.print()">اطبع / احفظ PDF</button></body></html>');
  w.document.close();try{w.focus()}catch(e){}};
 function renderQ(){
  qStart=Date.now();
@@ -398,7 +398,7 @@ function answer(i){
   makeBubbles(ok?26:4,ok)}
  const f=$('feedback');f.className='feedback '+(ok?'ok':'no');
  const others=q[1].filter((o,idx)=>idx!==q[2]);
- f.innerHTML=(ok?'✅ إجابة صح! ':'❌ غلط. ')+'<b>الإجابة الصح:</b> '+fmtMath(esc(q[1][q[2]]))+'<br><b>ليه دي صح؟</b> '+fmtMath(esc(q[3]))+'<br><b>ليه الباقي غلط؟</b> لأن ('+others.map(o=>fmtMath(esc(o))).join(' / ')+') لا تحقق شرط السؤال ولا تتفق مع الشرح اللي فوق.'+(heartsLimit?`<br>قلوب باقية: ${hearts}`:'<br>♾️ مفيش حد قلوب في المراجعة دي، كمّل للآخر.');
+ f.innerHTML=(ok?'✅ إجابة صح! ':'❌ غلط. ')+'<b>الإجابة الصح:</b> '+fmtMath(esc(q[1][q[2]]))+'<br><b>ليه دي صح؟</b> '+fmtMath(esc(q[3]))+'<br><b>ليه الباقي غلط؟</b> لأن ('+others.map(o=>fmtMath(fmtMath(esc(o)))).join(' / ')+') لا تحقق شرط السؤال ولا تتفق مع الشرح اللي فوق.'+(heartsLimit?`<br>قلوب باقية: ${hearts}`:'<br>♾️ مفيش حد قلوب في المراجعة دي، كمّل للآخر.');
  updateHud();
  $('hintBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');
  $('nextBtn').textContent=((heartsLimit&&hearts<=0)||qi>=cur.questions.length-1)?tr('شوف النتيجة 🏁','See result 🏁'):tr('التالي ⬅','Next ⬅');
