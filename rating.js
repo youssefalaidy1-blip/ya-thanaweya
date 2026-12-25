@@ -8,7 +8,7 @@ function paint(){
  var s=$('ratingSummary');if(!s)return;
  {var r=localRating();s.textContent=r?('تقييمك على الجهاز ده: '+r.stars+' من 5 · تقييم واحد'):'لسه مفيش تقييم ظاهر هنا — كن أول واحد يقيّم الموقع'}
 }
-var submitting=false;async function submit(){if(submitting)return;var stars=selected;submitting=true;var btn=$('ratingSend');if(btn)btn.disabled=true;try{await submitInner(stars)}finally{submitting=false;if(btn)btn.disabled=false}}
+var submitting=false,lastSubmit=0;async function submit(){if(submitting||Date.now()-lastSubmit<3000)return;var stars=selected;submitting=true;var btn=$('ratingSend');if(btn)btn.disabled=true;try{await submitInner(stars);if(stars)lastSubmit=Date.now()}finally{submitting=false;if(btn)setTimeout(function(){btn.disabled=false},stars?3000:0)}}
 async function submitInner(selected){
  var msg=$('ratingMsg'),comment=($('ratingComment').value||'').trim().slice(0,500);
  if(!selected){msg.textContent='اختار عدد النجوم الأول';return}
