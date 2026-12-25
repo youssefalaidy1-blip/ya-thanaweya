@@ -1,7 +1,7 @@
-.ratingCard{margin:18px 0;padding:20px;border:1px solid #7f1d2d;border-radius:18px;background:linear-gradient(145deg,#1c1015,#111827);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.ratingCard h2{margin:0 0 6px;font-size:1.45rem}.ratingSummary{font-size:1.15rem;font-weight:900;color:#fbbf24;margin:8px 0}
-.ratingStars{display:flex;justify-content:center;gap:6px;direction:ltr;margin:12px 0}.ratingStars button{font-size:2.35rem;line-height:1;background:none;border:0;color:#6b7280;cursor:pointer;padding:4px;transition:.15s}
-.ratingStars button.on,.ratingStars button:hover,.ratingStars button:focus-visible{color:#fbbf24;transform:scale(1.12)}
-.ratingCard textarea{width:100%;box-sizing:border-box;min-height:78px;border-radius:12px;border:1px solid #4b5563;background:#0b0b0f;color:#fff;padding:12px;font:inherit;resize:vertical}
-.ratingActions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.ratingNote{color:#c9c9d4;line-height:1.7;font-size:.92rem}
-#ratingMsg{font-weight:800;color:#86efac;min-height:1.5em}
+.ratingCard{margin:18px 0;padding:20px;border:1px solid #b9d2ef;border-radius:18px;background:linear-gradient(145deg,#ffffff,#eaf3ff);text-align:center;box-shadow:0 10px 30px rgba(11,99,206,.12)}
+.ratingCard h2{margin:0 0 6px;font-size:1.45rem}.ratingSummary{font-size:1.15rem;font-weight:900;color:#d97706;margin:8px 0}
+.ratingStars{display:flex;justify-content:center;gap:6px;direction:ltr;margin:12px 0}.ratingStars button{font-size:2.35rem;line-height:1;background:none;border:0;color:#9db8d6;cursor:pointer;padding:4px;transition:.15s}
+.ratingStars button.on,.ratingStars button:hover,.ratingStars button:focus-visible{color:#d97706;transform:scale(1.12)}
+.ratingCard textarea{width:100%;box-sizing:border-box;min-height:78px;border-radius:12px;border:1px solid #b9d2ef;background:#ffffff;color:#10233f;padding:12px;font:inherit;resize:vertical}
+.ratingActions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.ratingNote{color:#47617f;line-height:1.7;font-size:.92rem}
+#ratingMsg{font-weight:800;color:#11703c;min-height:1.5em}

@@ -6,18 +6,18 @@ function localRating(){try{return JSON.parse(localStorage.getItem('yaThanaweyaRa
 function paint(){
  document.querySelectorAll('#ratingStars button').forEach(function(b){var on=+b.dataset.star<=selected;b.classList.toggle('on',on);b.setAttribute('aria-checked',+b.dataset.star===selected?'true':'false')});
  var s=$('ratingSummary');if(!s)return;
- {var r=localRating();s.textContent=r?('⭐ تقييمك على الجهاز ده: '+r.stars+' من 5 · تقييم واحد'):'⭐ لسه مفيش تقييم ظاهر هنا — كن أول واحد يقيّم الموقع'}
+ {var r=localRating();s.textContent=r?('تقييمك على الجهاز ده: '+r.stars+' من 5 · تقييم واحد'):'لسه مفيش تقييم ظاهر هنا — كن أول واحد يقيّم الموقع'}
 }
 var submitting=false;async function submit(){if(submitting)return;var stars=selected;submitting=true;var btn=$('ratingSend');if(btn)btn.disabled=true;try{await submitInner(stars)}finally{submitting=false;if(btn)btn.disabled=false}}
 async function submitInner(selected){
  var msg=$('ratingMsg'),comment=($('ratingComment').value||'').trim().slice(0,500);
- if(!selected){msg.textContent='اختار عدد النجوم الأول ⭐';return}
+ if(!selected){msg.textContent='اختار عدد النجوم الأول';return}
  var rating={stars:selected,comment:comment,at:new Date().toISOString()};var tgWin=window.open('about:blank','_blank');
  try{localStorage.setItem('yaThanaweyaRating',JSON.stringify(rating))}catch(e){}
  paint();
- var text='السلام عليكم ورحمة الله وبركاته يا يوسف، أنا طالب في موقع YA ثانوية عامة وبقيّم الموقع: '+'⭐'.repeat(selected)+' ('+selected+' من 5)'+(comment?'\nتعليقي: '+comment:'');
+ var text='السلام عليكم ورحمة الله وبركاته يا يوسف، أنا طالب في موقع YA ثانوية عامة وبقيّم الموقع: '+'★'.repeat(selected)+' ('+selected+' من 5)'+(comment?'\nتعليقي: '+comment:'');
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(function(){})}catch(e){}
- msg.textContent='شكرًا يا بطل ❤️ تقييمك اتحفظ على جهازك، وهيفتح تيليجرام — دوس إرسال عشان يوصلني.';
+ msg.textContent='شكرًا يا بطل تقييمك اتحفظ على جهازك، وهيفتح تيليجرام — دوس إرسال عشان يوصلني.';
  var tgUrl='https://t.me/youssef_alaidy?text='+encodeURIComponent(text);if(tgWin){tgWin.opener=null;tgWin.location.href=tgUrl}else{msg.innerHTML+=' <a href="'+tgUrl+'" target="_blank" rel="noopener">دوس هنا عشان تبعته على تيليجرام</a>'}
 }
 document.addEventListener('DOMContentLoaded',function(){
