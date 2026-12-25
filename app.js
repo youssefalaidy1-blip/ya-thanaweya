@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=72;
+let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=73;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 /* الموقع عربي بس. */
@@ -35,7 +35,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr(' ثبّت التطبيق',' Install app');
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v72 · ','Version v72 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v73 · ','Version v73 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr(' انت أوفلاين، نقطك محفوظة على جهازك',' You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -197,7 +197,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v72 · ','Version v72 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v73 · ','Version v73 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -300,22 +300,20 @@ const ESSAY_RUBRIC=[
  ['تكوين الحيوانات المنوية وتكوين البويضات',[['الأنابيب المنوية','الانابيب المنوية'],['الخصية','الخصيه'],['أربع','اربع'],['المبيض'],['بويضة ناضجة واحدة','بويضه واحده'],['أجسام قطبية','اجسام قطبية'],['السيتوبلازم'],['أحادية','احاديه','الميوزي']]],
  ['الإخصاب المزدوج',[['حبة اللقاح','أنبوبة اللقاح','انبوبة اللقاح'],['نواتين ذكريتين','نواة ذكرية'],['البويضة'],['زيجوت','جنين'],['النواتين القطبيتين','النواه القطبيه'],['إندوسبرم','اندوسبرم'],['ثلاثي'],['بذرة','لبذرة','للبذرة'],['ثمرة','جدار المبيض']]],
  ['قارن بين التكاثر الجنسي واللاجنسي',[['مشيجين','أمشاج','امشاج'],['أبوين','ابوين'],['تنوع وراثي','تنوع'],['فرد واحد'],['دون اندماج','دون إخصاب','بدون إخصاب','لا إخصاب','دون أمشاج','أو إخصاب'],['يشبه الأم','يشبه الام','مطابق'],['سريع','سرعة'],['تكيف','تغير الظروف']]],
- ['أعرب',[['إن','ان'],['اسم إن','اسمها'],['منصوب','نصب'],['نعت','صفة','صفه'],['خبر إن','خبرها'],['مرفوع','رفع']]],
- ['الفرق بين كان وإن',[['كان','كان واخواتها'],['ترفع الاسم','اسمها مرفوع','الاسم مرفوع'],['تنصب الخبر','خبرها منصوب','الخبر منصوب'],['إن','ان'],['تنصب الاسم','اسمها منصوب','الاسم منصوب'],['ترفع الخبر','خبرها مرفوع','الخبر مرفوع']]],
- ['الفكرة الرئيسية',[['فقرة','النص','القطعة'],['جملة مفتاحية','الجملة الأساسية','العنوان الفرعي'],['يلخص','تلخيص','ألخص','اختصر','لخّص','لخص'],['فكرة','موضوع','عن ماذا','بيتكلم عن']]],
+ ['الفكرة الرئيسية',[['أقرأ الفقرة كاملة','اقرأ الفقرة كاملة','دون توقف'],['عن ماذا يتحدث','ماذا يريد إثباته','يريد إثباته'],['جملة مفتاحية','الجملة الأساسية'],['أول الفقرة أو آخرها','أول الفقرة','آخرها'],['ألخص','لخص','تلخيص','جملة قصيرة'],['باقي الجمل تخدمها','تخدمها']]],
  ['الإحياء والبعث',[['البارودي','شوقي','حافظ'],['محاكاة القدماء','تقليد القدماء','إحياء التراث','التراث'],['الديوان','العقاد','شكري','المازني'],['التجديد','الصدق','الوجدان','الذاتية'],['وحدة القصيدة','الوحدة العضوية','القصيدة العضوية']]],
- ['معنى كلمة',[['السياق','الجملة'],['قبلها','بعدها','حولها'],['بديل','بديلا','مرادف','مرادفا','استبدل'],['المعنى العام','يناسب','يلائم']]],
+ ['معنى كلمة',[['ما قبلها وما بعدها','قبلها وبعدها','حولها'],['لا أقف عند الكلمة وحدها','لا تقف عند الكلمة'],['بديل','مرادف','استبدل'],['يناسب السياق','يلائم السياق'],['المعنى العام'],['لا يفسد تركيب الجملة','لا يفسد']]],
  ['عناصر القصة القصيرة',[['شخصيات','شخصية'],['حدث','أحداث','حبكة'],['زمان','مكان'],['صراع','عقدة'],['نهاية','حل']]],
  ['همزة الوصل',[['الوصل','وصل'],['تنطق في البدء','أول الكلام','بدء الكلام'],['تسقط','لا تنطق'],['القطع','قطع'],['تنطق دائما','دائما','في البدء والوصل']]],
- ['الممنوع من الصرف',[['لا ينون','من غير تنوين','بدون تنوين'],['يجر بالفتحة','الجر بالفتحة'],['مساجد','مفاعل','صيغة منتهى الجموع'],['أل','الاضافة','الإضافة','يضاف','عُرّف','عرف','أُضيف','اضيف']]],
- ['technology wisely',[['technology','phone','internet','apps'],['plan','schedule','organize','time'],['social media','distraction','notifications'],['timer','breaks','limit']]],
- ['present perfect and past simple',[['past simple','past'],['present perfect','have','has'],['finished','specific time','yesterday'],['experience','result','just','already']]],
- ['inviting',[['dear','hello','hi'],['study together','revise together','study with me'],['friday','tomorrow','weekend'],['looking forward','see you','reply']]],
- ['Reading is the key',[['reading','books'],['vocabulary','words','language'],['memory','focus','knowledge'],['success','achieve','future']]],
+ ['الممنوع من الصرف',[['لا ينون','من غير تنوين','بدون تنوين'],['يجر بالفتحة','الجر بالفتحة'],['نيابة عن الكسرة'],['مساجد','صيغة منتهى الجموع'],['عرف بأل','بالألف واللام','معرف بأل'],['أضيف','الإضافة','مضاف'],['يجر بالكسرة']]],
+ ['technology wisely',[['plan','schedule','organize'],['short lessons','watch lessons','online questions','practise questions'],['social media'],['wasting hours','waste time','avoid'],['timer'],['breaks','taking breaks'],['useful servant','bad master','in short']]],
+ ['present perfect and past simple',[['past simple'],['finished','known past time','specific time'],['present perfect'],['experience','unfinished time','no exact time'],['yesterday','ago','last year'],['since','for','already','yet','ever']]],
+ ['inviting',[['dear'],['i hope you are well','hope you are well'],['study together','revise together'],['friday','tomorrow','weekend'],['bring your notes','past papers','revise physics'],['looking forward'],['best wishes','see you']]],
+ ['Reading is the key',[['knowledge'],['vocabulary'],['memory'],['understand questions faster','understand faster'],['writes better','write better'],['thinks more clearly','think clearly'],['therefore','in conclusion']]],
  ['التوازي لا على التوالي',[['التوازي','متوازية','بالتوازي'],['نفس الجهد','جهد واحد','220'],['مسار مستقل','دائرة مستقلة','كل جهاز لوحده','منفصل','مسارًا مستقلًا','مستقلًا'],['التوالي','متسلسلة','بالتوالي']]],
  ['المحرك الكهربي والدينامو',[['المحرك','موتور'],['ميكانيكية','حركة','دوران'],['الدينامو','مولد'],['الحث','كهرومغناطيسي','مجال مغناطيسي'],['فلمنج','اليد اليسرى','اليد اليمنى']]],
  ['تردده أقل من التردد الحرج',[['طاقة الفوتون','طاقة الضوء','الفوتون'],['التردد','تردد'],['دالة الشغل','طاقة الربط','اللازمة للخروج'],['الشدة','عدد الفوتونات','السطوع']]],
- ['قدرة سخان',[['التيار','أمبير','5'],['القدرة','واط','1100'],['الطاقة','2.2','كيلووات']]],
+ ['قدرة سخان',[['قانون أوم','التيار يساوي الجهد','220 على 44','220/44'],['5 أمبير','التيار 5','5a'],['القدرة تساوي الجهد في التيار','220 في 5','220×5'],['1100 واط','1100w','1.1 كيلووات'],['الطاقة تساوي القدرة في الزمن','الطاقة في ساعتين','القدرة في الزمن'],['2.2 كيلووات ساعة','2.2kwh']]],
  ['تميز عمليًا بين محلول كبريتات',[['كلوريد الباريوم','باريوم'],['راسب أبيض','راسب ابيض'],['كبريتات الباريوم','baso4'],['نترات الفضة','فضة'],['كلوريد الفضة','agcl']]],
  ['الخلية الجلفانية وخلية التحليل',[['جلفانية','جلفاني'],['تلقائي','من نفسه'],['تحليلية','تحليل كهربي','مصدر خارجي'],['أنود','القطب السالب','القطب الموجب'],['أكسدة','اكسدة'],['كاثود'],['اختزال']]],
  ['يزيل الإيثين لون ماء البروم',[['رابطة ثنائية','رابطه مزدوجة','مزدوجة'],['إضافة','اضافة','يضاف','يضيف'],['بروم','ماء البروم'],['إيثان','ايثان'],['مشبع','مشبعة']]],
