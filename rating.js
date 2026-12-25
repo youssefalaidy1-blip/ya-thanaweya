@@ -6,7 +6,7 @@ function localRating(){try{return JSON.parse(localStorage.getItem('yaThanaweyaRa
 function paint(){
  document.querySelectorAll('#ratingStars button').forEach(function(b){var on=+b.dataset.star<=selected;b.classList.toggle('on',on);b.setAttribute('aria-checked',+b.dataset.star===selected?'true':'false')});
  var s=$('ratingSummary');if(!s)return;
- {var r=localRating();s.textContent=r?('تقييمك على الجهاز ده: '+r.stars+' من 5 · تقييم واحد'):'لسه مفيش تقييم ظاهر هنا — كن أول واحد يقيّم الموقع'}
+ {var r=localRating();s.textContent=r?('تقييمك على الجهاز ده: '+r.stars+' من 5 · تقييم واحد'):'لسه مفيش تقييم محفوظ على الجهاز ده'}
 }
 var submitting=false,lastSubmit=0;async function submit(){if(submitting||Date.now()-lastSubmit<3000)return;var stars=selected;submitting=true;var btn=$('ratingSend');if(btn)btn.disabled=true;try{await submitInner(stars);if(stars)lastSubmit=Date.now()}finally{submitting=false;if(btn)setTimeout(function(){btn.disabled=false},stars?3000:0)}}
 async function submitInner(selected){
