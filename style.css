@@ -185,3 +185,25 @@ a{color:#075fc0}
 #hudHearts{color:#0b63ce;letter-spacing:2px}
 #resStars{color:#d97706;letter-spacing:4px}
 .feedbackIcon,.programmingIcon{display:none}
+
+
+/* v74: الملخصات كصفحات كتاب ملونة */
+.sumLegend{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.sumLegend span{font-size:.82rem;font-weight:800;border-radius:999px;padding:5px 11px;border:1px solid}
+details.bookPage{background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid #b9d2ef;border-inline-start:6px solid #0b63ce;border-radius:16px;padding:14px 16px 16px;margin:12px 0;box-shadow:0 8px 24px rgba(11,99,206,.09)}
+details.bookPage>summary{font-size:1.08rem;line-height:1.7;color:#075fc0;padding:4px 0 8px;border-bottom:2px solid #dbeafe}
+.bookChapter{display:inline-block;background:#0b63ce;color:#fff;border-radius:999px;padding:2px 11px;font-size:.85rem;margin-inline-end:6px;vertical-align:middle}
+.sumList{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.sumPoint{border:1px solid;border-radius:13px;padding:11px 13px 12px;line-height:1.95;color:#10233f}
+.sumPoint p{margin:3px 0 0;font-size:1rem}
+.sumTag{display:inline-block;font-size:.78rem;font-weight:900;border-radius:999px;padding:2px 10px;color:#fff}
+.sumTerm{color:#075fc0}
+.sum-def{background:#eaf3ff;border-color:#9ec5f2}.sum-def .sumTag{background:#0b63ce}.sumLegend .sum-def{color:#075fc0}
+.sum-law{background:#f0edff;border-color:#c4b5fd}.sum-law .sumTag{background:#6d28d9}.sum-law .sumTerm{color:#5b21b6}.sumLegend .sum-law{color:#5b21b6}
+.sum-example{background:#e9f9ef;border-color:#86d7a5}.sum-example .sumTag{background:#15803d}.sum-example .sumTerm{color:#166534}.sumLegend .sum-example{color:#166534}
+.sum-mistake{background:#fff3e6;border-color:#f2b27a}.sum-mistake .sumTag{background:#c2410c}.sum-mistake .sumTerm{color:#9a3412}.sumLegend .sum-mistake{color:#9a3412}
+.sum-method{background:#e6f7f7;border-color:#7fd1d1}.sum-method .sumTag{background:#0f766e}.sum-method .sumTerm{color:#115e59}.sumLegend .sum-method{color:#115e59}
+.sum-note{background:#fff8db;border-color:#ecd27a}.sum-note .sumTag{background:#a16207}.sum-note .sumTerm{color:#854d0e}.sumLegend .sum-note{color:#854d0e}
+.sum-explain{background:#f4f8ff;border-color:#c9dcf2}.sum-explain .sumTag{background:#47617f}
+@media(max-width:560px){details.bookPage{padding:12px 12px 14px}details.bookPage>summary{font-size:1rem}.sumPoint{padding:10px 11px;line-height:1.9}.sumPoint p{font-size:.97rem}}
+@media print{details.bookPage{box-shadow:none;break-inside:avoid}.sumLegend{display:none}}
