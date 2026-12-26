@@ -23,9 +23,6 @@ async function submitInner(selected){
 function openRating(){var m=$('ratingModal');if(m){m.classList.remove('hidden');var c=$('ratingClose');if(c)c.focus()}}
 function closeRating(){var m=$('ratingModal');if(m)m.classList.add('hidden');var o=$('ratingOpen');if(o)o.focus()}
 document.addEventListener('DOMContentLoaded',function(){
- var banner=$('videoBanner');
- try{if(banner&&localStorage.getItem('yaVideoBanner20261226')==='1')banner.classList.add('hidden')}catch(e){}
- var bc=$('videoBannerClose');if(bc)bc.addEventListener('click',function(){if(banner)banner.classList.add('hidden');try{localStorage.setItem('yaVideoBanner20261226','1')}catch(e){}});
  var ro=$('ratingOpen');if(ro)ro.addEventListener('click',openRating);
  var rc=$('ratingClose');if(rc)rc.addEventListener('click',closeRating);
  var rm=$('ratingModal');if(rm)rm.addEventListener('click',function(e){if(e.target===rm)closeRating()});

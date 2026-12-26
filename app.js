@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=76;
+let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=77;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 /* الموقع عربي بس. */
@@ -35,7 +35,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr(' ثبّت التطبيق',' Install app');
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v76 · ','Version v76 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v77 · ','Version v77 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr(' انت أوفلاين، نقطك محفوظة على جهازك',' You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -49,7 +49,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=76';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=77';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){delete _qLoading[sub.id];reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>{delete _qLoading[sub.id];reject(new Error('load failed'))};document.head.appendChild(sc)});
@@ -216,7 +216,7 @@ function summaryPointHtml(p){
 }
 function summariesHtml(summaries,chapters){
  const legend=`<div class="sumLegend" aria-label="دليل ألوان الملخص"><span class="sum-def">تعريف</span><span class="sum-law">قانون</span><span class="sum-example">مثال محلول</span><span class="sum-mistake">خطأ شائع</span><span class="sum-method">طريقة حل</span><span class="sum-note">ملحوظة</span></div>`;
- return legend+summaries.map((s,i)=>`<details class="bookPage" ${i===0?'open':''}><summary><span class="bookChapter">باب ${i+1}</span> ${esc(chapters[i]||s[0])}</summary><div class="chapterVideo"><video controls preload="none" playsinline src="videos/${baseCur.id}-${i+1}.mp4"></video></div><button type="button" class="btn ghost printSummaryBtn" onclick="printSummary(${i})">اطبع ملخص الباب ده</button><ul class="sumList">${s[1].map(summaryPointHtml).join('')}</ul></details>`).join('');
+ return legend+summaries.map((s,i)=>`<details class="bookPage" ${i===0?'open':''}><summary><span class="bookChapter">باب ${i+1}</span> ${esc(chapters[i]||s[0])}</summary><div class="videoSoon">فيديو شرح الباب ده قريبًا — الملخص وزر الطباعة جاهزين تحت.</div><button type="button" class="btn ghost printSummaryBtn" onclick="printSummary(${i})">اطبع ملخص الباب ده</button><ul class="sumList">${s[1].map(summaryPointHtml).join('')}</ul></details>`).join('');
 }
 function printSummary(i){
  const s=baseCur.summaries[i];if(!s)return;
@@ -225,20 +225,11 @@ function printSummary(i){
  w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملخص '+esc(baseCur.name)+' باب '+(i+1)+'</title><style>body{font-family:system-ui,sans-serif;line-height:2;padding:24px;color:#0f2a52}h1{color:#0b63ce;border-bottom:3px solid #0b63ce;padding-bottom:8px}li{margin:8px 0;background:#f4f8ff;border-inline-start:5px solid #0b63ce;padding:8px 12px;border-radius:8px}footer{margin-top:24px;color:#64748b}</style></head><body><h1>'+esc(baseCur.name)+' — باب '+(i+1)+': '+esc(baseCur.chapters[i]||s[0])+'</h1><ol>'+pts+'</ol><footer>YA ثانوية عامة — يوسف العايدي</footer><script>window.onload=()=>window.print()<\/script></body></html>');
  w.document.close();
 }
-function showNewVideosBanner(){
- try{if(localStorage.getItem('yaVideosBannerV76'))return}catch(e){}
- const home=$('home');if(!home||$('newVideosBanner'))return;
- const b=document.createElement('div');b.className='newVideosBanner';b.id='newVideosBanner';
- b.innerHTML='<div><b>جديد النهاردة:</b> فيديوهات شرح لكل باب في كل المواد نزلت، افتح أي مادة وكل باب هتلاقي الفيديو والملخص وزر الطباعة.</div><button type="button">تمام، فهمت</button>';
- b.querySelector('button').onclick=()=>{try{localStorage.setItem('yaVideosBannerV76','1')}catch(e){}b.remove()};
- home.insertBefore(b,home.firstChild);
-}
-
 function renderHome(){
- renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();showNewVideosBanner();
+ renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v76 · ','Version v76 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v77 · ','Version v77 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{

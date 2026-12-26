@@ -207,3 +207,9 @@ details.bookPage>summary{font-size:1.08rem;line-height:1.7;color:#075fc0;padding
 .sum-explain{background:#f4f8ff;border-color:#c9dcf2}.sum-explain .sumTag{background:#47617f}
 @media(max-width:560px){details.bookPage{padding:12px 12px 14px}details.bookPage>summary{font-size:1rem}.sumPoint{padding:10px 11px;line-height:1.9}.sumPoint p{font-size:.97rem}}
 @media print{details.bookPage{box-shadow:none;break-inside:avoid}.sumLegend{display:none}}
+.chapterVideo{margin:12px 0}.chapterVideo video{width:100%;border-radius:14px;background:#0f2a52;aspect-ratio:16/9}
+.videoSoon{background:#eef5ff;border:1px dashed #93c5fd;border-radius:12px;padding:14px;color:#075fc0;font-weight:700;text-align:center}
+.printSummaryBtn{margin:10px 0 0;width:auto}
+.newVideosBanner{background:linear-gradient(135deg,#0b63ce,#0ea5a4);color:#fff;border-radius:16px;padding:16px;margin:14px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 10px 28px rgba(11,99,206,.25)}
+.newVideosBanner button{background:#fff;color:#075fc0;border:0;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;flex:none}
+@media print{.chapterVideo,.videoSoon,.printSummaryBtn,.newVideosBanner{display:none!important}}
