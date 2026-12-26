@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=77;
+let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=78;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 /* الموقع عربي بس. */
@@ -35,7 +35,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr(' ثبّت التطبيق',' Install app');
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v77 · ','Version v77 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v78 · ','Version v78 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr(' انت أوفلاين، نقطك محفوظة على جهازك',' You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -49,7 +49,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=77';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=78';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){delete _qLoading[sub.id];reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>{delete _qLoading[sub.id];reject(new Error('load failed'))};document.head.appendChild(sc)});
@@ -216,7 +216,8 @@ function summaryPointHtml(p){
 }
 function summariesHtml(summaries,chapters){
  const legend=`<div class="sumLegend" aria-label="دليل ألوان الملخص"><span class="sum-def">تعريف</span><span class="sum-law">قانون</span><span class="sum-example">مثال محلول</span><span class="sum-mistake">خطأ شائع</span><span class="sum-method">طريقة حل</span><span class="sum-note">ملحوظة</span></div>`;
- return legend+summaries.map((s,i)=>`<details class="bookPage" ${i===0?'open':''}><summary><span class="bookChapter">باب ${i+1}</span> ${esc(chapters[i]||s[0])}</summary><div class="videoSoon">فيديو شرح الباب ده قريبًا — الملخص وزر الطباعة جاهزين تحت.</div><button type="button" class="btn ghost printSummaryBtn" onclick="printSummary(${i})">اطبع ملخص الباب ده</button><ul class="sumList">${s[1].map(summaryPointHtml).join('')}</ul></details>`).join('');
+ const basics=(baseCur.id==='physics'||baseCur.id==='chemistry')?`<details class="bookPage" open><summary><span class="bookChapter">أساسيات</span> أساسيات ${esc(baseCur.name)} قبل ما تبدأ</summary><div class="videoSoon">فيديو أساسيات ${esc(baseCur.name)} قريبًا — ابدأ بالملخصات تحت لحد ما ينزل.</div></details>`:'';
+ return `<div class="videoSoon" style="margin:10px 0">كتاب ملخص ${esc(baseCur.name)} PDF قريبًا — الملخصات وزر الطباعة جاهزين تحت.</div>`+basics+legend+summaries.map((s,i)=>`<details class="bookPage" ${i===0?'open':''}><summary><span class="bookChapter">باب ${i+1}</span> ${esc(chapters[i]||s[0])}</summary><div class="videoSoon">فيديو شرح الباب ده قريبًا — الملخص وزر الطباعة جاهزين تحت.</div><button type="button" class="btn ghost printSummaryBtn" onclick="printSummary(${i})">اطبع ملخص الباب ده</button><ul class="sumList">${s[1].map(summaryPointHtml).join('')}</ul></details>`).join('');
 }
 function printSummary(i){
  const s=baseCur.summaries[i];if(!s)return;
@@ -229,7 +230,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 13 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 13 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v77 · ','Version v77 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v78 · ','Version v78 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -328,16 +329,16 @@ $('hintBtn').onclick=()=>{if(hintUsed||locked)return;hintUsed=true;const hb=$('h
 
 /* كل نقطة أساسية ليها مرادفات، عشان الإجابة الصح بصياغة تانية تتحسب */
 const ESSAY_RUBRIC=[
- ['دور الهرمونات في تنظيم الدورة الشهرية',[['FSH','الهرمون المنبه للحويصلة'],['حويصلة','حويصله','جريب'],['الإستروجين','الاستروجين','هرمون الأنوثة'],['بطانة الرحم','بطانه الرحم','جدار الرحم الداخلي'],['LH','الهرمون المصفر'],['التبويض','خروج البويضة','إطلاق البويضة'],['الجسم الأصفر','الجسم الاصفر'],['البروجسترون','هرمون الحمل']]],
+ ['دور الهرمونات في تنظيم الدورة الشهرية',[['FSH','الهرمون المنبه للحويصلة','منشط الحويصلة'],['حويصلة','حويصله','جريب'],['الإستروجين','الاستروجين','هرمون الأنوثة'],['بطانة الرحم','بطانه الرحم','جدار الرحم الداخلي'],['LH','الهرمون المصفر','هرمون التبويض'],['التبويض','خروج البويضة','إطلاق البويضة'],['الجسم الأصفر','الجسم الاصفر'],['البروجسترون','هرمون الحمل']]],
  ['تكوين الحيوانات المنوية وتكوين البويضات',[['الأنابيب المنوية','الانابيب المنوية','النبيبات المنوية'],['الخصية','الخصيه','الخصيتين'],['أربع','اربع','أربعة','4'],['المبيض','المبيضين'],['بويضة ناضجة واحدة','بويضه واحده','بويضة واحدة','واحدة ناضجة'],['أجسام قطبية','اجسام قطبية','جسم قطبي'],['السيتوبلازم','غنية بالسيتوبلازم'],['أحادية','احاديه','الميوزي','أحادية المجموعة']]],
  ['الإخصاب المزدوج',[['حبة اللقاح','أنبوبة اللقاح','انبوبة اللقاح','أنبوب اللقاح'],['نواتين ذكريتين','نواة ذكرية','نواتان ذكريتان'],['البويضة','خلية البيضة'],['زيجوت','جنين','لاقحة'],['النواتين القطبيتين','النواه القطبيه','نواتا القطب'],['إندوسبرم','اندوسبرم','سويداء'],['ثلاثي','ثلاثية المجموعة'],['بذرة','لبذرة','للبذرة'],['ثمرة','جدار المبيض']]],
  ['قارن بين التكاثر الجنسي واللاجنسي',[['مشيجين','أمشاج','امشاج','جاميتات'],['أبوين','ابوين','والدين'],['تنوع وراثي','تنوع','اختلاف وراثي'],['فرد واحد','أب واحد'],['دون اندماج','دون إخصاب','بدون إخصاب','لا إخصاب','دون أمشاج','أو إخصاب','من غير إخصاب'],['يشبه الأم','يشبه الام','مطابق','نسخة من الأم'],['سريع','سرعة','أسرع'],['تكيف','تغير الظروف','مواجهة التغير']]],
- ['الفكرة الرئيسية',[['أقرأ الفقرة كاملة','اقرأ الفقرة كاملة','دون توقف'],['عن ماذا يتحدث','ماذا يريد إثباته','يريد إثباته'],['جملة مفتاحية','الجملة الأساسية'],['أول الفقرة أو آخرها','أول الفقرة','آخرها'],['ألخص','لخص','تلخيص','جملة قصيرة'],['باقي الجمل تخدمها','تخدمها']]],
+ ['الفكرة الرئيسية',[['أقرأ الفقرة كاملة','اقرأ الفقرة كاملة','دون توقف'],['عن ماذا يتحدث','ماذا يريد إثباته','يريد إثباته','الموضوع الأساسي','محور الفقرة','هدف الكاتب'],['جملة مفتاحية','الجملة الأساسية','الجملة المحورية','أهم جملة'],['أول الفقرة أو آخرها','أول الفقرة','آخرها'],['ألخص','لخص','تلخيص','جملة قصيرة'],['باقي الجمل تخدمها','تخدمها','الأمثلة تدعمها','تدعم الفكرة']]],
  ['الإحياء والبعث',[['البارودي','شوقي','حافظ'],['محاكاة القدماء','تقليد القدماء','إحياء التراث','التراث'],['الديوان','العقاد','شكري','المازني'],['التجديد','الصدق','الوجدان','الذاتية'],['وحدة القصيدة','الوحدة العضوية','القصيدة العضوية']]],
- ['معنى كلمة',[['ما قبلها وما بعدها','قبلها وبعدها','حولها'],['لا أقف عند الكلمة وحدها','لا تقف عند الكلمة'],['بديل','مرادف','استبدل'],['يناسب السياق','يلائم السياق'],['المعنى العام'],['لا يفسد تركيب الجملة','لا يفسد']]],
+ ['معنى كلمة',[['ما قبلها وما بعدها','قبلها وبعدها','حولها','سياق الجملة','من السياق'],['لا أقف عند الكلمة وحدها','لا تقف عند الكلمة'],['بديل','مرادف','استبدل'],['يناسب السياق','يلائم السياق','يليق بالمعنى','يستقيم المعنى'],['المعنى العام'],['لا يفسد تركيب الجملة','لا يفسد']]],
  ['عناصر القصة القصيرة',[['شخصيات','شخصية'],['حدث','أحداث','حبكة'],['زمان','مكان'],['صراع','عقدة'],['نهاية','حل']]],
  ['همزة الوصل',[['الوصل','وصل'],['تنطق في البدء','أول الكلام','بدء الكلام'],['تسقط','لا تنطق'],['القطع','قطع'],['تنطق دائما','دائما','في البدء والوصل']]],
- ['الممنوع من الصرف',[['لا ينون','من غير تنوين','بدون تنوين'],['يجر بالفتحة','الجر بالفتحة'],['نيابة عن الكسرة'],['مساجد','صيغة منتهى الجموع'],['عرف بأل','بالألف واللام','معرف بأل'],['أضيف','الإضافة','مضاف'],['يجر بالكسرة']]],
+ ['الممنوع من الصرف',[['لا ينون','من غير تنوين','بدون تنوين','لا يقبل التنوين','ممنوع من التنوين'],['يجر بالفتحة','الجر بالفتحة','علامة جره الفتحة'],['نيابة عن الكسرة'],['مساجد','صيغة منتهى الجموع'],['عرف بأل','بالألف واللام','معرف بأل'],['أضيف','الإضافة','مضاف'],['يجر بالكسرة']]],
  ['technology wisely',[['plan','schedule','organize'],['short lessons','watch lessons','online questions','practise questions'],['social media'],['wasting hours','waste time','avoid'],['timer'],['breaks','taking breaks'],['useful servant','bad master','in short']]],
  ['present perfect and past simple',[['past simple'],['finished','known past time','specific time'],['present perfect'],['experience','unfinished time','no exact time'],['yesterday','ago','last year'],['since','for','already','yet','ever']]],
  ['inviting',[['dear'],['i hope you are well','hope you are well'],['study together','revise together'],['friday','tomorrow','weekend'],['bring your notes','past papers','revise physics'],['looking forward'],['best wishes','see you']]],
@@ -362,12 +363,12 @@ const ESSAY_RUBRIC=[
  ['بناء محمد علي للدولة الحديثة',[['محمد علي'],['الجيش','الأسطول'],['التعليم','المدارس','البعثات'],['الزراعة','الصناعة'],['معاهدة لندن','1840'],['الشام','التوسع']]],
  ['ثورة 1919 وأهدافها',[['سعد زغلول','الوفد'],['الاستقلال','جلاء','الاحتلال'],['نفي','اعتقال'],['تصريح 28 فبراير','1922'],['دستور 1923','1923']]],
  ['سايكس بيكو ووعد بلفور',[['سايكس بيكو'],['تقسيم','المشرق العربي'],['وعد بلفور','بلفور'],['1917'],['فلسطين'],['وطن قومي','اليهود']]],
- ['مقومات قيام الدولة',[['إقليم','اقليم','رقعة أرض','أرض محددة'],['شعب','مواطنون','جماعة بشرية'],['حكومة','حكومه','سلطة حاكمة','نظام حكم'],['سيادة','سياده','استقلال','سلطة عليا'],['مقومات طبيعية','الموقع','الموارد','المساحة','المناخ'],['مقومات بشرية','الاقتصاد','التنظيم السياسي','عدد السكان','النشاط الاقتصادي']]],
- ['أنواع الحدود السياسية',[['طبيعية','طبيعيه','أنهار','جبال','بحار'],['صناعية','صناعيه','أسوار','علامات','حواجز'],['هندسية','هندسيه','خطوط الطول','دوائر العرض','خطوط مستقيمة'],['الترسيم','عدم وضوح','غموض الحدود','اختلاف تفسير الاتفاقيات'],['نزاعات','مشكلات الحدود','مشكلات','خلافات حدودية','تداخل السكان','الموارد المشتركة']]],
+ ['مقومات قيام الدولة',[['إقليم','اقليم','رقعة أرض','أرض محددة','مساحة محددة','حدود معروفة'],['شعب','مواطنون','جماعة بشرية'],['حكومة','حكومه','سلطة حاكمة','نظام حكم'],['سيادة','سياده','استقلال','سلطة عليا','لا تخضع لسلطة خارجية'],['مقومات طبيعية','الموقع','الموارد','المساحة','المناخ'],['مقومات بشرية','الاقتصاد','التنظيم السياسي','عدد السكان','النشاط الاقتصادي']]],
+ ['أنواع الحدود السياسية',[['طبيعية','طبيعيه','أنهار','جبال','بحار','ظواهر طبيعية'],['صناعية','صناعيه','أسوار','علامات','حواجز'],['هندسية','هندسيه','خطوط الطول','دوائر العرض','خطوط مستقيمة','إحداثيات'],['الترسيم','عدم وضوح','غموض الحدود','اختلاف تفسير الاتفاقيات'],['نزاعات','مشكلات الحدود','مشكلات','خلافات حدودية','تداخل السكان','الموارد المشتركة']]],
  ['التكتلات الاقتصادية والأحلاف',[['تكتلات اقتصادية','تكتل اقتصادي','تجمعات اقتصادية'],['الاتحاد الأوروبي','آسيان','الكوميسا','مجلس التعاون الخليجي'],['التجارة','السوق','التكامل الاقتصادي','تبادل تجاري','سوق مشتركة','توسيع التجارة'],['أحلاف عسكرية','حلف عسكري','تحالفات عسكرية'],['الناتو','الدفاع المشترك','أمن جماعي','تعاون أمني']]],
- ['أخلاق البيئة ومسؤولية الإنسان',[['أخلاق البيئة','اخلاق البيئه','أخلاقيات البيئة','قيمة الطبيعة'],['مسؤولية','مسئولية','مسؤول','واجب الإنسان'],['الطبيعة','البيئة','الكائنات الحية'],['الأجيال القادمة','الاجيال القادمه','أجيال المستقبل','الأحفاد'],['التلوث','الموارد','حفظ الموارد','ترشيد الاستهلاك','حماية البيئة']]],
- ['أوهام بيكون الأربعة',[['القبيلة','القبيله','الجنس البشري','طبيعة العقل'],['الكهف','تربية الفرد','تجربة الفرد'],['السوق','غموض اللغة','الألفاظ'],['المسرح','النظريات القديمة','المذاهب','التسليم للنظريات'],['التفكير العلمي','الملاحظة','التجربة','النقد','بلا نقد']]],
- ['الاتفاق والاختلاف عند مل',[['الاتفاق','توافق الحالات','عامل واحد مشترك'],['الاختلاف','تباين الحالات','غياب العامل'],['العلة','السبب','العامل المسبب'],['الظاهرة','الظاهره','الحدث'],['حالات','مقارنة','مواقف متشابهة']]],
+ ['أخلاق البيئة ومسؤولية الإنسان',[['أخلاق البيئة','اخلاق البيئه','أخلاقيات البيئة','قيمة الطبيعة'],['مسؤولية','مسئولية','مسؤول','واجب الإنسان','حماية البيئة واجب','الأمانة'],['الطبيعة','البيئة','الكائنات الحية'],['الأجيال القادمة','الاجيال القادمه','أجيال المستقبل','الأحفاد'],['التلوث','الموارد','حفظ الموارد','ترشيد الاستهلاك','حماية البيئة']]],
+ ['أوهام بيكون الأربعة',[['القبيلة','القبيله','الجنس البشري','طبيعة العقل'],['الكهف','تربية الفرد','تجربة الفرد'],['السوق','غموض اللغة','الألفاظ','سوء استخدام الكلمات','اللغة المضللة'],['المسرح','النظريات القديمة','المذاهب','التسليم للنظريات'],['التفكير العلمي','الملاحظة','التجربة','النقد','بلا نقد']]],
+ ['الاتفاق والاختلاف عند مل',[['الاتفاق','توافق الحالات','عامل واحد مشترك','العامل المشترك الوحيد'],['الاختلاف','تباين الحالات','غياب العامل','اختفاء العامل'],['العلة','السبب','العامل المسبب'],['الظاهرة','الظاهره','الحدث'],['حالات','مقارنة','مواقف متشابهة']]],
  ['نظريات التعلم عند بافلوف',[['بافلوف','شرطي'],['ثورندايك','محاولة وخطأ'],['سكنر','إجرائي','التعزيز'],['باندورا','الملاحظة','النموذج'],['الخبرة','الممارسة']]],
  ['مفهوم الذكاء',[['الذكاء'],['التكيف','حل المشكلات'],['العامل العام','سبيرمان'],['ذكاءات متعددة','جاردنر'],['قياس','اختبارات','يقاس','باختبارات']]],
  ['التنشئة الاجتماعية والضبط الاجتماعي',[['التنشئة الاجتماعية','التنشئه الاجتماعيه'],['الأسرة','الاسره'],['المدرسة','الإعلام'],['الضبط الاجتماعي'],['القانون','العادات']]],
