@@ -1,11 +1,11 @@
 const $=id=>document.getElementById(id);
-let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=86;
+let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=87;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 /* الموقع عربي بس. */
 let LANG='ar';try{localStorage.removeItem('yaThanaweyaLang')}catch(e){}
 function tr(ar,en){return LANG==='en'?en:ar}
-const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['ذاكر تالتة ثانوي وانت بتلعب ','Study 3rd secondary while you play '],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:[' اكتب اسمك واجمع نقط',' Write your name and earn points'],saveName:['حفظ الاسم','Save name'],howTitle:[' إزاي تذاكر هنا؟',' How to study here?'],statsTitle:[' إحصائيات على الجهاز ده',' Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:[' مراجعة كل باب',' Review by chapter'],diffTitle:[' اختار صعوبة الأسئلة',' Choose difficulty'],summaryTitle:[' الملخص السريع',' Quick summary'],masteryTitle:[' تقدمك في كل باب (على الجهاز ده)',' Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:[' أنا نزلت تحديث جديد للموقع! حدّث دلوقتي عشان تشوف الجديد.',' I released a new site update! Update now to see what is new.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:[' راجع الغلطات بس',' Review mistakes only'],shareBtn:[' شارك نتيجتك',' Share your result'],
+const I18N={brandSub:['ملخصات وأسئلة تالتة ثانوي','Summaries & questions for 3rd secondary'],heroTitle:['مِنَصَّة حلمك','مِنَصَّة حلمك'],stSubjects:['مادة','subjects'],stQuestions:['سؤال','questions'],stDone:['مادة خلصتها','subjects finished'],stBest:['أفضل نقط','best points'],nameTitle:[' اكتب اسمك واجمع نقط',' Write your name and earn points'],saveName:['حفظ الاسم','Save name'],howTitle:[' إزاي تذاكر هنا؟',' How to study here?'],statsTitle:[' إحصائيات على الجهاز ده',' Stats on this device'],statsNote:['دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.','Subject opens on this device only, not all visitors.'],allSubjects:['⬅ كل المواد','⬅ All subjects'],allSubjectsPlain:['كل المواد','All subjects'],chaptersTitle:[' مراجعة كل باب',' Review by chapter'],diffTitle:[' اختار صعوبة الأسئلة',' Choose difficulty'],summaryTitle:[' الملخص السريع',' Quick summary'],masteryTitle:[' تقدمك في كل باب (على الجهاز ده)',' Your progress per chapter (this device)'],exit:['⬅ خروج','⬅ Exit'],updateText:[' أنا نزلت تحديث جديد للموقع! حدّث دلوقتي عشان تشوف الجديد.',' I released a new site update! Update now to see what is new.'],updateBtn:['حدّث دلوقتي','Update now'],retryBtn:[' راجع الغلطات بس',' Review mistakes only'],shareBtn:[' شارك نتيجتك',' Share your result'],
 heroDesc:['14 مادة للعلمي والأدبي: أسئلة بشرح بسيط + امتحانات بنمط الوزارة + مقالي بإجابات نموذجية. اجمع نقط وقلوب ونجوم ','I prepared 14 subjects for both Science and Literary sections: quick summaries + questions with simple explanations + ministry-style and quick exams, plus applied and essay questions with model answers. French here is an optional second language (German/Spanish are not on the site yet). Earn points, hearts and stars, and try the chemistry lab I made for you.'],
 reminderTitle:[' تذكير مذاكرة يومي',' Daily study reminder'],
 reminderDesc:['اختار معاد، وهنفكّرك تراجع باب وتجمع نقط. التفعيل اختياري وتقدر توقفه في أي وقت.','Pick a time and we will remind you to review a chapter and earn points. It is optional and you can stop it anytime.'],
@@ -24,7 +24,7 @@ labTitle:[' معمل الكيمياء ثلاثي الأبعاد — اختار �
 labHint:['حرّك الماوس أو صباعك فوق المعمل عشان تشوفه من زاوية تانية ','Move your mouse or finger over the lab to see it from another angle '],
 installTitle:[' تثبيت التطبيق',' Install the app'],
 ok:['تمام','OK'],
-brandName:['YA ثانوية عامة','YA Thanaweya']};
+brandName:['منصة حلمك','منصة حلمك']};
 const SUBJECT_EN={arabic:'Arabic',english:'English',physics:'Physics',chemistry:'Chemistry',biology:'Biology',math:'Pure Mathematics','math-applied':'Applied Mathematics',history:'History',geography:'Geography',philosophy:'Philosophy & Logic',psychology:'Psychology & Sociology',geology:'Geology & Environment',french:'Second Language (French)'};
 const SUBJECT_DESC_EN={arabic:'I prepared literature, reading, grammar and spelling for you — the base of your total.',english:'I prepared grammar, vocabulary, reading and The Count of Monte Cristo for you.',physics:'I prepared electricity, magnetism, AC, semiconductors and modern physics, with step-by-step solved problems.',chemistry:'I prepared 5 chapters: transition elements, analysis, equilibrium, electrochemistry and organic + an interactive lab your choice runs.',biology:'I prepared 5 chapters: support & movement, hormonal coordination, reproduction, immunity, and molecular biology.',math:'I prepared binomial theorem, complex numbers, spatial geometry and calculus — on its own.',"math-applied":'I prepared statics, dynamics and projectiles — on its own.',history:'I prepared modern Egyptian history and the Arab world.',geography:'I prepared political and economic geography: the state, borders, blocs and alliances.',philosophy:'I prepared applied & environmental philosophy, bioethics, and inductive & symbolic logic.',psychology:'I prepared psychology & sociology: learning, intelligence, personality and socialization.',geology:'I prepared rocks, minerals, earthquakes, environment and resources.',french:'I prepared French as an optional second language: Grammaire et vocabulaire.'};
 function subjDesc(s){return LANG==='en'?(SUBJECT_DESC_EN[s.id]||s.desc):s.desc}
@@ -35,7 +35,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr(' ثبّت التطبيق',' Install app');
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v86 · ','Version v86 · ')+totalQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v87 · ','Version v87 · ')+totalQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr(' انت أوفلاين، نقطك محفوظة على جهازك',' You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -49,7 +49,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=86';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=87';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){delete _qLoading[sub.id];reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>{delete _qLoading[sub.id];reject(new Error('load failed'))};document.head.appendChild(sc)});
@@ -214,7 +214,7 @@ function summaryPointHtml(p){
  body=body.replace(/^([^:：<]{2,42})([:：])\s*/,'<b class="sumTerm">$1$2</b> ');
  return `<li class="sumPoint sum-${cls}"><span class="sumTag">${label}</span><p>${body}</p></li>`;
 }
-function videoBlock(src,label){return `<div class="chapterVideo"><h4>${label}</h4><video controls preload="none" playsinline src="${src}?v=86"></video></div>`}
+function videoBlock(src,label){return `<div class="chapterVideo"><h4>${label}</h4><video controls preload="none" playsinline src="${src}?v=87"></video></div>`}
 function summariesHtml(summaries,chapters){
  const legend=`<div class="sumLegend" aria-label="دليل ألوان الملخص"><span class="sum-def">تعريف</span><span class="sum-law">قانون</span><span class="sum-example">مثال محلول</span><span class="sum-mistake">خطأ شائع</span><span class="sum-method">طريقة حل</span><span class="sum-note">ملحوظة</span></div>`;
  const basicsMap={physics:[['videos/physics-basics.mp4','أساسيات الفيزياء ١'],['videos/physics-basics2.mp4','أساسيات الفيزياء ٢']],chemistry:[['videos/chemistry-basics.mp4','أساسيات الكيمياء ١'],['videos/chemistry-basics2.mp4','أساسيات الكيمياء ٢']],math:[['videos/math-basics.mp4','أساسيات الرياضيات']],biology:[['videos/biology-basics.mp4','أساسيات الأحياء']],arabic:[['videos/arabic-basics.mp4','أساسيات العربي']],english:[['videos/english-basics.mp4','أساسيات الإنجليزي']],french:[['videos/french-basics.mp4','أساسيات الفرنساوي']],geography:[['videos/geography-basics.mp4','أساسيات الجغرافيا']],history:[['videos/history-basics.mp4','أساسيات التاريخ']],'math-applied':[['videos/math-applied-basics.mp4','أساسيات الرياضيات التطبيقية']],statistics:[['videos/statistics-basics.mp4','أساسيات الإحصاء']],geology:[['videos/geology-basics.mp4','أساسيات الجيولوجيا']],philosophy:[['videos/philosophy-basics.mp4','أساسيات الفلسفة والمنطق']],psychology:[['videos/psychology-basics.mp4','أساسيات علم النفس والاجتماع']]};
@@ -227,14 +227,14 @@ function printSummary(i){
  const s=baseCur.summaries[i];if(!s)return;
  const w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة عشان تطبع الملخص');return}
  const pts=s[1].map(p=>'<li>'+esc(p)+'</li>').join('');
- w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملخص '+esc(baseCur.name)+' باب '+(i+1)+'</title><style>body{font-family:system-ui,sans-serif;line-height:2;padding:24px;color:#0f2a52}h1{color:#0b63ce;border-bottom:3px solid #0b63ce;padding-bottom:8px}li{margin:8px 0;background:#f4f8ff;border-inline-start:5px solid #0b63ce;padding:8px 12px;border-radius:8px}footer{margin-top:24px;color:#64748b}</style></head><body><h1>'+esc(baseCur.name)+' — باب '+(i+1)+': '+esc(baseCur.chapters[i]||s[0])+'</h1><ol>'+pts+'</ol><footer>YA ثانوية عامة — يوسف العايدي</footer><script>window.onload=()=>window.print()<\/script></body></html>');
+ w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملخص '+esc(baseCur.name)+' باب '+(i+1)+'</title><style>body{font-family:system-ui,sans-serif;line-height:2;padding:24px;color:#0f2a52}h1{color:#0b63ce;border-bottom:3px solid #0b63ce;padding-bottom:8px}li{margin:8px 0;background:#f4f8ff;border-inline-start:5px solid #0b63ce;padding:8px 12px;border-radius:8px}footer{margin-top:24px;color:#64748b}</style></head><body><h1>'+esc(baseCur.name)+' — باب '+(i+1)+': '+esc(baseCur.chapters[i]||s[0])+'</h1><ol>'+pts+'</ol><footer>منصة حلمك — يوسف العايدي</footer><script>window.onload=()=>window.print()<\/script></body></html>');
  w.document.close();
 }
 function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
  const md0=document.querySelector('meta[name="description"]');if(md0)md0.setAttribute('content',tr('أنا جهزت لك '+totalQ()+' سؤال وملخصات تالتة ثانوي وامتحانات بنمط الوزارة في 14 مادة، بشرح بسيط ومراجعة أخطاء.','I prepared '+totalQ()+' questions, summaries and ministry-style exams for 3rd secondary in 14 subjects.'));
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v86 · ','Version v86 · ')+totalQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v87 · ','Version v87 · ')+totalQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -289,7 +289,7 @@ $('printBtn').onclick=()=>{const pool=filteredQuestions();if(!pool.length){alert
   ?'<div class="q"><b>'+(i+1)+'. '+fmtMath(esc(q[0]))+'</b><div class="lines"><span></span><span></span><span></span><span></span></div></div>'
  :'<div class="q"><b>'+(i+1)+'. '+fmtMath(esc(q[0]))+'</b>'+q[1].map((o,pos)=>'<div class="opt">'+'أبجد'[pos]+'. '+fmtMath(esc(o))+'</div>').join('')+'</div>').join('');
  const key=qs.map((q,i)=>'<div class="q"><b>'+(i+1)+'.</b> '+(q[6]==='essay'?fmtMath(esc(modelText(q))):fmtMath(esc(q[1][q[2]]))+' — '+fmtMath(esc(q[3])))+'</div>').join('');
- w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسئلة '+esc(baseCur.name)+' — YA ثانوية عامة</title><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'vendor/katex/katex.min.css"><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'math-format.css"><style>body{font-family:sans-serif;line-height:1.9;padding:24px;color:#111}h1{font-size:20px}.sub{color:#444}.q{margin:14px 0;break-inside:avoid;page-break-inside:avoid}.opt{margin-inline-start:18px}.lines span{display:block;border-bottom:1px solid #999;height:30px}.key{break-before:page;page-break-before:always}button{font-size:16px;padding:10px 18px}@media print{button{display:none}body{padding:0}}@page{margin:16mm}</style></head><body><h1>أنا جهزت لك أسئلة '+esc(baseCur.name)+' — تالتة ثانوي</h1><p class="sub">'+esc(sel)+'</p>'+body+'<div class="key"><h1>نموذج الإجابة</h1>'+key+'</div><button onclick="window.print()">اطبع / احفظ PDF</button></body></html>');
+ w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسئلة '+esc(baseCur.name)+' — منصة حلمك</title><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'vendor/katex/katex.min.css"><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'math-format.css"><style>body{font-family:sans-serif;line-height:1.9;padding:24px;color:#111}h1{font-size:20px}.sub{color:#444}.q{margin:14px 0;break-inside:avoid;page-break-inside:avoid}.opt{margin-inline-start:18px}.lines span{display:block;border-bottom:1px solid #999;height:30px}.key{break-before:page;page-break-before:always}button{font-size:16px;padding:10px 18px}@media print{button{display:none}body{padding:0}}@page{margin:16mm}</style></head><body><h1>أنا جهزت لك أسئلة '+esc(baseCur.name)+' — تالتة ثانوي</h1><p class="sub">'+esc(sel)+'</p>'+body+'<div class="key"><h1>نموذج الإجابة</h1>'+key+'</div><button onclick="window.print()">اطبع / احفظ PDF</button></body></html>');
  w.document.close();try{w.focus()}catch(e){}};
 function renderQ(){
  qStart=Date.now();
@@ -417,7 +417,7 @@ function finish(){
  show('resultView');
 }
 $('retryBtn').onclick=()=>{if(!mistakes.length)return;clearRound();examMode=false;heartsLimit=false;challenge=null;const qs=mistakes.map(m=>m.ref);cur=Object.assign({},baseCur,{questions:qs});modeLabel=' مراجعة الغلطات';isRetry=true;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];roundPhase='open';lastChoice=null;show('quizView');renderQ()};
-$('shareBtn').onclick=async()=>{const cl=$('challengeLink');const t=challenge&&cl&&cl.value?`${profile.name} جاب ${correctCount} من ${cur.questions.length} في تحدي ${cur.name} تقدر تعديه؟ العب نفس الـ10 أسئلة: ${cl.value}`:`${profile.name} جاوب ${countPhrase(answered)} من أصل ${countPhrase(cur.questions.length)} في ${cur.name}، الصح ${correctCount} (${modeLabel}) وجمع ${score} نقطة على YA ثانوية عامة ${location.origin+location.pathname}`;
+$('shareBtn').onclick=async()=>{const cl=$('challengeLink');const t=challenge&&cl&&cl.value?`${profile.name} جاب ${correctCount} من ${cur.questions.length} في تحدي ${cur.name} تقدر تعديه؟ العب نفس الـ10 أسئلة: ${cl.value}`:`${profile.name} جاوب ${countPhrase(answered)} من أصل ${countPhrase(cur.questions.length)} في ${cur.name}، الصح ${correctCount} (${modeLabel}) وجمع ${score} نقطة على منصة حلمك ${location.origin+location.pathname}`;
  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(t);alert('اتنسخت النتيجة، ابعتها لصحابك')}catch(e){prompt('انسخ النتيجة دي وابعتها لصحابك:',t)}}else prompt('انسخ النتيجة دي وابعتها لصحابك:',t)};
 function reportProblem(btn){
  let ctx='';
@@ -426,7 +426,7 @@ function reportProblem(btn){
   if(cur&&!$('quizView').classList.contains('hidden')&&cur.questions[qi])ctx+='\nالمادة: '+cur.name+'\nالسؤال: '+cur.questions[qi][0];
   else if(baseCur&&!$('subjectView').classList.contains('hidden'))ctx+='\nالمادة: '+baseCur.name;
  }catch(e){}
- const text='السلام عليكم ورحمة الله وبركاته يا يوسف، عندي مشكلة / اقتراح تعديل في موقع YA ثانوية عامة:'+ctx+'\nالمشكلة أو التعديل اللي بقترحه: ';
+ const text='السلام عليكم ورحمة الله وبركاته يا يوسف، عندي مشكلة / اقتراح تعديل في منصة حلمك:'+ctx+'\nالمشكلة أو التعديل اللي بقترحه: ';
  const w=window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank');if(w){try{w.opener=null}catch(e){}}
  const copied=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(()=>true).catch(()=>false):Promise.resolve(false);
  copied.then(ok=>{if(btn){const old=btn.textContent;btn.textContent=w?' البلاغ مكتوب في تيليجرام — دوس إرسال بس':(ok?' المتصفح منع فتح تيليجرام، بس البلاغ اتنسخ — الصقه في تيليجرام وابعت':' المتصفح منع فتح تيليجرام ومقدرناش ننسخ البلاغ');setTimeout(()=>btn.textContent=old,6000)}});
@@ -585,7 +585,7 @@ if('serviceWorker' in navigator){let swReg=null,updateShown=false,reloading=fals
   const t=$('feedbackText'),msg=$('feedbackMsg'),val=t?t.value.trim():'';
   if(val.length<3){if(msg)msg.textContent='اكتب طلبك الأول يا بطل، حتى لو سطر واحد ';if(t)t.focus();return}
   let name='';try{if(profile&&profile.name)name='\nاسمي: '+profile.name}catch(e){}
-  const text='السلام عليكم ورحمة الله وبركاته يا يوسف، أنا طالب في موقع YA ثانوية عامة وعندي طلب:'+name+'\n'+val;
+  const text='السلام عليكم ورحمة الله وبركاته يا يوسف، أنا طالب في منصة حلمك وعندي طلب:'+name+'\n'+val;
   const copied=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(()=>true).catch(()=>false):Promise.resolve(false);
   const w=window.open('https://t.me/youssef_alaidy?text='+encodeURIComponent(text),'_blank');if(w){try{w.opener=null}catch(e){}}
   if(!w){copied.then(ok=>{if(msg)msg.textContent=ok?' المتصفح منع فتح تيليجرام، بس رسالتك اتنسخت — افتح تيليجرام والصقها وابعتها لي.':' المتصفح منع فتح تيليجرام ومقدرناش ننسخ الرسالة، انسخها بنفسك وابعتها لي.'});return}
