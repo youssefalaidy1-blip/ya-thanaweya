@@ -137,7 +137,7 @@
    try{
     var html=window.katex.renderToString(tex,{throwOnError:false,strict:false,trust:false,displayMode:false});
     if(html.indexOf('katex-error')<0)
-     return '<span class="math-tex" dir="ltr" role="math" aria-label="'+escHtml(fallbackText)+'">'+html+'</span>';
+     return '<span class="math-tex" dir="ltr" role="math" aria-label="'+escHtml(String(fallbackText).replace(/\^\(([^()]*)\)/g,' أس ($1)').replace(/\^/g,' أس '))+'">'+html+'</span>';
    }catch(e){}
   }
   return fmtInner(escHtml(fallbackText));
