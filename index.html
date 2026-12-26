@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="YA ثانوية عامة – أسئلة وملخصات تالتة ثانوي">
 <title>ثانوية عامة: أسئلة وملخصات تالتة ثانوي | YA ثانوية عامة – يوسف العايدي</title>
 <meta name="theme-color" content="#0b63ce">
-<link rel="manifest" href="manifest.json?v=75">
+<link rel="manifest" href="manifest.json?v=76">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -36,11 +36,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YA ثانوية">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=75">
-<link rel="stylesheet" href="vendor/katex/katex.min.css?v=75">
-<link rel="stylesheet" href="math-format.css?v=75">
-<link rel="stylesheet" href="rating.css?v=75">
-<link rel="stylesheet" href="pages.css?v=75">
+<link rel="stylesheet" href="style.css?v=76">
+<link rel="stylesheet" href="vendor/katex/katex.min.css?v=76">
+<link rel="stylesheet" href="math-format.css?v=76">
+<link rel="stylesheet" href="rating.css?v=76">
+<link rel="stylesheet" href="pages.css?v=76">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -147,28 +147,26 @@
 </div>
 </div>
 </div>
-<div class="ratingCard" id="ratingCard">
-<h2> قيّم الموقع يا بطل</h2>
-<div class="ratingSummary" id="ratingSummary">لسه ما قيّمتش الموقع على الجهاز ده — اختار النجوم وقيّم</div>
-<div class="ratingStars" id="ratingStars" role="radiogroup" aria-label="تقييمك من 1 ل5 نجوم">
-<button type="button" data-star="1" role="radio" aria-checked="false" aria-label="نجمة واحدة">★</button>
-<button type="button" data-star="2" role="radio" aria-checked="false" aria-label="نجمتين">★</button>
-<button type="button" data-star="3" role="radio" aria-checked="false" aria-label="3 نجوم">★</button>
-<button type="button" data-star="4" role="radio" aria-checked="false" aria-label="4 نجوم">★</button>
-<button type="button" data-star="5" role="radio" aria-checked="false" aria-label="5 نجوم">★</button>
+
+
+<div id="videoBanner" class="videoBanner" role="status">
+<span><b>جديد النهاردة:</b> انتظروا فيديوهات الشرح، هتنزل النهاردة لكل مادة وكل باب.</span>
+<button type="button" id="videoBannerClose" aria-label="اقفل الإشعار">×</button>
 </div>
-<label for="ratingComment"><b>تعليقك (اختياري)</b></label>
-<textarea id="ratingComment" maxlength="500" placeholder="إيه أكتر حاجة عجبتك؟ وإيه اللي عايزني أحسّنه؟"></textarea>
-<div class="ratingActions"><button type="button" class="btn" id="ratingSend">ابعت تقييمي </button></div>
-<p id="ratingMsg" role="status" aria-live="polite"></p>
-<p class="ratingNote">تقييمك بيتحفظ على جهازك وبيوصلني على تيليجرام لما تدوس إرسال، واللي ظاهر فوق تقييمك على الجهاز ده بس، مش متوسط تقييم كل الطلاب.</p>
-</div>
+<div id="resumeBanner" class="nameCard hidden" role="status"></div>
+
+
+<div class="filters" id="filters"></div>
+<div class="grid" id="subjects"></div>
+<div class="quickRow">
+<button type="button" class="btn ghost ratingOpenBtn" id="ratingOpen">★ قيّم الموقع</button>
 <a class="programmingBtn" href="https://youssefalaidy1-blip.github.io/ya-loops-game/" aria-label="روح لموقع البرمجة بتاعي">
 <span class="programmingIcon" aria-hidden="true"></span>
 <span><b>جرّب موقع البرمجة بتاعي</b><small>اتعلم C++ والعب أسئلة وتحديات برمجة خطوة بخطوة</small></span>
 <span class="programmingArrow" aria-hidden="true">⬅</span>
 </a>
-<div id="resumeBanner" class="nameCard hidden" role="status"></div>
+</div>
+<details class="reminderDetails"><summary>تذكير مذاكرة يومي</summary>
 <div class="reminderCard">
 <h2 style="margin-top:0" data-i18n="reminderTitle"> تذكير مذاكرة يومي</h2>
 <p style="color:#47617f;line-height:1.8" data-i18n="reminderDesc">اختار معاد، وهنفكّرك تراجع باب وتجمع نقط. التفعيل اختياري وتقدر توقفه في أي وقت.</p>
@@ -180,9 +178,8 @@
 </div>
 <p id="reminderStatus"></p>
 </div>
+</details>
 <p style="color:#47617f;line-height:1.8" data-i18n="deviceNote"> تقدمك محفوظ على جهازك بس. وأسئلة « بنمط امتحانات سابقة» بأسلوب الامتحانات، مش نص رسمي.</p>
-<div class="filters" id="filters"></div>
-<div class="grid" id="subjects"></div>
 <h2 style="margin-top:34px" data-i18n="howTitle"> إزاي تذاكر هنا؟</h2>
 <details id="localStatsBox"><summary data-i18n="statsTitle"> إحصائيات على الجهاز ده</summary><div id="localStats"></div><p style="color:#47617f" data-i18n="statsNote">دي فتحات المواد على الجهاز ده بس، مش إحصائيات كل الزوار.</p></details>
 <details open><summary data-i18n="howSummary">الطريقة الصح</summary><ul>
@@ -286,6 +283,26 @@
 <a href="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya/" target="_blank" rel="noopener" title="إحصائيات زيارات الموقع"><img id="visitsImg" src="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=e11d48&amp;labelColor=111827" alt="عدد زيارات موقع YA ثانوية عامة" onerror="document.getElementById('visitsLine').classList.add('hidden')" style="width:auto;height:20px;vertical-align:middle;border-radius:4px"></a>
 </div>
 </footer>
+<div id="ratingModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ratingTitle">
+<div class="box ratingBox">
+<button type="button" class="ratingClose" id="ratingClose" aria-label="اقفل التقييم">×</button>
+<div class="ratingCard" id="ratingCard">
+<h2 id="ratingTitle"> قيّم الموقع يا بطل</h2>
+<div class="ratingSummary" id="ratingSummary">لسه ما قيّمتش الموقع على الجهاز ده — اختار النجوم وقيّم</div>
+<div class="ratingStars" id="ratingStars" role="radiogroup" aria-label="تقييمك من 1 ل5 نجوم">
+<button type="button" data-star="1" role="radio" aria-checked="false" aria-label="نجمة واحدة">★</button>
+<button type="button" data-star="2" role="radio" aria-checked="false" aria-label="نجمتين">★</button>
+<button type="button" data-star="3" role="radio" aria-checked="false" aria-label="3 نجوم">★</button>
+<button type="button" data-star="4" role="radio" aria-checked="false" aria-label="4 نجوم">★</button>
+<button type="button" data-star="5" role="radio" aria-checked="false" aria-label="5 نجوم">★</button>
+</div>
+<label for="ratingComment"><b>تعليقك (اختياري)</b></label>
+<textarea id="ratingComment" maxlength="500" placeholder="إيه أكتر حاجة عجبتك؟ وإيه اللي عايزني أحسّنه؟"></textarea>
+<div class="ratingActions"><button type="button" class="btn" id="ratingSend">ابعت تقييمي </button></div>
+<p id="ratingMsg" role="status" aria-live="polite"></p>
+<p class="ratingNote">تقييمك بيتحفظ على جهازك وبيوصلني على تيليجرام لما تدوس إرسال، واللي ظاهر فوق تقييمك على الجهاز ده بس، مش متوسط تقييم كل الطلاب.</p>
+</div>
+</div></div>
 <div id="feedbackModal" class="modal feedbackModal hidden" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
 <div class="box feedbackBox">
 <button type="button" class="feedbackClose" id="feedbackClose" aria-label="اقفل الرسالة"></button>
@@ -308,10 +325,10 @@
 <h3 data-i18n="installTitle"> تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=75"></script>
-<script src="vendor/katex/katex.min.js?v=75"></script>
-<script src="math-format.js?v=75"></script>
-<script src="app.js?v=75"></script>
-<script src="rating.js?v=75"></script>
+<script src="questions.js?v=76"></script>
+<script src="vendor/katex/katex.min.js?v=76"></script>
+<script src="math-format.js?v=76"></script>
+<script src="app.js?v=76"></script>
+<script src="rating.js?v=76"></script>
 </body>
 </html>

@@ -20,7 +20,16 @@ async function submitInner(selected){
  msg.textContent='شكرًا يا بطل تقييمك اتحفظ على جهازك، وهيفتح تيليجرام — دوس إرسال عشان يوصلني.';
  var tgUrl='https://t.me/youssef_alaidy?text='+encodeURIComponent(text);if(tgWin){tgWin.opener=null;tgWin.location.href=tgUrl}else{msg.innerHTML+=' <a href="'+tgUrl+'" target="_blank" rel="noopener">دوس هنا عشان تبعته على تيليجرام</a>'}
 }
+function openRating(){var m=$('ratingModal');if(m){m.classList.remove('hidden');var c=$('ratingClose');if(c)c.focus()}}
+function closeRating(){var m=$('ratingModal');if(m)m.classList.add('hidden');var o=$('ratingOpen');if(o)o.focus()}
 document.addEventListener('DOMContentLoaded',function(){
+ var banner=$('videoBanner');
+ try{if(banner&&localStorage.getItem('yaVideoBanner20261226')==='1')banner.classList.add('hidden')}catch(e){}
+ var bc=$('videoBannerClose');if(bc)bc.addEventListener('click',function(){if(banner)banner.classList.add('hidden');try{localStorage.setItem('yaVideoBanner20261226','1')}catch(e){}});
+ var ro=$('ratingOpen');if(ro)ro.addEventListener('click',openRating);
+ var rc=$('ratingClose');if(rc)rc.addEventListener('click',closeRating);
+ var rm=$('ratingModal');if(rm)rm.addEventListener('click',function(e){if(e.target===rm)closeRating()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rm&&!rm.classList.contains('hidden'))closeRating()});
  var box=$('ratingStars');if(!box)return;
  var r=localRating();if(r){selected=r.stars||0;if($('ratingComment'))$('ratingComment').value=r.comment||''}
  box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){selected=+b.dataset.star;paint()})});
