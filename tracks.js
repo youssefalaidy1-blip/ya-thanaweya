@@ -26,7 +26,7 @@ window.trackSubjectIds=function(grade,system,track,g3){
   if(grade==='1')return G1.concat(['b-religion']);
   if(grade==='2')return track==='arts'
    ?['b-arabic','b-english','b-french','b-history','b-geography','b-philosophy','b-psychology','b-math','b-religion']
-   :['b-arabic','b-english','b-french','b-math','b-physics','b-chemistry','b-biology','b-history','b-religion'];
+   :['b-arabic','b-english','b-french','b-math','b-physics','b-chemistry','b-history','b-religion'];
   return track==='arts'?arts:sci;
  }
  if(system==='bac'){
@@ -42,7 +42,7 @@ window.trackSubjectIds=function(grade,system,track,g3){
   if(grade==='1')return AZ1;
   if(grade==='2')return AZ.concat(track==='arts'
    ?['b-english','b-history','b-geography','b-philosophy','b-psychology','b-french']
-   :['b-english','b-physics','b-chemistry','b-biology','b-math']);
+   :['b-english','b-physics','b-chemistry','b-math']);
   return AZ.concat(track==='arts'
    ?['english','history','geography','philosophy','psychology','french']
    :['english','physics','chemistry','biology','math','math-applied']);
@@ -56,4 +56,4 @@ window.trackSubjectIds=function(grade,system,track,g3){
  const t3={med:['biology','chemistry'],eng:['math','physics'],artsbiz:['bac-economics','math','geography','statistics']}[track]||[];
  return AZ.concat(t3);
 };
-window.BASIC_VIDEOS=["az-adab", "az-balagha", "az-fiqh", "az-hadith", "az-nahw", "az-quran", "az-sarf", "az-tafsir", "az-tawhid", "b-arabic", "b-biology", "b-chemistry", "b-english", "b-french", "b-geography", "b-history", "b-integrated", "b-math", "b-philosophy", "b-physics", "b-programming", "b-psychology", "b-religion", "b-statistics", "bac-accounting", "bac-business", "bac-economics", "bac-finance"];
+window.BASIC_VIDEOS=["az-adab", "az-balagha", "az-fiqh", "az-hadith", "az-nahw", "az-quran", "az-sarf", "az-tafsir", "az-tawhid", "b-arabic", "b-chemistry", "b-english", "b-french", "b-geography", "b-history", "b-integrated", "b-math", "b-philosophy", "b-physics", "b-programming", "b-psychology", "b-religion", "bac-accounting", "bac-business", "bac-economics", "bac-finance"];
