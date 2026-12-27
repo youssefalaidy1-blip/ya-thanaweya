@@ -57,7 +57,7 @@ window.BASIC_SUBJECTS=(window.BASIC_SUBJECTS||[]).concat([
   questions:[
     ['She ___ to school every day.',['goes','go','going','gone'],0,'مع الضمير she في المضارع البسيط نضيف s للفعل، فتصبح goes.','الفاعل مفرد غائب: he / she / it.',null,null,null,null,0,'medium'],
     ['Yesterday, we ___ football.',['play','plays','played','playing'],2,'كلمة Yesterday تدل على الماضي، فنستخدم played.','ابحث عن كلمة تدل على الزمن.',null,null,null,null,0,'medium'],
-    ['I have lived here ___ 2020.',['for','since','from','at'],1,'نستخدم since مع سنة محددة كنقطة بداية، وfor مع مدة.','هل 2020 مدة أم نقطة بداية؟',null,null,null,null,0,'medium'],
+    ['We have known each other ___ five years.',['since','for','from','at'],1,'نستخدم for مع مدة زمنية مثل five years، وsince مع نقطة بداية محددة.','هل five years مدة أم نقطة بداية؟',null,null,null,null,0,'medium'],
     ['If it rains, we ___ at home.',['stay','stays','stayed','will stay'],3,'هذا شرط أول: If + مضارع بسيط، والنتيجة will + فعل في المصدر.','تذكّر قاعدة الشرط الأول.',null,null,null,null,0,'hard'],
     ['The book ___ by Ahmed last week.',['wrote','was written','writes','is write'],1,'الجملة مبنية للمجهول في الماضي، فنستخدم was + التصريف الثالث written.','الكتاب لم يكتب، بل كُتب.',null,null,null,null,0,'medium'],
     ['He is taller ___ his brother.',['then','that','to','than'],3,'مع صفة المقارنة taller نستخدم than للمقارنة بين شخصين.','المقارنة تحتاج كلمة than.',null,null,null,null,0,'hard'],

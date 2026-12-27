@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="منصة حلمك — أسئلة وملخصات لكل الصفوف">
 <title>منصة حلمك — أسئلة وملخصات وامتحانات لكل الصفوف</title>
 <meta name="theme-color" content="#0b63ce">
-<link rel="manifest" href="manifest.json?v=88">
+<link rel="manifest" href="manifest.json?v=89">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -36,11 +36,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="منصة حلمك">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=88">
-<link rel="stylesheet" href="vendor/katex/katex.min.css?v=88">
-<link rel="stylesheet" href="math-format.css?v=88">
-<link rel="stylesheet" href="rating.css?v=88">
-<link rel="stylesheet" href="pages.css?v=88">
+<link rel="stylesheet" href="style.css?v=89">
+<link rel="stylesheet" href="vendor/katex/katex.min.css?v=89">
+<link rel="stylesheet" href="math-format.css?v=89">
+<link rel="stylesheet" href="rating.css?v=89">
+<link rel="stylesheet" href="pages.css?v=89">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"منصة حلمك","alternateName":["حلمك","Helmak"],"url":"https://youssefalaidy1-blip.github.io/ya-thanaweya/"}
 </script>
@@ -48,7 +48,7 @@
 <body>
 <header>
 <img src="icon-192.png" alt="YA">
-<div class="brand"><span data-i18n="brandName">منصة حلمك</span><small data-i18n="brandSub">ملخصات وأسئلة تالتة ثانوي</small></div>
+<div class="brand"><span data-i18n="brandName">منصة حلمك</span><small data-i18n="brandSub">ملخصات وأسئلة أولى وتانية وتالتة ثانوي</small></div>
 <button id="installBtn" aria-label="تثبيت التطبيق"> ثبّت التطبيق</button>
 <nav id="subjectTabs" aria-label="صفحات المواد"></nav>
 </header>
@@ -60,7 +60,7 @@
 <div class="hero">
 <div class="heroContent">
 <h1 data-i18n="heroTitle">مِنَصَّة حلمك</h1>
-<p data-i18n="heroDesc">14 مادة للعلمي والأدبي: أسئلة بشرح بسيط + امتحانات بنمط الوزارة + مقالي بإجابات نموذجية. اجمع نقط وقلوب ونجوم </p>
+<p data-i18n="heroDesc">أولى وتانية وتالتة ثانوي — عادي وبكالوريا وأزهر: أسئلة بشرح بسيط وملخصات وفيديوهات. اجمع نقط وقلوب ونجوم</p>
 <div class="stats">
 <div class="stat"><b id="stSubjects">0</b><span data-i18n="stSubjects">مادة</span></div>
 <div class="stat"><b id="stQuestions">0</b><span data-i18n="stQuestions">سؤال</span></div>
@@ -203,7 +203,7 @@
 </nav>
 <div><button class="reportBtn" onclick="reportProblem(this)"> بلّغ عن مشكلة / اقترح تعديل على تيليجرام</button></div>
 <div class="reportNote">هيفتح تيليجرام والنص مكتوب — دوس إرسال بس.</div>
-<p style="color:#47617f;line-height:1.9;max-width:720px;margin:12px auto">منصة حلمك — أنا يوسف العايدي، وجهزت لك أسئلة وملخصات وامتحانات بنمط الوزارة لتالتة ثانوي في العربي والإنجليزي والفيزياء والكيمياء والأحياء والرياضيات والتاريخ والجغرافيا والفلسفة وعلم النفس والجيولوجيا والفرنساوي.</p>
+<p style="color:#47617f;line-height:1.9;max-width:720px;margin:12px auto">منصة حلمك — أنا يوسف العايدي، وجهزت لك أسئلة وملخصات وفيديوهات لأولى وتانية وتالتة ثانوي — عادي وبكالوريا وأزهر — وامتحانات بنمط الوزارة لتالتة ثانوي.</p>
 <div id="appVersion" style="margin-top:10px;color:#47617f;font-size:.85rem"></div>
 <div id="visitsLine" class="hidden" style="margin-top:12px"> زيارات الموقع (النهاردة / الكل):
 <a href="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya/" target="_blank" rel="noopener" title="إحصائيات زيارات الموقع"><img id="visitsImg" src="https://hits.sh/youssefalaidy1-blip.github.io/ya-thanaweya.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=e11d48&amp;labelColor=111827" alt="عدد زيارات منصة حلمك" onerror="document.getElementById('visitsLine').classList.add('hidden')" style="width:auto;height:20px;vertical-align:middle;border-radius:4px"></a>
@@ -251,15 +251,15 @@
 <h3 data-i18n="installTitle"> تثبيت التطبيق</h3><p id="installText"></p>
 <button class="btn" onclick="document.getElementById('installModal').classList.add('hidden')" data-i18n="ok">تمام</button>
 </div></div>
-<script src="questions.js?v=88"></script>
-<script src="vendor/katex/katex.min.js?v=88"></script>
-<script src="math-format.js?v=88"></script>
-<script src="basic-core1.js?v=88"></script>
-<script src="basic-core2.js?v=88"></script>
-<script src="basic-azhar.js?v=88"></script>
-<script src="basic-bac.js?v=88"></script>
-<script src="tracks.js?v=88"></script>
-<script src="app.js?v=88"></script>
-<script src="rating.js?v=88"></script>
+<script src="questions.js?v=89"></script>
+<script src="vendor/katex/katex.min.js?v=89"></script>
+<script src="math-format.js?v=89"></script>
+<script src="basic-core1.js?v=89"></script>
+<script src="basic-core2.js?v=89"></script>
+<script src="basic-azhar.js?v=89"></script>
+<script src="basic-bac.js?v=89"></script>
+<script src="tracks.js?v=89"></script>
+<script src="app.js?v=89"></script>
+<script src="rating.js?v=89"></script>
 </body>
 </html>
