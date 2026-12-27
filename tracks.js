@@ -28,16 +28,16 @@ window.trackSubjectIds=function(grade,system,track,g3){
   if(grade==='2')return (track==='arts'
    ?['b-arabic','b-english','b-french','b-history','b-geography','b-psychology','b-math','b-religion']
    :['b-arabic','b-english','b-french','b-math','b-physics','b-chemistry','b-history','b-religion']).concat(['b-national','b-sports']);
-  return (track==='arts'?arts:sci).concat(['b-national','b-sports']);
+  return (track==='arts'?arts:sci).concat(['b-religion','b-national','b-sports']);
  }
  if(system==='bac'){
   if(grade==='1')return G1.concat(['b-religion','b-national','b-sports']);
   if(grade==='2'){
    const opt={med:['b-physics','b-math'],eng:['b-chemistry','b-programming'],business:['bac-accounting','bac-business'],arts:['b-psychology','b-french']}[track]||[];
-   return ['b-arabic','b-english','b-history'].concat(opt,['bac-finance','b-national','b-sports']);
+   return ['b-arabic','b-english','b-history'].concat(opt,['bac-finance','b-religion','b-national','b-sports']);
   }
   const t3={med:['biology','chemistry'],eng:['math','physics'],business:['bac-economics','math'],arts:['geography','statistics']}[track]||[];
-  return t3.concat(['b-religion','b-national','b-sports']);
+  return ['arabic','english'].concat(t3,['b-religion','b-national','b-sports']);
  }
  if(system==='azhar'){
   if(grade==='1')return AZ1;
