@@ -27,7 +27,7 @@
   s=s.replace(/√\(([^()]*)\)/g,function(_,i){return sqrtHtml(fmtInner(i))});
   s=s.replace(/√(\d+(?:\.\d+)?|[A-Za-z])/g,function(_,i){return sqrtHtml(i)});
   s=s.replace(/\^\{?(-?\d+)\}?/g,'<sup>$1</sup>');
-  s=s.replace(/([0-9A-Za-zء-ي\)\]])([²³⁴⁵⁶⁷⁸⁹⁰⁻]+)/g,function(_,b,e){
+  s=s.replace(/([0-9A-Za-zء-ي\)\]])([¹²³⁴⁵⁶⁷⁸⁹⁰⁻]+)/g,function(_,b,e){
    var map={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'−'};
    return b+'<sup>'+e.split('').map(function(c){return map[c]||c}).join('')+'</sup>';
   });
@@ -58,7 +58,7 @@
     if(fm)return{atom:s.slice(i-fm[1].length),rest:pre.slice(0,pre.length-fm[1].length)};
     return{atom:s.slice(i),rest:pre};
   }}}return null}
-  m=s.match(/((?:جا|جتا|ظا|قتا|ظتا|لو)[²³]?\s*(?:\d+(?:\.\d+)?°?|[A-Za-zء-ي]θ?|θ)|√\d+(?:\.\d+)?|√[A-Za-zء-ي]|\d+(?:\.\d+)?(?:π|θ)?|[A-Za-zء-ي](?:[²³⁴⁵⁶⁷⁸⁹⁰⁻]+)?|\d+(?:\.\d+)?[A-Za-zء-ي](?:[²³⁴⁵⁶⁷⁸⁹⁰⁻]+)?|π|θ|∞|هـ(?:\^\([^()]*\))?)$/);
+  m=s.match(/((?:جا|جتا|ظا|قتا|ظتا|لو)[²³]?\s*(?:\d+(?:\.\d+)?°?|[A-Za-zء-ي]θ?|θ)|√\d+(?:\.\d+)?|√[A-Za-zء-ي]|\d+(?:\.\d+)?(?:π|θ)?|[A-Za-zء-ي](?:[¹²³⁴⁵⁶⁷⁸⁹⁰⁻]+)?|\d+(?:\.\d+)?[A-Za-zء-ي](?:[¹²³⁴⁵⁶⁷⁸⁹⁰⁻]+)?|π|θ|∞|هـ(?:\^\([^()]*\))?)$/);
   if(m)return{atom:m[1],rest:s.slice(0,s.length-m[1].length)};
   return null;
  }
@@ -66,7 +66,7 @@
   s=s.replace(/^\s+/,'');
   var m;
   if(/^\(/.test(s)){var d=0;for(var i=0;i<s.length;i++){if(s[i]==='(')d++;else if(s[i]===')'){d--;if(d===0)return{atom:s.slice(0,i+1),rest:s.slice(i+1)}}}return null}
-  m=s.match(/^(√\([^()]*\)|√\d+(?:\.\d+)?|√[A-Za-zء-ي]|(?:جا|جتا|ظا|قتا|ظتا|لو|sin|cos|tan)\([^()]*\)|\d+(?:\.\d+)?(?:π|θ)?|[A-Za-zء-ي](?:[²³⁴⁵⁶⁷⁸⁹⁰⁻]+)?|π|θ|∞)/);
+  m=s.match(/^(√\([^()]*\)|√\d+(?:\.\d+)?|√[A-Za-zء-ي]|(?:جا|جتا|ظا|قتا|ظتا|لو|sin|cos|tan)\([^()]*\)|\d+(?:\.\d+)?(?:π|θ)?|[A-Za-zء-ي](?:[¹²³⁴⁵⁶⁷⁸⁹⁰⁻]+)?|π|θ|∞)/);
   if(m)return{atom:m[1],rest:s.slice(m[1].length)};
   return null;
  }
@@ -168,7 +168,7 @@
   if(/^(د[سصعمنز]|دم|دز)$/.test(t))return true;
   if(/^(جا|جتا|ظا|قتا|ظتا|لو)(?:[²³]|[0-9٠-٩])?(?:[ء-ي]|\d|θ|\(.*\))$/.test(t))return true;
   if(/^[A-Z][a-z]?(?:[0-9₀₁₂₃₄₅₆₇₈₉]+)?(?:[A-Z][a-z]?(?:[0-9₀₁₂₃₄₅₆₇₈₉]+)?)*[↑↓]$/.test(t))return true;
-  if(/^[0-9٠-٩]+[ء-يA-Za-zπθ](?:[²³⁴⁵⁶⁷⁸⁹⁰⁻]+)?$/.test(t))return true;
+  if(/^[0-9٠-٩]+[ء-يA-Za-zπθ](?:[¹²³⁴⁵⁶⁷⁸⁹⁰⁻]+)?$/.test(t))return true;
   if(/^[ء-يA-Za-z][0-9٠-٩]+$/.test(t))return true;
   if(/[=×÷\/^√∫πθλΔ∞≤≥≠≈→±]/.test(t)&&!/^[ء-ي]{3,}$/.test(t.replace(/[^ء-ي]/g,'')))return true;
   if(/^[()[\]0-9٠-٩,.\-+×÷\/^√πθ=<>|]+$/.test(t))return true;
