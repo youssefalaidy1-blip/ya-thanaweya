@@ -69,8 +69,10 @@
   function showToast(kind, name) {
     const now = Date.now();
     /* منع الإزعاج: رسالة واحدة كل 45 ثانية على الأقل، ما عدا إكمال باب/امتحان */
-    const important = kind === 'chapterDone' || kind === 'examDone' || kind === 'half';
-    if (!important && now - lastShownAt < 45000) return;
+    const important = kind === 'chapterDone' || kind === 'examDone' || kind === 'half' || kind === 'roundDone';
+    const entry = kind === 'subject' || kind === 'chapter';
+    if (entry && now - lastShownAt < 3000) return;
+    if (!important && !entry && now - lastShownAt < 45000) return;
     if (important && now - lastShownAt < 8000) return;
     lastShownAt = now;
     toastIndex = (toastIndex + 1) % items.length;
