@@ -57,4 +57,4 @@ window.trackSubjectIds=function(grade,system,track,g3){
  const t3={med:['biology','chemistry'],eng:['math','physics'],artsbiz:['bac-economics','math','geography','statistics']}[track]||[];
  return AZ.concat(t3);
 };
-window.BASIC_VIDEOS=["az-adab", "az-balagha", "az-fiqh", "az-hadith", "az-nahw", "az-quran", "az-sarf", "az-tafsir", "az-tawhid", "b-arabic", "b-chemistry", "b-english", "b-french", "b-geography", "b-history", "b-integrated", "b-math", "b-philosophy", "b-physics", "b-programming", "b-psychology", "b-religion", "bac-accounting", "bac-business", "bac-economics", "bac-finance", "b-national", "b-sports", "bac2-arabic-poetry"];
+window.BASIC_VIDEOS=["az-adab", "az-balagha", "az-fiqh", "az-hadith", "az-nahw", "az-quran", "az-sarf", "az-tafsir", "az-tawhid", "b-arabic", "b-chemistry", "b-english", "b-french", "b-geography", "b-history", "b-integrated", "b-math", "b-philosophy", "b-physics", "b-programming", "b-psychology", "b-religion", "bac-accounting", "bac-business", "bac-economics", "bac-finance", "b-national", "b-sports", "bac2-arabic-poetry", "b-biology", "b-statistics"];
