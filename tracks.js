@@ -20,32 +20,33 @@ const AZ=['az-quran','az-fiqh','az-tawhid','az-tafsir','az-hadith','az-nahw','az
 const G1=['b-arabic','b-english','b-math','b-integrated','b-history','b-philosophy','b-french','b-programming'];
 const AZ1=AZ.concat(['b-integrated','b-history','b-math','b-philosophy','b-english','b-french','b-programming']);
 window.trackSubjectIds=function(grade,system,track,g3){
- const sci=g3.filter(s=>s.branch==='مشترك'||s.branch==='علمي').map(s=>s.id);
- const arts=g3.filter(s=>s.branch==='مشترك'||s.branch==='أدبي').map(s=>s.id);
+ const EXTRA3=['geology','philosophy','psychology','math-applied'];
+ const sci=g3.filter(s=>(s.branch==='مشترك'||s.branch==='علمي')&&!EXTRA3.includes(s.id)).map(s=>s.id);
+ const arts=g3.filter(s=>(s.branch==='مشترك'||s.branch==='أدبي')&&!EXTRA3.includes(s.id)).map(s=>s.id);
  if(system==='regular'){
-  if(grade==='1')return G1.concat(['b-religion']);
-  if(grade==='2')return track==='arts'
-   ?['b-arabic','b-english','b-french','b-history','b-geography','b-philosophy','b-psychology','b-math','b-religion']
-   :['b-arabic','b-english','b-french','b-math','b-physics','b-chemistry','b-history','b-religion'];
-  return track==='arts'?arts:sci;
+  if(grade==='1')return G1.concat(['b-religion','b-national','b-sports']);
+  if(grade==='2')return (track==='arts'
+   ?['b-arabic','b-english','b-french','b-history','b-geography','b-psychology','b-math','b-religion']
+   :['b-arabic','b-english','b-french','b-math','b-physics','b-chemistry','b-history','b-religion']).concat(['b-national','b-sports']);
+  return (track==='arts'?arts:sci).concat(['b-national','b-sports']);
  }
  if(system==='bac'){
-  if(grade==='1')return G1.concat(['b-religion']);
+  if(grade==='1')return G1.concat(['b-religion','b-national','b-sports']);
   if(grade==='2'){
    const opt={med:['b-physics','b-math'],eng:['b-chemistry','b-programming'],business:['bac-accounting','bac-business'],arts:['b-psychology','b-french']}[track]||[];
-   return ['b-arabic','b-english','b-history'].concat(opt,['bac-finance']);
+   return ['b-arabic','b-english','b-history'].concat(opt,['bac-finance','b-national','b-sports']);
   }
-  const t3={med:['biology','chemistry'],eng:['math','math-applied','physics'],business:['bac-economics','math'],arts:['geography','statistics']}[track]||[];
-  return t3.concat(['b-religion']);
+  const t3={med:['biology','chemistry'],eng:['math','physics'],business:['bac-economics','math'],arts:['geography','statistics']}[track]||[];
+  return t3.concat(['b-religion','b-national','b-sports']);
  }
  if(system==='azhar'){
   if(grade==='1')return AZ1;
   if(grade==='2')return AZ.concat(track==='arts'
-   ?['b-english','b-history','b-geography','b-philosophy','b-psychology','b-french']
+   ?['b-english','b-history','b-geography','b-psychology','b-french']
    :['b-english','b-physics','b-chemistry','b-math']);
   return AZ.concat(track==='arts'
-   ?['english','history','geography','philosophy','psychology','french']
-   :['english','physics','chemistry','biology','math','math-applied']);
+   ?['english','history','geography','french']
+   :['english','physics','chemistry','biology','math']);
  }
  /* بكالوريا أزهرية */
  if(grade==='1')return AZ1;
@@ -56,4 +57,4 @@ window.trackSubjectIds=function(grade,system,track,g3){
  const t3={med:['biology','chemistry'],eng:['math','physics'],artsbiz:['bac-economics','math','geography','statistics']}[track]||[];
  return AZ.concat(t3);
 };
-window.BASIC_VIDEOS=["az-adab", "az-balagha", "az-fiqh", "az-hadith", "az-nahw", "az-quran", "az-sarf", "az-tafsir", "az-tawhid", "b-arabic", "b-chemistry", "b-english", "b-french", "b-geography", "b-history", "b-integrated", "b-math", "b-philosophy", "b-physics", "b-programming", "b-psychology", "b-religion", "bac-accounting", "bac-business", "bac-economics", "bac-finance"];
+window.BASIC_VIDEOS=["az-adab", "az-balagha", "az-fiqh", "az-hadith", "az-nahw", "az-quran", "az-sarf", "az-tafsir", "az-tawhid", "b-arabic", "b-chemistry", "b-english", "b-french", "b-geography", "b-history", "b-integrated", "b-math", "b-philosophy", "b-physics", "b-programming", "b-psychology", "b-religion", "bac-accounting", "bac-business", "bac-economics", "bac-finance", "b-national", "b-sports"];

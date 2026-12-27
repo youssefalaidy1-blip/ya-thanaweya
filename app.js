@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=93;
+let branch='الكل',cur=null,baseCur=null,qi=0,score=0,hearts=3,heartsLimit=false,roundPhase='open',lastChoice=null,restoringRound=false,streak=0,answered=0,correctCount=0,mistakes=[],timer=null,timeLeft=60,locked=false,hintUsed=false,isRetry=false,selectedChapter=-1,selectedDiff='medium',modeLabel='',sessionPointsAdded=false,examMode=false,examEnd=0,examTotalSec=0,challenge=null,qStart=0,qTimes=[],qDeadline=0,examAdvanceTimer=null,_lastRoundSave=0;const DATA_VER=94;let _halfReminded=false;function remind(kind,name){try{document.dispatchEvent(new CustomEvent('ya-remembrance',{detail:{kind:kind,name:name||''}}))}catch(e){}}function remindHalf(){try{if(!_halfReminded&&cur&&cur.questions&&cur.questions.length>=4&&answered>=Math.ceil(cur.questions.length/2)&&answered<cur.questions.length){_halfReminded=true;remind('half')}}catch(e){}}
 /* اختيار الصف والنظام والقسم — بيتحفظ على الجهاز */
 const GRADE3_DATA=DATA.slice();
 const BASIC_DATA=(window.BASIC_SUBJECTS||[]).map(x=>Object.assign({},x,{basic:true,qcount:(x.questions||[]).length}));
@@ -67,7 +67,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr(' ثبّت التطبيق',' Install app');
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v93 · ','Version v93 · ')+allQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v94 · ','Version v94 · ')+allQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyTrack();applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr(' انت أوفلاين، نقطك محفوظة على جهازك',' You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -81,7 +81,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub.basic){if(!sub._loaded){sub.questions.forEach(q=>{q._chapter=q[9];q._diff=q[10]});sub._loaded=true}return Promise.resolve(sub)}if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=93';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=94';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){delete _qLoading[sub.id];reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>{delete _qLoading[sub.id];reject(new Error('load failed'))};document.head.appendChild(sc)});
@@ -221,7 +221,7 @@ function renderSubjectControls(){if(!baseCur)return;['examBtn','quickBtn','revie
  $('startBtn').disabled=!total;
  $('startBtn').textContent=total?(' '+tr('ابدأ مراجعة','Start review')+' '+chapterName+' · '+dName+' · '+total+' '+tr('سؤال','questions')):tr('مفيش أسئلة بالاختيار ده','No questions for this choice');
 }
-function selectChapter(i){selectedChapter=i;renderSubjectControls()}
+function selectChapter(i){selectedChapter=i;renderSubjectControls();if(i>=0&&baseCur)remind('chapter','باب '+(i+1)+': '+baseCur.chapters[i])}
 function selectDiff(d){if(d==='hard'&&!hardUnlocked(baseCur)){selectedDiff='medium'}else selectedDiff=d==='hard'?'hard':'medium';renderSubjectControls()}
 /* العدد بيتحسب تلقائي: طول الأسئلة المحمّلة لو المادة اتفتحت، وإلا qcount اللي في بيانات المادة */
 function totalQ(){return DATA.reduce((a,s)=>a+((s._loaded&&s.questions.length)?s.questions.length:(s.qcount||s.questions.length)),0)}
@@ -250,13 +250,13 @@ function summaryPointHtml(p){
  body=body.replace(/^([^:：<]{2,42})([:：])\s*/,'<b class="sumTerm">$1$2</b> ');
  return `<li class="sumPoint sum-${cls}"><span class="sumTag">${label}</span><p>${body}</p></li>`;
 }
-function videoBlock(src,label){return `<div class="chapterVideo"><h4>${label}</h4><video controls preload="none" playsinline src="${src}?v=93"></video></div>`}
+function videoBlock(src,label){return `<div class="chapterVideo"><h4>${label}</h4><video controls preload="none" playsinline src="${src}?v=94"></video></div>`}
 function summariesHtml(summaries,chapters){
  const legend=`<div class="sumLegend" aria-label="دليل ألوان الملخص"><span class="sum-def">تعريف</span><span class="sum-law">قانون</span><span class="sum-example">مثال محلول</span><span class="sum-mistake">خطأ شائع</span><span class="sum-method">طريقة حل</span><span class="sum-note">ملحوظة</span></div>`;
  const basicsMap={physics:[['videos/physics-basics.mp4','أساسيات الفيزياء ١'],['videos/physics-basics2.mp4','أساسيات الفيزياء ٢']],chemistry:[['videos/chemistry-basics.mp4','أساسيات الكيمياء ١'],['videos/chemistry-basics2.mp4','أساسيات الكيمياء ٢']],math:[['videos/math-basics.mp4','أساسيات الرياضيات']],biology:[['videos/biology-basics.mp4','أساسيات الأحياء']],arabic:[['videos/arabic-basics.mp4','أساسيات العربي']],english:[['videos/english-basics.mp4','أساسيات الإنجليزي']],french:[['videos/french-basics.mp4','أساسيات الفرنساوي']],geography:[['videos/geography-basics.mp4','أساسيات الجغرافيا']],history:[['videos/history-basics.mp4','أساسيات التاريخ']],'math-applied':[['videos/math-applied-basics.mp4','أساسيات الرياضيات التطبيقية']],statistics:[['videos/statistics-basics.mp4','أساسيات الإحصاء']],geology:[['videos/geology-basics.mp4','أساسيات الجيولوجيا']],philosophy:[['videos/philosophy-basics.mp4','أساسيات الفلسفة والمنطق']],psychology:[['videos/psychology-basics.mp4','أساسيات علم النفس والاجتماع']]};
  const bl=baseCur.basic?((window.BASIC_VIDEOS||[]).includes(baseCur.id)?[['videos/'+baseCur.id+'-basics.mp4','فيديو أساسيات '+baseCur.name]]:[]):(basicsMap[baseCur.id]||[]);
  const basics=bl.length?`<details class="bookPage" open><summary><span class="bookChapter">أساسيات</span> أساسيات ${esc(baseCur.name)} قبل ما تبدأ</summary>${bl.map(v=>videoBlock(v[0],v[1])).join('')}</details>`:'';
- const book=baseCur.basic?'':`<div class="videoSoon" style="margin:10px 0"><a href="books/${baseCur.id}.pdf" target="_blank" rel="noopener">حمّل كتاب ملخص ${esc(baseCur.name)} PDF</a></div>`;
+ const book=(baseCur.basic&&!['b-national','b-sports'].includes(baseCur.id))?'':`<div class="videoSoon" style="margin:10px 0"><a href="books/${baseCur.id}.pdf" target="_blank" rel="noopener">حمّل كتاب ملخص ${esc(baseCur.name)} PDF</a></div>`;
  return book+basics+legend+summaries.map((s,i)=>`<details class="bookPage" ${i===0?'open':''}><summary><span class="bookChapter">باب ${i+1}</span> ${esc(chapters[i]||s[0])}</summary>${baseCur.basic?'':videoBlock('videos/'+baseCur.id+'-'+(i+1)+'.mp4','فيديو ١: شرح الباب')+videoBlock('videos/'+baseCur.id+'-'+(i+1)+'-solve.mp4','فيديو ٢: حل مسائل')+videoBlock('videos/'+baseCur.id+'-'+(i+1)+'-quiz.mp4','فيديو ٣: أسئلة وتدريب')}<button type="button" class="btn ghost printSummaryBtn" onclick="printSummary(${i})">اطبع ملخص الباب ده</button><ul class="sumList">${s[1].map(summaryPointHtml).join('')}</ul></details>`).join('');
 }
 function printSummary(i){
@@ -272,7 +272,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  renderTrackCard();const hd=document.querySelector('[data-i18n="heroDesc"]');if(hd)hd.textContent=trackLabel()+': '+DATA.length+' مادة — أسئلة بشرح بسيط وملخصات لكل باب. اجمع نقط وقلوب ونجوم';
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v93 · ','Version v93 · ')+allQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v94 · ','Version v94 · ')+allQ()+tr(' سؤال',' questions');
  $('stDone').textContent=Object.keys(progress).filter(k=>progress[k].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -287,12 +287,12 @@ function goHome(){_openReq++;clearInterval(timer);clearExamAdvance();examMode=fa
 let _openReq=0;async function openSubject(id,keepSel,skipRecord){const _req=++_openReq;clearInterval(timer);clearExamAdvance();baseCur=DATA.find(s=>s.id===id);cur=baseCur;if(!cur)return;if(!keepSel){selectedChapter=-1;selectedDiff='medium'}try{history.replaceState(null,'','#'+id)}catch(e){}renderTabs(id);if(!skipRecord)recordOpen(id);$('subTitle').textContent=subjName(cur);$('subDesc').textContent=tr('بجهز الأسئلة…','Loading questions…');if(challenge&&challenge.subjectId!==id){challenge=null;const cn=$('challengeNote');if(cn)cn.textContent=''}['chapterGrid','diffRow','summaries','diffNote','heartsNote','masteryBoard'].forEach(x=>{const el=$(x);if(el)el.innerHTML=''});['startBtn','examBtn','quickBtn','review20Btn','printBtn','challengeBtn'].forEach(x=>{const el=$(x);if(el)el.disabled=true});const ht=$('heartsToggle');if(ht)ht.checked=false;show('subjectView');renderResumeBanner();try{await loadQuestions(cur)}catch(e){if(_req!==_openReq)return;$('subDesc').innerHTML=tr('مش قادر أحمّل أسئلة المادة، جرّب تاني وانت أونلاين. ','Could not load questions, try again online. ')+'<button class="btn" onclick="openSubject(\''+id+'\')">حاول تاني</button>';return}if(_req!==_openReq)return;$('subDesc').textContent=subjDesc(cur)+' ('+cur.questions.length+' '+tr('سؤال','questions')+' · '+cur.chapters.length+' '+tr('أبواب','chapters')+')';
  $('summaries').innerHTML=summariesHtml(cur.summaries,baseCur.chapters);
  const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content','أنا جهزت لك '+cur.name+' ('+trackLabel()+') على منصة حلمك: ملخصات وأسئلة بشرح بسيط وامتحان بنمط الوزارة ومراجعة أخطاء.');
- renderSubjectControls()}
+ renderSubjectControls();if(!skipRecord)remind('subject',cur.name)}
 $('startBtn').onclick=()=>{if(!confirmOverwriteRound())return;if(!ensureName())return;const qs=filteredQuestions();if(!qs.length)return;
  clearRound();heartsLimit=!!($('heartsToggle')&&$('heartsToggle').checked);
  cur=Object.assign({},baseCur,{questions:shuffle(qs)});
  modeLabel=(selectedChapter<0?'المادة كلها':'باب '+(selectedChapter+1)+': '+baseCur.chapters[selectedChapter])+' · '+diffName(selectedDiff)+(heartsLimit?' · ٣ قلوب':' · من غير حد قلوب');
- isRetry=false;examMode=false;challenge=null;sessionPointsAdded=false;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];qTimes=[];roundPhase='open';lastChoice=null;show('quizView');renderQ()};
+ isRetry=false;examMode=false;challenge=null;sessionPointsAdded=false;_halfReminded=false;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];qTimes=[];roundPhase='open';lastChoice=null;show('quizView');renderQ()};
 function pickExamQuestions(n){const pool=baseCur.questions.filter(q=>q[6]!=='essay'&&(hardUnlocked(baseCur)||q._diff==='medium'));const weights=CHAPTER_WEIGHTS[baseCur.id]||baseCur.chapters.map(()=>1);
  let picked=[],used=new Set();
  baseCur.chapters.forEach((_,ci)=>{const quota=Math.max(1,Math.round(n*(weights[ci]||0)/100));const qs=shuffle(pool.filter(q=>q._chapter===ci));qs.slice(0,quota).forEach(q=>{if(picked.length<n&&!used.has(q)){used.add(q);picked.push(q)}})});
@@ -301,7 +301,7 @@ function pickExamQuestions(n){const pool=baseCur.questions.filter(q=>q[6]!=='ess
 function startExam(n,minutes,label,qsOverride,pendingChallenge){if(!confirmOverwriteRound())return false;if(!ensureName())return false;const qs=qsOverride||pickExamQuestions(n);if(!qs.length)return false;challenge=pendingChallenge||null;
  clearRound();heartsLimit=false;
  cur=Object.assign({},baseCur,{questions:qs});modeLabel=label;isRetry=false;examMode=true;examTotalSec=minutes*60;examEnd=Date.now()+examTotalSec*1000;
- sessionPointsAdded=false;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];qTimes=[];roundPhase='open';lastChoice=null;show('quizView');renderQ();return true}
+ sessionPointsAdded=false;_halfReminded=false;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];qTimes=[];roundPhase='open';lastChoice=null;show('quizView');renderQ();return true}
 $('examBtn').onclick=()=>{const spec=examSpecFor(baseCur);startExam(spec[0],spec[1],baseCur.basic?' امتحان المادة':' امتحان بنمط الوزارة (تقريبي)')};
 $('quickBtn').onclick=()=>{const n=Math.min(10,examPool(baseCur).length);startExam(n,5,' امتحان سريع '+n+' أسئلة / 5 دقايق')};
 $('review20Btn').onclick=()=>{const pool=baseCur.questions.filter(q=>q[6]!=='essay'&&(hardUnlocked(baseCur)||q._diff==='medium'));
@@ -402,7 +402,7 @@ function showEssay(){if(locked||window._essayShown)return;const box=$('essayBox'
  const rub=essayRubric(q,box.value);const pts=essayPoints(rub);
  f.innerHTML=(rub?('<b>✓ غطيت '+rub.pct+'% من النقط الأساسية ('+rub.hit.length+' من '+(rub.hit.length+rub.miss.length)+')</b> — المرادفات بتتحسب. التصحيح بالكلمات، مش بيقيس الفهم.'+(rub.hit.length?'<br>✓ موجود: '+rub.hit.map(esc).join('، '):'')+(rub.miss.length?'<br>✕ ناقص: '+rub.miss.map(esc).join('، '):'')+'<br> لو قيّمت نفسك «صح» هتاخد <b>'+pts+' من 150 نقطة</b>.'+(rub.listLike?'<br>دي قائمة كلمات مش جملة شارحة، فالنقط بسقف 40% رغم تغطيتك '+rub.pct+'%. اكتبها جملة شارحة المرة الجاية.':'')+(rub.pct>=60&&!rub.listLike?'<br>إجابتك قريبة من النموذجية، راجعها وقيّم نفسك بصدق.':rub.pct<60?'<br>لسه ناقصك نقط أساسية، كمّلها من النموذج تحت.':'')+'<br><br>'):('<b>ملحوظة:</b> السؤال ده مالوش تصحيح آلي — قارن بالنموذج وقيّم نفسك للمراجعة بس.<br><br>'))+'<b> الإجابة النموذجية:</b><br>'+fmtMath(esc(modelText(q)))+'<br><br>قارن إجابتك بيها: جبت النقط الأساسية؟<div class="gradeRow"><button class="btn" onclick="gradeEssay(true)">✓ إجابتي صح (+'+pts+' نقطة)</button><button class="btn ghost" onclick="gradeEssay(false)">✕ لسه ناقصاني</button></div>';
  $('hintBtn').classList.add('hidden');saveRound();}
-function gradeEssay(ok){if(locked)return;locked=true;answered++;roundPhase='feedback';lastChoice=null;const q=cur.questions[qi];const box=$('essayBox');
+function gradeEssay(ok){if(locked)return;locked=true;answered++;remindHalf();roundPhase='feedback';lastChoice=null;const q=cur.questions[qi];const box=$('essayBox');
  const rub=essayRubric(q,window._essaySnapshot!=null?window._essaySnapshot:(box?box.value:''));const pts=ok?essayPoints(rub):0;
  const effectiveOk=ok&&!!rub&&rub.qualityOk&&rub.pct>=50;
  recordMastery(q,effectiveOk);recordDifficultyProgress(q);qTimes.push((Date.now()-qStart)/1000);
@@ -414,7 +414,7 @@ function gradeEssay(ok){if(locked)return;locked=true;answered++;roundPhase='feed
  $('nextBtn').classList.remove('hidden');
  $('nextBtn').textContent=((heartsLimit&&hearts<=0)||qi>=cur.questions.length-1)?tr('شوف النتيجة ','See result '):tr('التالي ⬅','Next ⬅');saveRound();}
 function answer(i){
- if(locked)return;locked=true;answered++;
+ if(locked)return;locked=true;answered++;remindHalf();
  const q=cur.questions[qi],ok=i===q[2];recordMastery(q,ok);recordDifficultyProgress(q);qTimes.push((Date.now()-qStart)/1000);
  roundPhase='feedback';lastChoice=i;
  if(examMode){if(ok){correctCount++;score+=20}else{mistakes.push({q:q[0],correct:q[1][q[2]],explain:q[3],ref:q})}
@@ -452,7 +452,7 @@ function finish(){
  $('retryBtn').classList.toggle('hidden',!mistakes.length);
  if(!isRetry&&!examMode){const p=progress[baseCur.id]||{};p.best=Math.max(p.best||0,score);p.modes=p.modes||{};const mk=selectedChapter+'_'+selectedDiff;p.modes[mk]=Math.max(p.modes[mk]||0,score);if(!examMode&&selectedChapter<0&&selectedDiff==='medium'&&doneAll&&(!heartsLimit||hearts>0)){p.mediumComplete=true;if(hardUnlocked(baseCur))p.done=true}progress[baseCur.id]=p;save()}
  if(hardJustUnlocked){$('resText').textContent+=' · مبروك! خلصت المتوسط وفتحت أسئلة الصعب في المادة دي.';hardJustUnlocked=false}
- show('resultView');
+ show('resultView');remind(examMode?'examDone':(selectedChapter>=0&&doneAll?'chapterDone':'roundDone'),selectedChapter>=0&&baseCur?('باب '+(selectedChapter+1)+': '+baseCur.chapters[selectedChapter]):'');
 }
 $('retryBtn').onclick=()=>{if(!mistakes.length)return;clearRound();examMode=false;heartsLimit=false;challenge=null;const qs=mistakes.map(m=>m.ref);cur=Object.assign({},baseCur,{questions:qs});modeLabel=' مراجعة الغلطات';isRetry=true;qi=0;score=0;hearts=3;streak=0;answered=0;correctCount=0;mistakes=[];roundPhase='open';lastChoice=null;show('quizView');renderQ()};
 $('shareBtn').onclick=async()=>{const cl=$('challengeLink');const t=challenge&&cl&&cl.value?`${profile.name} جاب ${correctCount} من ${cur.questions.length} في تحدي ${cur.name} تقدر تعديه؟ العب نفس الـ10 أسئلة: ${cl.value}`:`${profile.name} جاوب ${countPhrase(answered)} من أصل ${countPhrase(cur.questions.length)} في ${cur.name}، الصح ${correctCount} (${modeLabel}) وجمع ${score} نقطة على منصة حلمك ${location.origin+location.pathname}`;
