@@ -58,7 +58,7 @@ installTitle:[' تثبيت التطبيق',' Install the app'],
 ok:['تمام','OK'],
 brandName:['منصة حلمك','منصة حلمك']};
 const SUBJECT_EN={arabic:'Arabic',english:'English',physics:'Physics',chemistry:'Chemistry',biology:'Biology',math:'Pure Mathematics','math-applied':'Applied Mathematics',history:'History',geography:'Geography',philosophy:'Philosophy & Logic',psychology:'Psychology & Sociology',geology:'Geology & Environment',french:'Second Language (French)'};
-const SUBJECT_DESC_EN={arabic:'I prepared literature, reading, grammar and spelling for you — the base of your total.',english:'I prepared grammar, vocabulary, reading and The Count of Monte Cristo for you.',physics:'I prepared electricity, magnetism, AC, semiconductors and modern physics, with step-by-step solved problems.',chemistry:'I prepared 5 chapters: transition elements, analysis, equilibrium, electrochemistry and organic + an interactive lab your choice runs.',biology:'I prepared 5 chapters: support & movement, hormonal coordination, reproduction, immunity, and molecular biology.',math:'I prepared binomial theorem, complex numbers, spatial geometry and calculus — on its own.',"math-applied":'I prepared statics, dynamics and projectiles — on its own.',history:'I prepared modern Egyptian history and the Arab world.',geography:'I prepared political and economic geography: the state, borders, blocs and alliances.',philosophy:'I prepared applied & environmental philosophy, bioethics, and inductive & symbolic logic.',psychology:'I prepared psychology & sociology: learning, intelligence, personality and socialization.',geology:'I prepared rocks, minerals, earthquakes, environment and resources.',french:'I prepared French as an optional second language: Grammaire et vocabulaire.'};
+const SUBJECT_DESC_EN={arabic:'I prepared literature, reading, grammar and spelling for you — the base of your total.',english:'I prepared grammar, vocabulary, reading and The Count of Monte Cristo for you.',physics:'I prepared electricity, magnetism, AC, semiconductors and modern physics, with step-by-step solved problems.',chemistry:'I prepared 5 chapters: transition elements, analysis, equilibrium, electrochemistry and organic + an interactive lab your choice runs.',biology:'I prepared 5 chapters: support & movement, hormonal coordination, reproduction, immunity, and molecular biology.',math:'I prepared binomial theorem, complex numbers, spatial geometry and calculus — on its own.',"math-applied":'I prepared statics, dynamics and projectiles — on its own.',history:'I prepared modern Egyptian history and the Arab world.',geography:'I prepared political and economic geography: the state, borders, blocs and alliances.',philosophy:'I prepared applied & environmental philosophy, bioethics, and inductive & symbolic logic.',psychology:'I prepared psychology & sociology: learning, intelligence, personality and socialization.',geology:'I prepared rocks, minerals, earthquakes, environment and resources.',french:'I prepared French as an optional second language: Le club des sportifs, Le club des gourmands, Le club des explorateurs, Le club des voyageurs.'};
 function subjDesc(s){return LANG==='en'?(SUBJECT_DESC_EN[s.id]||s.desc):s.desc}
 function branchName(b){return LANG==='en'?({'مشترك':'Common','علمي':'Science','أدبي':'Literary'}[b]||b):b}
 function subjName(s){return LANG==='en'?(SUBJECT_EN[s.id]||s.name):s.name}
@@ -67,7 +67,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr(' ثبّت التطبيق',' Install app');
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v97 · ','Version v97 · ')+allQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v98 · ','Version v98 · ')+allQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyTrack();applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr(' انت أوفلاين، نقطك محفوظة على جهازك',' You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -81,7 +81,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub.basic){if(!sub._loaded){sub.questions.forEach(q=>{q._chapter=q[9];q._diff=q[10]});sub._loaded=true}return Promise.resolve(sub)}if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=97';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=98';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){delete _qLoading[sub.id];reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>{delete _qLoading[sub.id];reject(new Error('load failed'))};document.head.appendChild(sc)});
@@ -250,7 +250,7 @@ function summaryPointHtml(p){
  body=body.replace(/^([^:：<]{2,42})([:：])\s*/,'<b class="sumTerm">$1$2</b> ');
  return `<li class="sumPoint sum-${cls}"><span class="sumTag">${label}</span><p>${body}</p></li>`;
 }
-function videoBlock(src,label){return `<div class="chapterVideo"><h4>${label}</h4><video controls preload="none" playsinline src="${src}?v=97"></video></div>`}
+function videoBlock(src,label){return `<div class="chapterVideo"><h4>${label}</h4><video controls preload="none" playsinline src="${src}?v=98"></video></div>`}
 function summariesHtml(summaries,chapters){
  const legend=`<div class="sumLegend" aria-label="دليل ألوان الملخص"><span class="sum-def">تعريف</span><span class="sum-law">قانون</span><span class="sum-example">مثال محلول</span><span class="sum-mistake">خطأ شائع</span><span class="sum-method">طريقة حل</span><span class="sum-note">ملحوظة</span></div>`;
  const basicsMap={physics:[['videos/physics-basics.mp4','أساسيات الفيزياء ١'],['videos/physics-basics2.mp4','أساسيات الفيزياء ٢']],chemistry:[['videos/chemistry-basics.mp4','أساسيات الكيمياء ١'],['videos/chemistry-basics2.mp4','أساسيات الكيمياء ٢']],math:[['videos/math-basics.mp4','أساسيات الرياضيات']],biology:[['videos/biology-basics.mp4','أساسيات الأحياء']],arabic:[['videos/arabic-basics.mp4','أساسيات العربي']],english:[['videos/english-basics.mp4','أساسيات الإنجليزي']],french:[['videos/french-basics.mp4','أساسيات الفرنساوي']],geography:[['videos/geography-basics.mp4','أساسيات الجغرافيا']],history:[['videos/history-basics.mp4','أساسيات التاريخ']],'math-applied':[['videos/math-applied-basics.mp4','أساسيات الرياضيات التطبيقية']],statistics:[['videos/statistics-basics.mp4','أساسيات الإحصاء']],geology:[['videos/geology-basics.mp4','أساسيات الجيولوجيا']],philosophy:[['videos/philosophy-basics.mp4','أساسيات الفلسفة والمنطق']],psychology:[['videos/psychology-basics.mp4','أساسيات علم النفس والاجتماع']]};
@@ -272,7 +272,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  renderTrackCard();const hd=document.querySelector('[data-i18n="heroDesc"]');if(hd)hd.textContent=trackLabel()+': '+DATA.length+' مادة — أسئلة بشرح بسيط وملخصات لكل باب. اجمع نقط وقلوب ونجوم';
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v97 · ','Version v97 · ')+allQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v98 · ','Version v98 · ')+allQ()+tr(' سؤال',' questions');
  $('stDone').textContent=DATA.filter(s=>progress[s.id]&&progress[s.id].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
