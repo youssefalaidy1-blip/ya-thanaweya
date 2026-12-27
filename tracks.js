@@ -34,7 +34,7 @@ window.trackSubjectIds=function(grade,system,track,g3){
   if(grade==='1')return G1.concat(['b-religion','b-national','b-sports']);
   if(grade==='2'){
    const opt={med:['b-physics','b-math'],eng:['b-chemistry','b-programming'],business:['bac-accounting','bac-business'],arts:['b-psychology','b-french']}[track]||[];
-   return ['b-arabic','b-english','b-history'].concat(opt,['bac-finance','b-religion','b-national','b-sports']);
+   return ['b-arabic','bac2-arabic-poetry','b-english','b-history'].concat(opt,['bac-finance','b-religion','b-national','b-sports']);
   }
   const t3={med:['biology','chemistry'],eng:['math','physics'],business:['bac-economics','math'],arts:['geography','statistics']}[track]||[];
   return ['arabic','english'].concat(t3,['b-religion','b-national','b-sports']);
@@ -57,4 +57,4 @@ window.trackSubjectIds=function(grade,system,track,g3){
  const t3={med:['biology','chemistry'],eng:['math','physics'],artsbiz:['bac-economics','math','geography','statistics']}[track]||[];
  return AZ.concat(t3);
 };
-window.BASIC_VIDEOS=["az-adab", "az-balagha", "az-fiqh", "az-hadith", "az-nahw", "az-quran", "az-sarf", "az-tafsir", "az-tawhid", "b-arabic", "b-chemistry", "b-english", "b-french", "b-geography", "b-history", "b-integrated", "b-math", "b-philosophy", "b-physics", "b-programming", "b-psychology", "b-religion", "bac-accounting", "bac-business", "bac-economics", "bac-finance", "b-national", "b-sports"];
+window.BASIC_VIDEOS=["az-adab", "az-balagha", "az-fiqh", "az-hadith", "az-nahw", "az-quran", "az-sarf", "az-tafsir", "az-tawhid", "b-arabic", "b-chemistry", "b-english", "b-french", "b-geography", "b-history", "b-integrated", "b-math", "b-philosophy", "b-physics", "b-programming", "b-psychology", "b-religion", "bac-accounting", "bac-business", "bac-economics", "bac-finance", "b-national", "b-sports", "bac2-arabic-poetry"];
