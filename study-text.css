@@ -1,0 +1,58 @@
+/* شكل اتجاه النص لوحده: الإنجليزي والفرنساوي من الشمال لليمين،
+   والمسألة الرياضية في مربع واضح زي الكتاب. */
+.latinText{direction:ltr;unicode-bidi:isolate;text-align:left}
+.latinBlock{display:block;margin:.35em 0;line-height:1.85}
+#qText,.opt,.feedback,.model,.mistakeCard,.sumPoint p,#hint{unicode-bidi:plaintext}
+#qText[dir="ltr"],.opt[dir="ltr"]{text-align:left}
+#qText[dir="rtl"],.opt[dir="rtl"]{text-align:right}
+.opt .optMark{unicode-bidi:isolate}
+#essayBox{direction:auto;unicode-bidi:plaintext;text-align:start}
+
+/* مربع المسألة: كل تعبير رياضي مرسوم يبقى جوه إطار فاتح واضح،
+   والعربي اللي حواليه يفضل بره المربع بيشرح المسألة. */
+.math-tex{
+  display:inline-block;
+  direction:ltr;
+  unicode-bidi:isolate;
+  vertical-align:middle;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  margin:.16em .24em;
+  padding:.22em .55em;
+  background:#eef6ff;
+  border:1.5px solid #7fb3e8;
+  border-radius:10px;
+  box-shadow:inset 0 1px 0 #ffffff;
+  color:#0b3d75;
+  line-height:1.45;
+}
+.math-tex .katex{font-size:1.14em}
+.opt .math-tex,.feedback .math-tex,.mistakeCard .math-tex{margin-top:.08em;margin-bottom:.08em}
+@media(max-width:560px){
+  .math-tex{padding:.18em .42em;border-radius:9px}
+  .math-tex .katex{font-size:1.08em}
+}
+@media print{
+  .math-tex{background:#fff;border-color:#0b63ce;box-shadow:none}
+}
+
+/* مربع المعادلة العربي: النص العربي والرموز مع بعض في إطار واحد */
+.mathBoxAr{
+  display:inline-block;
+  direction:rtl;
+  unicode-bidi:isolate;
+  vertical-align:middle;
+  max-width:100%;
+  overflow-x:auto;
+  margin:.16em .24em;
+  padding:.22em .55em;
+  background:#eef6ff;
+  border:1.5px solid #7fb3e8;
+  border-radius:10px;
+  box-shadow:inset 0 1px 0 #ffffff;
+  color:#0b3d75;
+  line-height:1.7;
+}
+.mathBoxAr .math-tex{border:0;background:transparent;box-shadow:none;padding:0 .08em;margin:0}
+@media print{.mathBoxAr{background:#fff;border-color:#0b63ce;box-shadow:none}}

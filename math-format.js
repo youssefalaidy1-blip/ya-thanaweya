@@ -168,13 +168,18 @@
  /* ---------- التعرف على المقاطع الرياضية جوه النص العربي ---------- */
  var FUNCS=['جتا','قتا','ظتا','جا','ظا','لو','نهـا'];
  var UNITS=['سم','مم','كم','كجم','جم','مول','لتر','نيوتن','جول','وات','أمبير','فولت','أوم','هرتز','راديان','ث','م','دقيقة','ساعة'];
- var VARS='سصع نركمدتأبجهـ'.replace(/ /g,'');
+ var VARS='سصع نركمدتأبجهـط'.replace(/ /g,'');
  function coreTok(t){return t.replace(/^[«»"“”'([{]+/,'').replace(/[»"“”')\]}،.:؛؟!]+$/,'')}
  function isMathTok(tok){
   var raw=String(tok).replace(/[،.:؛؟!]+$/,'');
   if(/^[A-Za-zλν]\((?:eV|nm|Hz|J|m|s)\)$/.test(raw))return true;
   if(/^\d+\/[A-Za-zλ]\((?:eV|nm|Hz)\)$/.test(raw))return true;
   var t=coreTok(tok);if(!t)return false;
+  /* معادلة ملزوقة من غير مسافات زي 2س−ص+3ع=5 أو د(س)=س³−3س:
+     دي مسألة واحدة، مش كلمات عربي، ولازم تترسم في مربعها */
+  if(t.indexOf('=')>=0&&/[0-9٠-٩ء-يA-Za-z]/.test(t)&&!/^https?:/i.test(t))return true;
+  if(/^\([^()]*[+\-−×÷][^()]*\)[¹²³⁴⁵⁶⁷⁸⁹⁰⁻]*$/.test(raw))return true;
+  if(/^(نق|سم|مم|كم|كجم|جم|مول|لتر)[¹²³⁴⁵⁶⁷⁸⁹⁰⁻₀₁₂₃₄₅₆₇₈₉]*$/.test(t))return true;
   if(/^[=+\-−–×÷\/^√∫πθλΔ∞≤≥≠≈→←±°%!|′']+$/.test(t))return true;
   if(/^[()[\],.:;]+$/.test(t))return true;
   if(FUNCS.indexOf(t)>=0)return true;
