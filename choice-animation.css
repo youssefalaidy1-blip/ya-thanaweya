@@ -1,0 +1,79 @@
+/* حركة اختيارات الأسئلة لوحدها: دخول متدرج، لمسة عند الوقوف والضغط،
+   ونبضة للإجابة الصح واهتزازة خفيفة للغلط. */
+#opts .opt{
+  position:relative;
+  transition:transform .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease;
+  animation:choiceIn .42s cubic-bezier(.2,.85,.3,1.15) both;
+  will-change:transform,opacity;
+}
+#opts .opt:nth-child(1){animation-delay:.02s}
+#opts .opt:nth-child(2){animation-delay:.09s}
+#opts .opt:nth-child(3){animation-delay:.16s}
+#opts .opt:nth-child(4){animation-delay:.23s}
+#opts .opt:nth-child(5){animation-delay:.30s}
+#opts .opt:nth-child(6){animation-delay:.37s}
+@keyframes choiceIn{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+#opts .opt:not(:disabled):hover{
+  transform:translateY(-2px) scale(1.008);
+  box-shadow:0 10px 24px rgba(11,99,206,.14);
+}
+#opts .opt:not(:disabled):active{
+  transform:translateY(0) scale(.982);
+  box-shadow:0 4px 12px rgba(11,99,206,.12);
+}
+#opts .opt .optMark{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:1.85em;
+  height:1.85em;
+  margin-inline-end:.45em;
+  padding:0 .28em;
+  border-radius:999px;
+  background:#eaf3ff;
+  border:1px solid #b9d2ef;
+  color:#075fc0;
+  font-weight:900;
+  line-height:1;
+  vertical-align:middle;
+  transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+#opts .opt:not(:disabled):hover .optMark{
+  transform:scale(1.12) rotate(-4deg);
+  background:#0b63ce;
+  border-color:#0b63ce;
+  color:#fff;
+}
+#opts .opt.correct{
+  animation:choiceCorrect .48s cubic-bezier(.2,.9,.3,1.35) both;
+  animation-delay:0s;
+  box-shadow:0 10px 26px rgba(23,138,76,.18);
+}
+#opts .opt.correct .optMark{background:#178a4c;border-color:#178a4c;color:#fff;transform:scale(1.12)}
+@keyframes choiceCorrect{
+  0%{transform:scale(1)}
+  45%{transform:scale(1.025)}
+  100%{transform:scale(1)}
+}
+#opts .opt.wrong{
+  animation:choiceWrong .42s ease both;
+  animation-delay:0s;
+}
+#opts .opt.wrong .optMark{background:#d97706;border-color:#d97706;color:#fff}
+@keyframes choiceWrong{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  55%{transform:translateX(5px)}
+  80%{transform:translateX(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #opts .opt,#opts .opt.correct,#opts .opt.wrong{animation:none}
+  #opts .opt,#opts .opt .optMark{transition:none}
+  #opts .opt:not(:disabled):hover,#opts .opt:not(:disabled):active{transform:none}
+}
+@media print{
+  #opts .opt{animation:none;box-shadow:none}
+}

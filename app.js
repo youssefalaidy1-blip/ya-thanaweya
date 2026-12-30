@@ -69,7 +69,7 @@ function applyLang(){document.documentElement.lang=LANG==='en'?'en':'ar';documen
  const ib=$('installBtn');if(ib&&!ib.disabled)ib.textContent=tr(' ثبّت التطبيق',' Install app');
  const sn=$('subjectName');if(sn)sn.placeholder=tr('اكتب اسمك قبل ما تبدأ…','Write your name before you start…');
  updateOffline();renderStats();renderPlayer();if(typeof renderReminder==='function')renderReminder();
- const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v105 · ','Version v105 · ')+allQ()+tr(' سؤال',' questions')}
+ const av=$('appVersion');if(av&&typeof DATA!=='undefined')av.textContent=tr('النسخة v106 · ','Version v106 · ')+allQ()+tr(' سؤال',' questions')}
 function setLang(l){LANG=l;try{localStorage.setItem('yaThanaweyaLang',l)}catch(e){}applyTrack();applyLang();renderHome();if(baseCur&&!$('subjectView').classList.contains('hidden'))openSubject(baseCur.id,true,true)}
 /* علامة أوفلاين */
 function updateOffline(){const b=$('offlineBanner');if(!b)return;b.textContent=tr(' انت أوفلاين، نقطك محفوظة على جهازك',' You are offline, your points are saved on this device');b.classList.toggle('hidden',navigator.onLine)}
@@ -83,7 +83,7 @@ function renderStats(){const el=$('localStats');if(!el||typeof DATA==='undefined
 /* تحميل أسئلة المادة عند فتحها بس، وكلها متخزنة كاش للأوفلاين */
 const _qLoading={};
 function loadQuestions(sub){if(sub.basic){if(!sub._loaded){sub.questions.forEach(q=>{q._chapter=q[9];q._diff=q[10]});sub._loaded=true}return Promise.resolve(sub)}if(sub._loaded)return Promise.resolve(sub);if(_qLoading[sub.id])return _qLoading[sub.id];
- _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=105';
+ _qLoading[sub.id]=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='questions/'+sub.id+'.js?v=106';
   sc.onload=()=>{const qs=(window.__YA_Q||{})[sub.id];if(!qs){delete _qLoading[sub.id];reject(new Error('no questions'));return}
    sub.questions=qs.map(q=>{q._chapter=q[9];q._diff=q[10];return q});sub.qcount=sub.questions.length;sub._loaded=true;const sq=$('stQuestions');if(sq)sq.textContent=totalQ();resolve(sub)};
   sc.onerror=()=>{delete _qLoading[sub.id];reject(new Error('load failed'))};document.head.appendChild(sc)});
@@ -252,7 +252,7 @@ function summaryPointHtml(p){
  body=body.replace(/^([^:：<]{2,42})([:：])\s*/,'<b class="sumTerm">$1$2</b> ');
  return `<li class="sumPoint sum-${cls}"><span class="sumTag">${label}</span><p dir="auto">${body}</p></li>`;
 }
-function videoBlock(src,label){return `<div class="chapterVideo"><h4>${label}</h4><video controls preload="none" playsinline src="${src}?v=105"></video></div>`}
+function videoBlock(src,label){return `<div class="chapterVideo"><h4>${label}</h4><video controls preload="none" playsinline src="${src}?v=106"></video></div>`}
 function summariesHtml(summaries,chapters){
  const legend=`<div class="sumLegend" aria-label="دليل ألوان الملخص"><span class="sum-def">تعريف</span><span class="sum-law">قانون</span><span class="sum-example">مثال محلول</span><span class="sum-mistake">خطأ شائع</span><span class="sum-method">طريقة حل</span><span class="sum-note">ملحوظة</span></div>`;
  const basicsMap={physics:[['videos/physics-basics.mp4','أساسيات الفيزياء ١'],['videos/physics-basics2.mp4','أساسيات الفيزياء ٢']],chemistry:[['videos/chemistry-basics.mp4','أساسيات الكيمياء ١'],['videos/chemistry-basics2.mp4','أساسيات الكيمياء ٢']],math:[['videos/math-basics.mp4','أساسيات الرياضيات']],biology:[['videos/biology-basics.mp4','أساسيات الأحياء']],arabic:[['videos/arabic-basics.mp4','أساسيات العربي']],english:[['videos/english-basics.mp4','أساسيات الإنجليزي']],french:[['videos/french-basics.mp4','أساسيات الفرنساوي']],geography:[['videos/geography-basics.mp4','أساسيات الجغرافيا']],history:[['videos/history-basics.mp4','أساسيات التاريخ']],'math-applied':[['videos/math-applied-basics.mp4','أساسيات الرياضيات التطبيقية']],statistics:[['videos/statistics-basics.mp4','أساسيات الإحصاء']],geology:[['videos/geology-basics.mp4','أساسيات الجيولوجيا']],philosophy:[['videos/philosophy-basics.mp4','أساسيات الفلسفة والمنطق']],psychology:[['videos/psychology-basics.mp4','أساسيات علم النفس والاجتماع']]};
@@ -265,7 +265,7 @@ function printSummary(i){
  const s=baseCur.summaries[i];if(!s)return;
  const w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة عشان تطبع الملخص');return}
  const pts=s[1].map(p=>'<li>'+fmtStudyText(esc(p))+'</li>').join('');
- w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملخص '+esc(baseCur.name)+' باب '+(i+1)+'</title><link rel="stylesheet" href="vendor/katex/katex.min.css?v=105"><link rel="stylesheet" href="math-format.css?v=105"><link rel="stylesheet" href="study-text.css?v=105"><style>body{font-family:system-ui,sans-serif;line-height:2;padding:24px;color:#0f2a52}h1{color:#0b63ce;border-bottom:3px solid #0b63ce;padding-bottom:8px}li{margin:8px 0;background:#f4f8ff;border-inline-start:5px solid #0b63ce;padding:8px 12px;border-radius:8px}footer{margin-top:24px;color:#64748b}</style></head><body><h1>'+esc(baseCur.name)+' — باب '+(i+1)+': '+esc(baseCur.chapters[i]||s[0])+'</h1><ol>'+pts+'</ol><footer>منصة حلمك — يوسف العايدي</footer><script>window.onload=()=>window.print()<\/script></body></html>');
+ w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملخص '+esc(baseCur.name)+' باب '+(i+1)+'</title><link rel="stylesheet" href="vendor/katex/katex.min.css?v=106"><link rel="stylesheet" href="math-format.css?v=106"><link rel="stylesheet" href="study-text.css?v=106"><style>body{font-family:system-ui,sans-serif;line-height:2;padding:24px;color:#0f2a52}h1{color:#0b63ce;border-bottom:3px solid #0b63ce;padding-bottom:8px}li{margin:8px 0;background:#f4f8ff;border-inline-start:5px solid #0b63ce;padding:8px 12px;border-radius:8px}footer{margin-top:24px;color:#64748b}</style></head><body><h1>'+esc(baseCur.name)+' — باب '+(i+1)+': '+esc(baseCur.chapters[i]||s[0])+'</h1><ol>'+pts+'</ol><footer>منصة حلمك — يوسف العايدي</footer><script>window.onload=()=>window.print()<\/script></body></html>');
  w.document.close();
 }
 const _homeMeta=(document.querySelector('meta[name="description"]')||{}).content||'';
@@ -274,7 +274,7 @@ function renderHome(){
  renderTabs(null);renderFilters();renderPlayer();renderResumeBanner();
  renderTrackCard();const hd=document.querySelector('[data-i18n="heroDesc"]');if(hd)hd.textContent=trackLabel()+': '+DATA.length+' مادة — أسئلة بشرح بسيط وملخصات لكل باب. اجمع نقط وقلوب ونجوم';
  $('stSubjects').textContent=DATA.length;$('stQuestions').textContent=totalQ();
- const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v105 · ','Version v105 · ')+allQ()+tr(' سؤال',' questions');
+ const av0=$('appVersion');if(av0)av0.textContent=tr('النسخة v106 · ','Version v106 · ')+allQ()+tr(' سؤال',' questions');
  $('stDone').textContent=DATA.filter(s=>progress[s.id]&&progress[s.id].done).length;
  $('stBest').textContent=Object.values(progress).reduce((a,p)=>Math.max(a,p.best||0),0);
  $('subjects').innerHTML=DATA.filter(s=>branch==='الكل'||s.branch===branch).map(s=>{
@@ -320,6 +320,8 @@ function decodeChallenge(t){try{return JSON.parse(decodeURIComponent(escape(atob
 $('challengeBtn').onclick=async()=>{try{await loadQuestions(baseCur)}catch(e){alert('مش قادر أحمّل أسئلة المادة، جرّب تاني وانت أونلاين.');return}const seed=(challenge&&challenge.seed)||Math.floor(Math.random()*1e9);
  const opp=challenge?challenge:null;const pending={seed:seed,subjectId:baseCur.id,oppName:opp?opp.oppName:null,oppScore:opp?opp.oppScore:null};
  startExam(10,5,' تحدي صديق',challengeQuestions(baseCur.id,seed),pending)};
+function isEnglishSubject(sub){return !!sub&&/(^|-)english$/.test(sub.id||'')}
+function optionMark(sub,pos){return isEnglishSubject(sub)?'ABCDEFGH'[pos]:'أبجد'[pos]}
 $('printBtn').onclick=()=>{const pool=filteredQuestions();if(!pool.length){alert('مفيش أسئلة بالاختيار ده عشان أطبعها');return}
  const qs=shuffle(pool).slice(0,20);const w=window.open('','_blank');
  if(!w){alert('اسمح بالنوافذ المنبثقة عشان أفتح لك نسخة الطباعة');return}
@@ -327,9 +329,9 @@ $('printBtn').onclick=()=>{const pool=filteredQuestions();if(!pool.length){alert
  const sel=chapterName+' · '+diffName(selectedDiff)+' · '+qs.length+' سؤال';
  const body=qs.map((q,i)=>q[6]==='essay'
   ?'<div class="q"><b>'+(i+1)+'. '+fmtStudyText(esc(q[0]))+'</b><div class="lines"><span></span><span></span><span></span><span></span></div></div>'
- :'<div class="q"><b>'+(i+1)+'. '+fmtStudyText(esc(q[0]))+'</b>'+q[1].map((o,pos)=>'<div class="opt">'+'أبجد'[pos]+'. '+fmtStudyText(esc(o))+'</div>').join('')+'</div>').join('');
+ :'<div class="q"><b>'+(i+1)+'. '+fmtStudyText(esc(q[0]))+'</b>'+q[1].map((o,pos)=>'<div class="opt">'+optionMark(baseCur,pos)+'. '+fmtStudyText(esc(o))+'</div>').join('')+'</div>').join('');
  const key=qs.map((q,i)=>'<div class="q"><b>'+(i+1)+'.</b> '+(q[6]==='essay'?fmtStudyText(esc(modelText(q))):fmtStudyText(esc(q[1][q[2]]))+' — '+fmtStudyText(esc(q[3])))+'</div>').join('');
- w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسئلة '+esc(baseCur.name)+' — منصة حلمك</title><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'vendor/katex/katex.min.css"><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'math-format.css"><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'study-text.css?v=105"><style>body{font-family:sans-serif;line-height:1.9;padding:24px;color:#111}h1{font-size:20px}.sub{color:#444}.q{margin:14px 0;break-inside:avoid;page-break-inside:avoid}.opt{margin-inline-start:18px}.lines span{display:block;border-bottom:1px solid #999;height:30px}.key{break-before:page;page-break-before:always}button{font-size:16px;padding:10px 18px}@media print{button{display:none}body{padding:0}}@page{margin:16mm}</style></head><body><h1>أنا جهزت لك أسئلة '+esc(baseCur.name)+' — '+esc(trackLabel())+'</h1><p class="sub">'+esc(sel)+'</p>'+body+'<div class="key"><h1>نموذج الإجابة</h1>'+key+'</div><button onclick="window.print()">اطبع / احفظ PDF</button></body></html>');
+ w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسئلة '+esc(baseCur.name)+' — منصة حلمك</title><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'vendor/katex/katex.min.css"><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'math-format.css"><link rel="stylesheet" href="'+location.href.replace(/[^/]*$/,'')+'study-text.css?v=106"><style>body{font-family:sans-serif;line-height:1.9;padding:24px;color:#111}h1{font-size:20px}.sub{color:#444}.q{margin:14px 0;break-inside:avoid;page-break-inside:avoid}.opt{margin-inline-start:18px}.lines span{display:block;border-bottom:1px solid #999;height:30px}.key{break-before:page;page-break-before:always}button{font-size:16px;padding:10px 18px}@media print{button{display:none}body{padding:0}}@page{margin:16mm}</style></head><body><h1>أنا جهزت لك أسئلة '+esc(baseCur.name)+' — '+esc(trackLabel())+'</h1><p class="sub">'+esc(sel)+'</p>'+body+'<div class="key"><h1>نموذج الإجابة</h1>'+key+'</div><button onclick="window.print()">اطبع / احفظ PDF</button></body></html>');
  w.document.close();try{w.focus()}catch(e){}};
 function renderQ(){
  qStart=Date.now();
@@ -344,7 +346,7 @@ function renderQ(){
  if(isLab)resetLab(q);
  $('labMsg').textContent='التجربة مستنية اختيارك…';$('labEq').classList.add('hidden');
  if(q[6]==='essay'){$('opts').innerHTML='<textarea id="essayBox" dir="auto" oninput="essayInput()" placeholder="اكتب إجابتك هنا بكلماتك… (30 حرف و8 كلمات مختلفة على الأقل)"></textarea><div id="essayCount" style="color:#47617f;margin-top:6px">0 / 30 حرف · 0 / 8 كلمات مختلفة — اكتب إجابتك الأول</div><button class="btn" id="showEssayBtn" disabled onclick="showEssay()">شوف الإجابة النموذجية </button>'}
- else{const order=shuffle(q[1].map((o,i)=>i));$('opts').innerHTML=order.map((orig,pos)=>`<button class="opt" dir="${window.studyTextDir?studyTextDir(q[1][orig]):'rtl'}" aria-label="${tr('اختيار','Option')} ${pos+1}: ${esc(q[1][orig])}" data-orig="${orig}" onclick="answer(${orig})"><span class="optMark">${'أبجد'[pos]}.</span> ${fmtStudyText(esc(q[1][orig]))}</button>`).join('')}
+ else{const order=shuffle(q[1].map((o,i)=>i));$('opts').innerHTML=order.map((orig,pos)=>`<button class="opt${isEnglishSubject(baseCur)?' optEnglish':''}" dir="${window.studyTextDir?studyTextDir(q[1][orig]):'rtl'}" aria-label="${isEnglishSubject(baseCur)?'Option '+optionMark(baseCur,pos):tr('اختيار','Option')+' '+optionMark(baseCur,pos)}: ${esc(q[1][orig])}" data-orig="${orig}" onclick="answer(${orig})"><span class="optMark">${optionMark(baseCur,pos)}</span> ${fmtStudyText(esc(q[1][orig]))}</button>`).join('')}
  $('feedback').className='feedback hidden';$('hint').className='feedback hidden';$('nextBtn').classList.add('hidden');$('hintBtn').classList.toggle('hidden',examMode);
  clearInterval(timer);clearExamAdvance();
  if(examMode){const tick=()=>{const remaining=examEnd-Date.now();timeLeft=Math.max(0,Math.ceil(remaining/1000));const mm=String(Math.floor(timeLeft/60)).padStart(2,'0'),ss=String(timeLeft%60).padStart(2,'0');const el=$('hudTimer');el.textContent='الوقت: '+mm+':'+ss;el.classList.toggle('warn',timeLeft<=60);if(remaining<=0){clearInterval(timer);finish()}};tick();if(examEnd>Date.now())timer=setInterval(tick,250)}
